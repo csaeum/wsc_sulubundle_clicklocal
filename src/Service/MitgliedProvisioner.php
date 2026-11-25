@@ -81,16 +81,16 @@ class MitgliedProvisioner
     public function provision(Mitglied $mitglied, NewMember $person, bool $sendInvitation = true): ProvisioningResult
     {
         if ('' === $this->parentPageUuid) {
-            throw new \InvalidArgumentException('Set the parameter wsc_sulu_schaufenster.members_parent_page_uuid to the page that holds the member pages.');
+            throw new \InvalidArgumentException('Die Einrichtung ist unvollständig: Der Parameter wsc_sulu_schaufenster.members_parent_page_uuid (Seite, unter der die Mitglieder-Seiten liegen) ist nicht gesetzt.');
         }
         if (null !== $mitglied->getPageUuid() || null !== $mitglied->getRoleId()) {
-            throw new \InvalidArgumentException('This member has already been provisioned.');
+            throw new \InvalidArgumentException('Für dieses Mitglied wurden Seite, Rolle und Benutzer schon angelegt.');
         }
         if ($sendInvitation && '' === $this->invitation->senderAddress()) {
-            throw new \InvalidArgumentException('No sender address for the invitation: set wsc_sulu_schaufenster.mail_sender (or sulu_security.reset_password.mail.sender), or provision without mail.');
+            throw new \InvalidArgumentException('Es ist keine Absenderadresse für die Einladung eingestellt: Parameter wsc_sulu_schaufenster.mail_sender (oder sulu_security.reset_password.mail.sender) setzen.');
         }
         if (!$this->userManager->isUsernameUnique($person->email)) {
-            throw new \InvalidArgumentException('A user with this e-mail address already exists.');
+            throw new \InvalidArgumentException('Es gibt schon einen Benutzer mit dieser E-Mail-Adresse.');
         }
 
         $name = $mitglied->getAccount()->getName();

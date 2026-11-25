@@ -68,4 +68,36 @@ final class MitgliedPayloadTest extends TestCase
         yield 'quota decimal' => [['account' => 1, 'maxSlides' => 1.5], true];
         yield 'review as text' => [['account' => 1, 'reviewRequired' => 'ja'], true];
     }
+
+    public function testContactPersonIsReadFromTheFormData(): void
+    {
+        $person = MitgliedPayload::person(['contactFirstName' => ' Berta ', 'contactLastName' => 'Blume', 'contactEmail' => 'berta@example.com']);
+
+        self::assertSame('Berta', $person->firstName);
+        self::assertSame('Blume', $person->lastName);
+        self::assertSame('berta@example.com', $person->email);
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    #[DataProvider('invalidPersons')]
+    public function testInvalidContactPersonIsRejected(array $data): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        MitgliedPayload::person($data);
+    }
+
+    /**
+     * @return iterable<string, array{array<string, mixed>}>
+     */
+    public static function invalidPersons(): iterable
+    {
+        yield 'nothing' => [[]];
+        yield 'no last name' => [['contactFirstName' => 'Berta', 'contactEmail' => 'berta@example.com']];
+        yield 'no e-mail' => [['contactFirstName' => 'Berta', 'contactLastName' => 'Blume']];
+        yield 'bad e-mail' => [['contactFirstName' => 'Berta', 'contactLastName' => 'Blume', 'contactEmail' => 'keine-mail']];
+        yield 'not text' => [['contactFirstName' => ['x'], 'contactLastName' => 'Blume', 'contactEmail' => 'berta@example.com']];
+    }
 }

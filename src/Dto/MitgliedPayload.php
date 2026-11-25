@@ -60,6 +60,24 @@ final readonly class MitgliedPayload
         );
     }
 
+    /**
+     * The person who gets the login when a member is created (fields of the "new" form).
+     *
+     * @param array<string, mixed> $data
+     *
+     * @throws \InvalidArgumentException with a message for the admin user
+     */
+    public static function person(array $data): NewMember
+    {
+        $text = static function (string $key) use ($data): string {
+            $value = $data[$key] ?? '';
+
+            return \is_string($value) ? \trim($value) : throw new \InvalidArgumentException('Ungültige Angaben zur Kontaktperson.');
+        };
+
+        return new NewMember($text('contactFirstName'), $text('contactLastName'), $text('contactEmail'));
+    }
+
     private static function accountId(mixed $value): ?int
     {
         if (\is_array($value)) {

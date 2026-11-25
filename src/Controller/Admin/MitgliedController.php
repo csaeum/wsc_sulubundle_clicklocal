@@ -28,6 +28,7 @@ use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
 use WSC\SuluSchaufenster\Dto\MitgliedPayload;
 use WSC\SuluSchaufenster\Entity\Mitglied;
 use WSC\SuluSchaufenster\Entity\MitgliedStatus;
+use WSC\SuluSchaufenster\Service\MitgliedProvisioner;
 
 /**
  * Admin API for the member list and form. Only for users with the security context of MitgliedAdmin
@@ -41,6 +42,7 @@ final class MitgliedController extends AbstractRestController implements Secured
         private readonly RestHelperInterface $restHelper,
         private readonly FieldDescriptorFactoryInterface $fieldDescriptorFactory,
         private readonly DoctrineListBuilderFactoryInterface $listBuilderFactory,
+        private readonly MitgliedProvisioner $provisioner,
     ) {
         parent::__construct($viewHandler);
     }
@@ -72,7 +74,9 @@ final class MitgliedController extends AbstractRestController implements Secured
     public function postAction(Request $request): Response
     {
         try {
-            $payload = MitgliedPayload::fromArray($request->getPayload()->all(), true);
+            $data = $request->getPayload()->all();
+            $payload = MitgliedPayload::fromArray($data, true);
+            $person = MitgliedPayload::person($data);
         } catch (\InvalidArgumentException $e) {
             return $this->error($e->getMessage());
         }
@@ -89,6 +93,28 @@ final class MitgliedController extends AbstractRestController implements Secured
         $this->apply($mitglied, $payload);
         $this->entityManager->persist($mitglied);
         $this->entityManager->flush();
+
+        // The provisioner needs the id of the member (folder key), so the record exists first
+        $table = $this->entityManager->getClassMetadata(Mitglied::class)->getTableName();
+        $id = (int) $mitglied->getId();
+
+        try {
+            $this->provisioner->provision($mitglied, $person);
+        } catch (\InvalidArgumentException $e) {
+            // Checked before anything was created: remove the record so the form can be sent again
+            $this->discard($mitglied, $table, $id);
+
+            return $this->error($e->getMessage());
+        } catch (\Throwable $e) {
+            if (null === $mitglied->getPageUuid()) {
+                $this->discard($mitglied, $table, $id);
+
+                return $this->error('Das Mitglied konnte nicht angelegt werden: ' . $e->getMessage());
+            }
+
+            // Everything exists, only the mail failed: keep it, the person can set a password via "forgot password"
+            return $this->error('Das Mitglied wurde angelegt, aber die Einladung konnte nicht gesendet werden (' . $e->getMessage() . '). Das Mitglied findest du in der Liste.');
+        }
 
         return $this->handleView($this->view($this->toArray($mitglied)));
     }
@@ -177,6 +203,22 @@ final class MitgliedController extends AbstractRestController implements Secured
             'maxSlidesPerMonitor' => $mitglied->getMaxSlidesPerMonitor(),
             'reviewRequired' => $mitglied->isReviewRequired(),
         ];
+    }
+
+    /**
+     * Removes the record again after a failed provisioning. The entity manager is closed when the transaction of
+     * the provisioner failed on the database, so the delete goes through the connection then.
+     */
+    private function discard(Mitglied $mitglied, string $table, int $id): void
+    {
+        if ($this->entityManager->isOpen()) {
+            $this->entityManager->remove($mitglied);
+            $this->entityManager->flush();
+
+            return;
+        }
+
+        $this->entityManager->getConnection()->delete($table, ['id' => $id]);
     }
 
     private function error(string $message): Response
