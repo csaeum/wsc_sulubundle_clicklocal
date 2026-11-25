@@ -19,7 +19,9 @@ use Sulu\Content\Domain\Model\DimensionContentInterface;
 use Sulu\Page\Domain\Repository\PageRepositoryInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
 use WSC\SuluSchaufenster\Service\MemberAccountResolver;
@@ -46,6 +48,14 @@ final class MemberPageGuardListener implements EventSubscriberInterface
      */
     private const ALLOWED_ACTIONS = ['', 'draft', 'publish'];
 
+    private const READ_ROUTES = ['sulu_page.get_page', self::SAVE_ROUTE];
+
+    /**
+     * Marker in the page data for the admin form: the page templates disable the protected fields with
+     * disabledCondition="_member", so a member sees them locked instead of typing into a field that is reset.
+     */
+    public const MEMBER_FLAG = '_member';
+
     private const PROTECTED_FIELDS = ['url', 'template', 'title'];
 
     public function __construct(
@@ -59,7 +69,10 @@ final class MemberPageGuardListener implements EventSubscriberInterface
     public static function getSubscribedEvents(): array
     {
         // Before Sulu's security check and before the controller reads the data
-        return [KernelEvents::CONTROLLER => ['onKernelController', 10]];
+        return [
+            KernelEvents::CONTROLLER => ['onKernelController', 10],
+            KernelEvents::RESPONSE => 'onKernelResponse',
+        ];
     }
 
     public function onKernelController(ControllerEvent $event): void
@@ -94,6 +107,27 @@ final class MemberPageGuardListener implements EventSubscriberInterface
             }
         }
         $request->request->replace($data);
+    }
+
+    public function onKernelResponse(ResponseEvent $event): void
+    {
+        $response = $event->getResponse();
+        if (!$response instanceof JsonResponse || !\in_array($event->getRequest()->attributes->get('_route'), self::READ_ROUTES, true)) {
+            return;
+        }
+
+        $user = $this->security->getUser();
+        if (!$user instanceof UserInterface || null === $this->members->findMitglied($user)) {
+            return;
+        }
+
+        $data = \json_decode((string) $response->getContent(), true);
+        if (!\is_array($data)) {
+            return;
+        }
+
+        $data[self::MEMBER_FLAG] = true;
+        $response->setData($data);
     }
 
     /**

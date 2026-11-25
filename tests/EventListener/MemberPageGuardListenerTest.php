@@ -22,8 +22,10 @@ use Sulu\Content\Domain\Model\DimensionContentInterface;
 use Sulu\Page\Domain\Model\PageInterface;
 use Sulu\Page\Domain\Repository\PageRepositoryInterface;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use WSC\SuluSchaufenster\Entity\Mitglied;
@@ -154,6 +156,53 @@ final class MemberPageGuardListenerTest extends TestCase
         self::assertSame('/x', $request->request->get('url'));
     }
 
+    public function testPageDataOfAMemberCarriesTheMemberFlag(): void
+    {
+        $this->loginAs(true);
+
+        $data = $this->respond('sulu_page.get_page');
+
+        self::assertTrue($data['_member']);
+        self::assertSame('Blumen', $data['title']);
+    }
+
+    public function testPageDataOfAnAdminHasNoFlag(): void
+    {
+        $this->loginAs(false);
+
+        self::assertArrayNotHasKey('_member', $this->respond('sulu_page.get_page'));
+    }
+
+    public function testOtherResponsesAreNotChanged(): void
+    {
+        $this->loginAs(true);
+
+        self::assertArrayNotHasKey('_member', $this->respond('sulu_page.get_pages'));
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function respond(string $route): array
+    {
+        $response = new JsonResponse(['title' => 'Blumen']);
+        $event = new ResponseEvent(
+            $this->createStub(HttpKernelInterface::class),
+            new Request([], [], ['_route' => $route]),
+            HttpKernelInterface::MAIN_REQUEST,
+            $response,
+        );
+
+        $this->listener()->onKernelResponse($event);
+
+        return \json_decode((string) $response->getContent(), true);
+    }
+
+    private function listener(): MemberPageGuardListener
+    {
+        return new MemberPageGuardListener($this->security, $this->members, $this->pages, $this->contentManager);
+    }
+
     /**
      * @param array<string, mixed> $values
      */
@@ -185,7 +234,7 @@ final class MemberPageGuardListenerTest extends TestCase
             HttpKernelInterface::MAIN_REQUEST,
         );
 
-        (new MemberPageGuardListener($this->security, $this->members, $this->pages, $this->contentManager))->onKernelController($event);
+        $this->listener()->onKernelController($event);
 
         return $request;
     }
