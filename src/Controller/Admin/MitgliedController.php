@@ -28,6 +28,7 @@ use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
 use WSC\SuluSchaufenster\Dto\MitgliedPayload;
 use WSC\SuluSchaufenster\Entity\Mitglied;
 use WSC\SuluSchaufenster\Entity\MitgliedStatus;
+use WSC\SuluSchaufenster\Service\InvitationResender;
 use WSC\SuluSchaufenster\Service\MitgliedProvisioner;
 
 /**
@@ -43,6 +44,7 @@ final class MitgliedController extends AbstractRestController implements Secured
         private readonly FieldDescriptorFactoryInterface $fieldDescriptorFactory,
         private readonly DoctrineListBuilderFactoryInterface $listBuilderFactory,
         private readonly MitgliedProvisioner $provisioner,
+        private readonly InvitationResender $invitations,
     ) {
         parent::__construct($viewHandler);
     }
@@ -124,6 +126,19 @@ final class MitgliedController extends AbstractRestController implements Secured
         $mitglied = $this->entityManager->find(Mitglied::class, $id);
         if (null === $mitglied) {
             return $this->handleView($this->view(['code' => 404, 'message' => 'Mitglied nicht gefunden.'], 404));
+        }
+
+        // Toolbar action "send invitation again" (a save with action=invite): sends only, changes nothing else
+        if ('invite' === $request->query->getString('action')) {
+            try {
+                $this->invitations->resend($mitglied);
+            } catch (\InvalidArgumentException $e) {
+                return $this->error($e->getMessage());
+            } catch (\Throwable $e) {
+                return $this->error('Die Einladung konnte nicht gesendet werden: '.$e->getMessage());
+            }
+
+            return $this->handleView($this->view($this->toArray($mitglied)));
         }
 
         try {
