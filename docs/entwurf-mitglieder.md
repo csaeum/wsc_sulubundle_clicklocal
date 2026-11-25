@@ -78,6 +78,15 @@ Offen: Die flache Ordner-Liste (`flat=true`) nennt auch fremde Ordner (nur Namen
 - **Sync zur Seite:** Beim Speichern übernimmt ein Service Adresse, Telefon, Web, Kategorien in die Seite (`street`, `postal_code`, `city`, `phone`, `website`, `excerpt.categories`) und geokodiert nicht automatisch (Standort wählt das Mitglied selbst auf der Karte). So bleibt eine Quelle der Wahrheit: der Account. Die Felder auf der Seite werden für Mitglieder schreibgeschützt (Template-Hinweis „über Meine Organisation ändern“).
 - Auswirkung: Die festen Felder in `schaufenster-mitglied-felder.xml` (Adresse, Telefon, Web) wandern in diesem Zuge aus dem Formular, die Seite liest sie aus dem Account. Das ist eine Änderung an den Templates aus Milestone 2 und wird im Issue #9/#10 abgestimmt.
 
+### Umsetzung (Stand 2026-11-25)
+
+- Gebaut: Name, E-Mail, Telefon, Webseite, Adresse, Logo, Branchen. Social Media und der Sync zur Seite fehlen noch.
+- Die Organisation kommt immer aus dem angemeldeten Benutzer (Benutzer → Kontakt → Organisation → Mitglied), nie aus der Anfrage. Die ID in der URL ist ein fester Platzhalter.
+- Das Logo muss im eigenen Medienordner liegen. Branchen müssen unterhalb der Wurzelkategorie liegen (`wsc_sulu_schaufenster.category_root_key`, Standard `branchen`), serverseitig geprüft.
+- **Kategorien:** Sulu kennt nur ein Recht für alle Kategorien. Mitglieder bekommen Lesen auf `sulu.settings.categories`, `MemberCategoryScopeListener` beschränkt alle ihre Anfragen auf die Branchen und sperrt Änderungen. News-Kategorien bleiben unsichtbar.
+- **Medien:** `MemberMediaRootListener` leitet Anfragen ohne Ordner auf den eigenen Ordner, reicht `parentId` an Sulus Rechteprüfung weiter und filtert die flache Ordnerliste (die Sulu nicht nach Rechten filtert) auf den Pfad zum eigenen Ordner. Ohne diesen Filter sieht das Mitglied fremde Ordner und landet nach dem Klick in einer Sackgasse (403, kein Weg zurück).
+- Bekannt: Die Schaltfläche „Add collection“ erscheint im eigenen Ordner, der Server lehnt das Anlegen aber ab.
+
 ## 5. Automatisches Anlegen (Issue #10)
 
 Ein Service `MitgliedProvisioner`, aufgerufen vom Admin-Controller **und** vom CSV-Import (#37), also ein Weg:

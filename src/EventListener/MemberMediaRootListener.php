@@ -17,6 +17,7 @@ use Sulu\Component\Security\Authentication\UserInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
 use WSC\SuluSchaufenster\Service\MemberCollectionResolver;
@@ -55,7 +56,44 @@ final class MemberMediaRootListener implements EventSubscriberInterface
     public static function getSubscribedEvents(): array
     {
         // Before Sulu's SuluSecurityListener (priority 0) reads the secured object id from the request
-        return [KernelEvents::CONTROLLER => ['onKernelController', 10]];
+        return [
+            KernelEvents::CONTROLLER => ['onKernelController', 10],
+            KernelEvents::RESPONSE => 'onKernelResponse',
+        ];
+    }
+
+    /**
+     * Sulu's flat folder list (used by the media overlay) is not filtered by rights and would show other members'
+     * folders, which then fail with 403 and leave the overlay stuck. A member only gets the path to the own folder.
+     */
+    public function onKernelResponse(ResponseEvent $event): void
+    {
+        $request = $event->getRequest();
+        if (self::COLLECTION_LIST_ROUTE !== $request->attributes->get('_route') || !$request->query->getBoolean('flat')) {
+            return;
+        }
+
+        $user = $this->security->getUser();
+        $ownCollectionId = $user instanceof UserInterface ? $this->resolver->ownCollectionId($user) : null;
+        if (null === $ownCollectionId || 200 !== $event->getResponse()->getStatusCode()) {
+            return;
+        }
+
+        $data = \json_decode((string) $event->getResponse()->getContent(), true);
+        if (!\is_array($data) || !isset($data['_embedded']['collections']) || !\is_array($data['_embedded']['collections'])) {
+            return;
+        }
+
+        $visible = $this->resolver->visibleCollectionIds($ownCollectionId);
+        $kept = \array_values(\array_filter(
+            $data['_embedded']['collections'],
+            static fn (mixed $collection): bool => \is_array($collection) && \in_array($collection['id'] ?? null, $visible, true),
+        ));
+        $data['_embedded']['collections'] = $kept;
+        $data['total'] = \count($kept);
+        $data['pages'] = 1;
+
+        $event->getResponse()->setContent((string) \json_encode($data));
     }
 
     public function onKernelController(ControllerEvent $event): void
@@ -74,7 +112,13 @@ final class MemberMediaRootListener implements EventSubscriberInterface
         }
 
         $parameter = self::COLLECTION_LIST_ROUTE === $route ? 'parent' : 'collection';
-        if ('' !== $request->query->getString($parameter) || '' !== $request->query->getString('parentId')) {
+        $parentId = $request->query->getString('parentId');
+        if (self::COLLECTION_LIST_ROUTE === $route && '' === $request->query->getString('parent') && \ctype_digit($parentId)) {
+            // The flat list names its folder "parentId", Sulu's right check only reads "parent": without this the
+            // check would run against the whole media context instead of the folder that is opened
+            $request->query->set('parent', $parentId);
+        }
+        if ('' !== $request->query->getString($parameter) || '' !== $parentId) {
             return;
         }
         if ('' !== $request->getPayload()->getString('collection')) {

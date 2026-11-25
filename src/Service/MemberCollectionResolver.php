@@ -67,4 +67,21 @@ class MemberCollectionResolver
 
         return false === $id || null === $id ? null : (int) $id;
     }
+
+    /**
+     * The own folder and all its parents: the only folders a member may see in the folder list, so that they can
+     * walk from the top down to their folder but never see or enter another member's folder.
+     *
+     * @return list<int>
+     */
+    public function visibleCollectionIds(int $ownCollectionId): array
+    {
+        $ids = $this->connection->fetchFirstColumn(
+            'SELECT p.id FROM me_collections c JOIN me_collections p ON p.lft <= c.lft AND p.rgt >= c.rgt WHERE c.id = ?',
+            [$ownCollectionId],
+            [ParameterType::INTEGER],
+        );
+
+        return \array_map('intval', $ids);
+    }
 }
