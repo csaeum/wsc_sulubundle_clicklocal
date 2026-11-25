@@ -35,6 +35,7 @@ use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\String\Slugger\AsciiSlugger;
 use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
+use WSC\SuluSchaufenster\Admin\MeineSeiteAdmin;
 use WSC\SuluSchaufenster\Dto\NewMember;
 use WSC\SuluSchaufenster\Dto\ProvisioningResult;
 use WSC\SuluSchaufenster\Entity\Mitglied;
@@ -155,6 +156,7 @@ class MitgliedProvisioner
 
         foreach ([
             MeineOrganisationAdmin::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::EDIT],
+            MeineSeiteAdmin::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::EDIT, PermissionTypes::LIVE],
             'sulu.settings.categories' => [PermissionTypes::VIEW],
         ] as $context => $types) {
             $permission = new Permission();
