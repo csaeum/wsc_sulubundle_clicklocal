@@ -4,6 +4,8 @@ parameters:
     # Provisioning of a new member: where the pages and the media folders go (set per installation)
     wsc_sulu_schaufenster.webspace_key: 'website'
     wsc_sulu_schaufenster.members_parent_page_uuid: ''
+    # Language of the member pages in the reduced admin
+    wsc_sulu_schaufenster.page_locale: 'de'
     wsc_sulu_schaufenster.members_url_prefix: '/mitglieder'
     wsc_sulu_schaufenster.member_page_template: 'schaufenster_mitglied_a'
     wsc_sulu_schaufenster.members_collection_key: 'mitgliederdaten'
@@ -59,3 +61,14 @@ services:
             $sender: '%sulu_security.reset_password.mail.sender%'
             $validity: '%wsc_sulu_schaufenster.invitation_validity%'
             $fallbackSender: '%wsc_sulu_schaufenster.mail_sender%'
+
+    WSC\SuluSchaufenster\Admin\MeineSeiteAdmin:
+        arguments:
+            $contentViewBuilderFactory: '@sulu_content.content_view_builder_factory'
+            $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+
+    WSC\SuluSchaufenster\EventListener\MemberPageGuardListener:
+        arguments:
+            $pages: '@sulu_page.page_repository'
+            $contentManager: '@sulu_content.content_manager'

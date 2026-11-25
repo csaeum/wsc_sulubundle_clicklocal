@@ -1,0 +1,192 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of WSC Sulu Schaufenster Bundle.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
+namespace WSC\SuluSchaufenster\Tests\EventListener;
+
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\Stub;
+use PHPUnit\Framework\TestCase;
+use Sulu\Bundle\SecurityBundle\Entity\User;
+use Sulu\Content\Application\ContentManager\ContentManagerInterface;
+use Sulu\Content\Domain\Model\DimensionContentInterface;
+use Sulu\Page\Domain\Model\PageInterface;
+use Sulu\Page\Domain\Repository\PageRepositoryInterface;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\HttpKernelInterface;
+use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluSchaufenster\EventListener\MemberPageGuardListener;
+use WSC\SuluSchaufenster\Service\MemberAccountResolver;
+
+final class MemberPageGuardListenerTest extends TestCase
+{
+    private Security&Stub $security;
+
+    private MemberAccountResolver&Stub $members;
+
+    private PageRepositoryInterface&Stub $pages;
+
+    private ContentManagerInterface&Stub $contentManager;
+
+    protected function setUp(): void
+    {
+        $this->security = $this->createStub(Security::class);
+        $this->members = $this->createStub(MemberAccountResolver::class);
+        $this->pages = $this->createStub(PageRepositoryInterface::class);
+        $this->contentManager = $this->createStub(ContentManagerInterface::class);
+    }
+
+    public function testAdminIsLeftUntouched(): void
+    {
+        $this->loginAs(false);
+
+        $request = $this->handle('sulu_page.put_page', ['action' => 'unpublish'], ['url' => '/neu']);
+
+        self::assertSame('/neu', $request->request->get('url'));
+    }
+
+    #[DataProvider('blockedRoutes')]
+    public function testMemberCannotCreateDeleteOrTriggerPages(string $route): void
+    {
+        $this->loginAs(true);
+
+        $this->expectException(AccessDeniedHttpException::class);
+        $this->handle($route, [], []);
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function blockedRoutes(): iterable
+    {
+        yield 'create' => ['sulu_page.post_page'];
+        yield 'delete' => ['sulu_page.delete_page'];
+        yield 'trigger' => ['sulu_page.post_page_trigger'];
+    }
+
+    #[DataProvider('blockedActions')]
+    public function testMemberCannotUnpublishOrRemoveTheDraft(string $action): void
+    {
+        $this->loginAs(true);
+
+        $this->expectException(AccessDeniedHttpException::class);
+        $this->handle('sulu_page.put_page', ['action' => $action], []);
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function blockedActions(): iterable
+    {
+        yield 'unpublish' => ['unpublish'];
+        yield 'remove draft' => ['remove-draft'];
+        yield 'copy locale' => ['copy_locale'];
+    }
+
+    #[DataProvider('allowedActions')]
+    public function testMemberMaySaveAndPublish(string $action): void
+    {
+        $this->loginAs(true);
+        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'schaufenster_mitglied_a']);
+
+        $request = $this->handle('sulu_page.put_page', $action ? ['action' => $action] : [], ['description' => 'Neu']);
+
+        self::assertSame('Neu', $request->request->get('description'));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function allowedActions(): iterable
+    {
+        yield 'without action' => [''];
+        yield 'draft' => ['draft'];
+        yield 'publish' => ['publish'];
+    }
+
+    public function testProtectedFieldsGetTheCurrentValuesBack(): void
+    {
+        $this->loginAs(true);
+        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'schaufenster_mitglied_a']);
+
+        $request = $this->handle('sulu_page.put_page', ['action' => 'publish'], [
+            'title' => 'Gehackt',
+            'url' => '/mitglieder/gehackt',
+            'template' => 'schaufenster_mitglied_b',
+            'description' => 'Neu',
+        ]);
+
+        self::assertSame('Blumen', $request->request->get('title'));
+        self::assertSame('/mitglieder/blumen', $request->request->get('url'));
+        self::assertSame('schaufenster_mitglied_a', $request->request->get('template'));
+        self::assertSame('Neu', $request->request->get('description'));
+    }
+
+    public function testProtectedFieldsAreDroppedWhenThePageCannotBeRead(): void
+    {
+        $this->loginAs(true);
+        $this->pages->method('getOneBy')->willThrowException(new \RuntimeException('not found'));
+
+        $request = $this->handle('sulu_page.put_page', ['action' => 'publish'], ['url' => '/x', 'description' => 'Neu']);
+
+        self::assertFalse($request->request->has('url'));
+        self::assertSame('Neu', $request->request->get('description'));
+    }
+
+    public function testOtherRoutesAreIgnored(): void
+    {
+        $this->loginAs(true);
+
+        $request = $this->handle('sulu_page.get_page', [], ['url' => '/x']);
+
+        self::assertSame('/x', $request->request->get('url'));
+    }
+
+    /**
+     * @param array<string, mixed> $values
+     */
+    private function currentValues(array $values): void
+    {
+        $this->pages->method('getOneBy')->willReturn($this->createStub(PageInterface::class));
+        $this->contentManager->method('resolve')->willReturn($this->createStub(DimensionContentInterface::class));
+        $this->contentManager->method('normalize')->willReturn($values + ['other' => 'x']);
+    }
+
+    private function loginAs(bool $isMember): void
+    {
+        $this->security->method('getUser')->willReturn($this->createStub(User::class));
+        $this->members->method('findMitglied')->willReturn($isMember ? $this->createStub(Mitglied::class) : null);
+    }
+
+    /**
+     * @param array<string, string> $query
+     * @param array<string, mixed> $data
+     */
+    private function handle(string $route, array $query, array $data): Request
+    {
+        $request = new Request($query, $data, ['_route' => $route, 'id' => 'uuid-1']);
+        $event = new ControllerEvent(
+            $this->createStub(HttpKernelInterface::class),
+            static function (): void {
+            },
+            $request,
+            HttpKernelInterface::MAIN_REQUEST,
+        );
+
+        (new MemberPageGuardListener($this->security, $this->members, $this->pages, $this->contentManager))->onKernelController($event);
+
+        return $request;
+    }
+}
