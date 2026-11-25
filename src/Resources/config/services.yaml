@@ -12,6 +12,7 @@ parameters:
     # How long the invitation link works (ISO 8601 interval)
     wsc_sulu_schaufenster.invitation_validity: 'P14D'
     # Sender of the invitation mail, empty = the sender Sulu uses for "forgot password" (set per installation)
+    wsc_sulu_schaufenster.notify_address: ''
     wsc_sulu_schaufenster.mail_sender: ''
 
 services:
@@ -112,3 +113,11 @@ services:
             $pages: '@sulu_page.page_repository'
             $contentManager: '@sulu_content.content_manager'
             $locale: '%wsc_sulu_schaufenster.page_locale%'
+
+    WSC\SuluSchaufenster\Service\ReviewNotifier:
+        arguments:
+            $cache: '@cache.app'
+            $permissions: '%sulu_security.permissions%'
+            $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+            $notifyAddress: '%wsc_sulu_schaufenster.notify_address%'
