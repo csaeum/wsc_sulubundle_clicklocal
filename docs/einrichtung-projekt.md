@@ -60,3 +60,15 @@ bin/adminconsole schaufenster:mitglieder:einladungen-senden --apply
 - Ein technischer Fehler stoppt den Lauf bei der Zeile, die Meldung nennt sie. Was davor angelegt wurde, bleibt. Die Datei kann nach dem Korrigieren erneut laufen, bereits angelegte Zeilen werden dann als „gibt es schon“ gemeldet und übersprungen, sobald `--skip-errors` gesetzt ist.
 - **Einladungen gesammelt senden** erreicht alle Benutzer, die sich noch nie angemeldet haben, auch solche, die früher schon eine Mail bekamen. Jede Person bekommt einen neuen Link, der alte wird ungültig. Ein Merkmal „Einladung schon gesendet“ gibt es noch nicht.
 - Die Branchen landen sowohl bei der Organisation („Meine Organisation“) als auch im Reiter „Excerpt“ der Seite.
+
+## 5. Mitglied löschen
+
+Im Admin: Mitglied öffnen oder in der Liste markieren, „Löschen“. Sulus Bestätigungsfenster listet vorher auf, was mitgelöscht wird (Seite, Benutzer, Rolle, Medien-Ordner mit Anzahl der Dateien, Organisation, Kontaktpersonen). Erst nach der Bestätigung wird gelöscht. Das kann nicht rückgängig gemacht werden.
+
+Auf der Konsole: `bin/adminconsole schaufenster:mitglied:loeschen <ID>` zeigt nur die Liste, mit `--apply` wird gelöscht.
+
+Gelöscht wird alles, auch das, was Sulu sonst aufhebt: Sulus Papierkorb (die Originaldateien wandern dort sonst in einen Ordner) und das Aktivitäts-Protokoll mit Namen und Titeln des Mitglieds. Stoppt das Löschen zwischendurch, bleibt das Mitglied in der Liste und kann erneut gelöscht werden.
+
+**Backups:** Gelöschte Daten stehen weiter in älteren Sicherungen von Datenbank und Dateien. Die Aufbewahrungsfrist der Sicherungen muss deshalb festgelegt und in der Datenschutzerklärung genannt werden (Issue „Backups“). Wird eine Sicherung zurückgespielt, müssen bereits gelöschte Mitglieder erneut gelöscht werden.
+
+Andere Funktionen, die Daten je Mitglied speichern (Kontaktformular, Slides), tragen sich über das Interface `MemberDataRemoverInterface` ein: Der Dienst bekommt das Tag automatisch und wird beim Löschen mit aufgelistet und ausgeführt.

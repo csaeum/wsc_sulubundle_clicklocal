@@ -33,5 +33,6 @@
     "wsc_schaufenster.contact_first_name": "Vorname",
     "wsc_schaufenster.contact_last_name": "Nachname",
     "wsc_schaufenster.contact_email": "E-Mail-Adresse (auch der Benutzername)",
-    "wsc_schaufenster.send_invitation": "Einladung erneut senden"
+    "wsc_schaufenster.send_invitation": "Einladung erneut senden",
+    "sulu_reference.resource.wsc_schaufenster_mitglied_daten": "wird mitgelöscht"
 }
