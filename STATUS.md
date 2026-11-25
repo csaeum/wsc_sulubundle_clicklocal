@@ -5,11 +5,11 @@
 
 ## Aktueller Stand — 2026-11-25
 
-**Aktives Issue:** #9 (Projekt `SuluProjekt_Schaufenster`): Entity `Mitglied` mit Admin-Ansicht, Branch `feature/mitglied-entity`.
-**Erledigt diese Sitzung:** Entwurf `docs/entwurf-mitglieder.md` (PR #1). Entity, Status-Enum, Eingabe-Validierung, Doctrine-Mapping, Migration (Datei), Admin-Klasse mit Liste/Formular, REST-Controller, Routing, Übersetzungen, Tests. CS, PHPStan Level 8, PHPUnit (14 Tests) und `doctrine:schema:validate` im DDEV grün. Migration im DDEV ausgeführt, Liste, Anlegen, Bearbeiten und Löschen im Admin im Browser geprüft.
-**Nächster Schritt:** PR #2 nach grüner CI mergen (Freigabe), dann Entscheidung zur Medienauswahl und #11 (Rechte).
-**Blocker / Offene Fragen:** Medienauswahl für Mitglieder (siehe PR #1, Abschnitt Rechte): Sulu-ACL zeigt fremde Sammlungen nur mit je einem Verbots-Eintrag je Mitglied-Rolle.
-**Stolperfallen:** Listen-Spalten brauchen `<transformer type="number|bool|translation"/>` statt `type` an der Property, Feldtyp für Organisationen ist `single_account_selection`. Die Rolle eines Admins bekommt neue Security-Contexts erst, wenn sie im Admin ergänzt werden. Berechtigungen gelten je Sprache des Benutzers (API mit `locale=en`, wenn die Rolle `en` hat). Resource-Key der Medien-Sammlungs-ACL ist `media`, nicht `collections`. Routing des Bundles muss im Projekt unter `/admin/api` importiert werden (`config/routes/wsc_schaufenster.yaml`).
+**Aktives Issue:** #10 und #11 (Projekt `SuluProjekt_Schaufenster`): automatisches Anlegen eines Mitglieds, Branch `feature/provisioner`.
+**Erledigt:** Entity `Mitglied` mit Admin (#9), „Meine Organisation“ mit Rechte-Absicherung für Medien und Kategorien (PR #3, gemerged), `MitgliedProvisioner` (Ordner, Rolle, Rechte, Seite, Kontakt, Benutzer, Einladung in einer Transaktion) mit Befehl `schaufenster:mitglied:provision`. CS, PHPStan und 67 Tests grün, Ablauf im Projekt-DDEV geprüft (siehe `docs/entwurf-mitglieder.md`, Abschnitt 5).
+**Nächster Schritt:** PR für `feature/provisioner` nach grüner CI mergen (Freigabe), dann Anbindung an das Admin-Formular (Kontaktperson) und den CSV-Import (#37), Einladung erneut senden, Seiten-Bearbeitung für Mitglieder.
+**Blocker / Offene Fragen:** Absenderadresse der Einladungsmail (Issue #34, SPF/DKIM), Domain und Elternseite je Installation.
+**Stolperfallen:** Autowiring von Sulu-Diensten (Sammlungs-Manager, Benutzer-Manager, Zugriffs-Manager, Route-Repository, Token-Generator) klappt im Projekt nicht, sie sind in `services.yaml` explizit eingetragen. Das Anlegen einer Seite (`CreatePageMessage`) braucht eine vorhandene Elternseite. Listen-Spalten brauchen `<transformer type="number|bool|translation"/>` statt `type` an der Property, Feldtyp für Organisationen ist `single_account_selection`. Die Rolle eines Admins bekommt neue Security-Contexts erst, wenn sie im Admin ergänzt werden. Berechtigungen gelten je Sprache des Benutzers (API mit `locale=en`, wenn die Rolle `en` hat). Resource-Key der Medien-Sammlungs-ACL ist `media`, nicht `collections`. Routing des Bundles muss im Projekt unter `/admin/api` importiert werden (`config/routes/wsc_schaufenster.yaml`).
 
 ## Streng beachten (prüft kein Test)
 

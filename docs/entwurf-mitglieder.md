@@ -101,6 +101,19 @@ Ein Service `MitgliedProvisioner`, aufgerufen vom Admin-Controller **und** vom C
 
 Alles in **einer Transaktion** für die Datenbank. Die Seiten-API von Sulu committet selbst, deshalb Rollback per Gegenoperation (aufräumen bei Fehler, statt halbe Mitglieder zu hinterlassen). Der Event-Subscriber aus der Projektbeschreibung wird zu: Subscriber auf „Mitglied persistiert“ ruft den Provisioner. Idempotent, damit ein Wiederholen nach Fehler möglich ist.
 
+### Umsetzung (Stand 2026-11-25)
+
+`MitgliedProvisioner::provision(Mitglied, NewMember, bool $sendInvitation)` legt für ein bestehendes `Mitglied` in **einer Transaktion** an: Medienordner (`Mitgliederdaten/<Name>`), Rolle, Rechte, Seite (veröffentlicht), Kontakt, Benutzer. Danach wird die Einladung verschickt. Bricht ein Schritt ab, bleibt nichts halb angelegt zurück (getestet). Doppeltes Anlegen, vergebene E-Mail und fehlende Absenderadresse werden vorher abgewiesen.
+
+- **Rechte:** je Mitglied ein Eintrag auf den eigenen Ordner (Ansehen, Hinzufügen, Bearbeiten, Löschen), Ansehen auf `Mitgliederdaten` (um zum eigenen Ordner zu kommen) und auf die eigene Seite (Ansehen, Bearbeiten, Veröffentlichen). Rolle: `wsc.schaufenster.meine_organisation` (Ansehen, Bearbeiten) und Lesen auf `sulu.settings.categories`. Am Objekt anderer Mitglieder wird nichts eingetragen.
+- **Seitenadresse:** `/mitglieder/<name>` aus dem Namen, bei Dublette mit Zähler (`-2`). Das Mitglied kann sie nicht ändern.
+- **Benutzer:** Benutzername ist die E-Mail-Adresse, Passwort zufällig und nie ausgegeben.
+- **Einladung:** Link zum Passwort-Setzen mit Sulus eigenem Mechanismus (gleiches Token-Hashing, `/admin/security/reset`), aber **14 Tage** gültig statt 24 Stunden. Der Token ist einmalig. Als Text-Mail, Vorlage `Resources/views/mail/invitation.txt.twig`.
+- **Befehl zum Testen:** `bin/adminconsole schaufenster:mitglied:provision <id> <email> <vorname> <nachname> [--no-mail]`.
+- **Einstellungen** (Parameter, je Installation überschreibbar): `wsc_sulu_schaufenster.webspace_key`, `members_parent_page_uuid` (Pflicht, Seite unter der die Mitglieder-Seiten liegen), `members_url_prefix`, `member_page_template`, `members_collection_key`, `invitation_validity`, `mail_sender`. Ohne gültige Absenderadresse wird keine Mail verschickt.
+- **Noch offen:** Anbindung an das Admin-Formular (Kontaktperson erfassen) und an den CSV-Import, Kontaktformular (Milestone 4), Veröffentlichung nur als Entwurf bei Prüfpflicht, Admin-Ansicht der eigenen Seite für Mitglieder (die Seiten-Bearbeitung braucht eine eigene reduzierte Ansicht, das Recht auf die Seite allein öffnet sie noch nicht), Wiederholen der Einladung, Rückbau bei Löschen (#36/#12).
+- **Beim Einbinden ins Projekt:** `config/routes/wsc_schaufenster.yaml` mit `routing_admin_api.yaml` (Präfix `/admin/api`) und den Parameter `members_parent_page_uuid` setzen.
+
 ## 6. Deaktivieren und Löschen (#36, #12)
 
 - **Pausieren:** Status `pausiert`, Seite unveröffentlicht (Vorzustand merken), User gesperrt (`enabled=false`), Slides raus aus Monitoren, Formular nimmt nichts an. Reaktivieren stellt den Vorzustand her. Nichts wird gelöscht.
