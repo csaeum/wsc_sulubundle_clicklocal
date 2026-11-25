@@ -40,6 +40,16 @@ final class MemberCsvReaderTest extends TestCase
         self::assertSame('Bäckerei|Café', $records[0]->get('branche'));
     }
 
+    public function testFirmennameMakesNameTheLastName(): void
+    {
+        $records = (new MemberCsvReader())->read($this->file("Firmenname;Name;Vorname;E-Mail\nBlumen Berta;Blume;Berta;berta@example.com\n"));
+
+        self::assertSame('Blumen Berta', $records[0]->get('name'));
+        self::assertSame('Blume', $records[0]->get('nachname'));
+        self::assertSame('Berta', $records[0]->get('vorname'));
+        self::assertSame('berta@example.com', $records[0]->get('email'));
+    }
+
     public function testDetectsComma(): void
     {
         $records = (new MemberCsvReader())->read($this->file("name,email,vorname,nachname\nBlumen,b@example.com,Berta,Blume\n"));

@@ -18,6 +18,7 @@ use WSC\SuluSchaufenster\Dto\CsvRecord;
 /**
  * Reads the import file: UTF-8 (with or without BOM), semicolon or comma, first line is the header.
  * Columns: name, email, vorname, nachname and optionally branche (several industries separated by "|").
+ * Also understood: "Firmenname" (company) together with "Name" (last name), as in the list of the first installation.
  * Problems of the whole file stop here, problems of single lines are found later by the importer.
  */
 class MemberCsvReader
@@ -32,6 +33,7 @@ class MemberCsvReader
         'e-mail-adresse' => 'email',
         'organisation' => 'name',
         'firma' => 'name',
+        'firmenname' => 'name',
         'branchen' => 'branche',
         'first name' => 'vorname',
         'last name' => 'nachname',
@@ -112,10 +114,14 @@ class MemberCsvReader
      */
     private function header(array $cells): array
     {
+        $lower = \array_map(static fn (string $cell): string => \mb_strtolower($cell), $cells);
+
+        // With a separate company column ("Firmenname", "Firma", "Organisation") a plain "Name" is the last name
+        $companyColumn = [] !== \array_intersect($lower, ['firmenname', 'firma', 'organisation']);
+
         $header = [];
-        foreach ($cells as $cell) {
-            $name = \mb_strtolower($cell);
-            $header[] = self::ALIASES[$name] ?? $name;
+        foreach ($lower as $name) {
+            $header[] = $companyColumn && 'name' === $name ? 'nachname' : (self::ALIASES[$name] ?? $name);
         }
 
         $missing = \array_diff(self::REQUIRED, $header);

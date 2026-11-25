@@ -41,7 +41,7 @@ Für den Start mit vielen Mitgliedern. Es gibt zwei Befehle, beide zeigen ohne `
 | `vorname`, `nachname` | ja | Kontaktperson, die den Zugang bekommt |
 | `branche` | nein | Name einer Branche aus den Kategorien unter dem Schlüssel `branchen`. Mehrere mit `|` trennen |
 
-Eine Spalte `Organisation` oder `Firma` zählt als `name`, `E-Mail` und `Mail` als `email`. Höchstens 2000 Zeilen pro Datei. Enthält ein Text das Trennzeichen, gehört er in Anführungszeichen.
+Eine Spalte `Firmenname`, `Firma` oder `Organisation` zählt als `name`, `E-Mail` und `Mail` als `email`. Gibt es eine solche Firmenspalte, ist eine Spalte `Name` der Nachname (so ist die Liste aus Küps aufgebaut: `Firmenname;Name;Vorname;E-Mail`). Höchstens 2000 Zeilen pro Datei. Enthält ein Text das Trennzeichen, gehört er in Anführungszeichen.
 
 ```bash
 # 1. Bericht: was würde angelegt, welche Zeilen sind fehlerhaft (ändert nichts)
