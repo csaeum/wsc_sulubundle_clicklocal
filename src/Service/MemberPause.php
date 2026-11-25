@@ -42,13 +42,17 @@ class MemberPause
 
     public function pause(Mitglied $mitglied): void
     {
-        $mitglied->setVisibleBeforePause($this->isPublished($mitglied));
+        // Sulu empties the live version when a page goes offline, so the comparison with the draft has to be made now:
+        // a page whose draft holds changes that no admin has approved does not come back online by itself
+        $wasOnline = $this->isPublished($mitglied);
+        $comesBack = $wasOnline && !($mitglied->isReviewRequired() && $this->hasUnpublishedChanges($mitglied));
         $mitglied->setStatus(MitgliedStatus::Pausiert);
         $mitglied->touch();
 
-        if (true === $mitglied->getVisibleBeforePause()) {
+        if ($wasOnline) {
             $this->transition($mitglied, 'unpublish');
         }
+        $mitglied->setVisibleBeforePause($comesBack);
         foreach ($this->users->of($mitglied) as $user) {
             $user->setEnabled(false);
         }
@@ -63,8 +67,8 @@ class MemberPause
         foreach ($this->users->of($mitglied) as $user) {
             $user->setEnabled(true);
         }
-        // Only what was online before comes back online, and not for a member who needs a review: the draft stays for an admin
-        if (true === $mitglied->getVisibleBeforePause() && !$mitglied->isReviewRequired()) {
+        // Only what was online before comes back online (decided when pausing, see pause())
+        if (true === $mitglied->getVisibleBeforePause()) {
             $this->transition($mitglied, 'publish');
         }
         $mitglied->setVisibleBeforePause(null);
@@ -81,6 +85,31 @@ class MemberPause
             new ApplyWorkflowTransitionPageMessage(['uuid' => $mitglied->getPageUuid()], $this->locale, $transition),
             [new EnableFlushStamp()],
         ));
+    }
+
+    /**
+     * True when the draft differs from the live version, or when that cannot be told (then nothing goes online).
+     * Only meaningful while the page is online.
+     */
+    private function hasUnpublishedChanges(Mitglied $mitglied): bool
+    {
+        if (null === $mitglied->getPageUuid()) {
+            return false;
+        }
+
+        try {
+            $versions = [];
+            foreach ([DimensionContentInterface::STAGE_DRAFT, DimensionContentInterface::STAGE_LIVE] as $stage) {
+                $attributes = ['locale' => $this->locale, 'stage' => $stage];
+                $page = $this->pages->getOneBy(['uuid' => $mitglied->getPageUuid(), 'loadGhost' => true] + $attributes, [PageRepositoryInterface::GROUP_SELECT_PAGE_ADMIN => true]);
+                $content = $this->contentManager->resolve($page, $attributes);
+                $versions[] = [$content->getTitle(), $content->getTemplateKey(), $content->getTemplateData()];
+            }
+        } catch (\Throwable) {
+            return true;
+        }
+
+        return $versions[0] != $versions[1];
     }
 
     private function isPublished(Mitglied $mitglied): bool
