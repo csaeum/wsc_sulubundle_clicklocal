@@ -1,0 +1,36 @@
+# Admin API of the WSC Sulu Schaufenster Bundle. Import in the project under the Sulu admin API prefix:
+#   resource: '@WSCSuluSchaufensterBundle/Resources/config/routing_admin_api.yaml'
+#   prefix: /admin/api
+
+wsc_schaufenster.get_mitglieder:
+    path: /schaufenster/mitglieder.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\MitgliedController::cgetAction
+    methods: GET
+    defaults: { _format: json }
+
+wsc_schaufenster.get_mitglied:
+    path: /schaufenster/mitglieder/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\MitgliedController::getAction
+    methods: GET
+    requirements: { id: '\d+' }
+    defaults: { _format: json }
+
+wsc_schaufenster.post_mitglied:
+    path: /schaufenster/mitglieder.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\MitgliedController::postAction
+    methods: POST
+    defaults: { _format: json }
+
+wsc_schaufenster.put_mitglied:
+    path: /schaufenster/mitglieder/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\MitgliedController::putAction
+    methods: PUT
+    requirements: { id: '\d+' }
+    defaults: { _format: json }
+
+wsc_schaufenster.delete_mitglied:
+    path: /schaufenster/mitglieder/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\MitgliedController::deleteAction
+    methods: DELETE
+    requirements: { id: '\d+' }
+    defaults: { _format: json }

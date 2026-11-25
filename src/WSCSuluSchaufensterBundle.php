@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace WSC\SuluSchaufenster;
 
+use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
+use WSC\SuluSchaufenster\DependencyInjection\WSCSuluSchaufensterExtension;
 
 /**
  * Sulu bundle for members, monitors and the slideshow with approval workflow.
@@ -23,4 +25,16 @@ use Symfony\Component\HttpKernel\Bundle\Bundle;
  */
 final class WSCSuluSchaufensterBundle extends Bundle
 {
+    /**
+     * The alias "wsc_sulu_schaufenster" is derived from the package name, not from the class name.
+     */
+    public function getContainerExtension(): ExtensionInterface
+    {
+        $extension = $this->extension;
+        if (!$extension instanceof ExtensionInterface) {
+            $extension = $this->extension = new WSCSuluSchaufensterExtension();
+        }
+
+        return $extension;
+    }
 }

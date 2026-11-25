@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="WSC\SuluSchaufenster\Entity\Mitglied" table="wsc_schaufenster_mitglieder">
+        <id name="id" type="integer" column="id">
+            <generator strategy="AUTO"/>
+        </id>
+
+        <one-to-one field="account" target-entity="Sulu\Bundle\ContactBundle\Entity\AccountInterface">
+            <join-column name="account_id" referenced-column-name="id" nullable="false" unique="true" on-delete="RESTRICT"/>
+        </one-to-one>
+
+        <field name="pageUuid" column="page_uuid" type="string" length="36" nullable="true"/>
+        <field name="formId" column="form_id" type="integer" nullable="true"/>
+        <field name="roleId" column="role_id" type="integer" nullable="true"/>
+        <field name="status" column="status" type="string" length="16" enum-type="WSC\SuluSchaufenster\Entity\MitgliedStatus"/>
+        <field name="maxSlides" column="max_slides" type="integer" nullable="true"/>
+        <field name="maxSlidesPerMonitor" column="max_slides_per_monitor" type="integer" nullable="true"/>
+        <field name="reviewRequired" column="review_required" type="boolean"/>
+        <field name="visibleBeforePause" column="visible_before_pause" type="boolean" nullable="true"/>
+        <field name="createdAt" column="created_at" type="datetime_immutable"/>
+        <field name="updatedAt" column="updated_at" type="datetime_immutable"/>
+    </entity>
+
+</doctrine-mapping>

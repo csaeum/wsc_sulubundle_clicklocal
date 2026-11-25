@@ -1,0 +1,76 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of WSC Sulu Schaufenster Bundle.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
+namespace WSC\SuluSchaufenster\DependencyInjection;
+
+use Symfony\Component\Config\FileLocator;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Extension\Extension;
+use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
+use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
+use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
+use WSC\SuluSchaufenster\Entity\Mitglied;
+
+/**
+ * Registers services, bundle migrations and the admin resources (lists, forms, routes of the member resource).
+ */
+final class WSCSuluSchaufensterExtension extends Extension implements PrependExtensionInterface
+{
+    public const ALIAS = 'wsc_sulu_schaufenster';
+
+    public const MIGRATIONS_NAMESPACE = 'WSC\\SuluSchaufenster\\Migrations';
+
+    public function prepend(ContainerBuilder $container): void
+    {
+        $resources = \dirname(__DIR__) . '/Resources/config';
+
+        if ($container->hasExtension('doctrine_migrations')) {
+            $container->prependExtensionConfig('doctrine_migrations', [
+                'migrations_paths' => [self::MIGRATIONS_NAMESPACE => \dirname(__DIR__) . '/Migrations'],
+            ]);
+        }
+
+        if ($container->hasExtension('sulu_admin')) {
+            $container->prependExtensionConfig('sulu_admin', [
+                'lists' => ['directories' => [$resources . '/lists']],
+                'forms' => ['directories' => [$resources . '/forms']],
+                'resources' => [
+                    Mitglied::RESOURCE_KEY => [
+                        'routes' => [
+                            'list' => 'wsc_schaufenster.get_mitglieder',
+                            'detail' => 'wsc_schaufenster.get_mitglied',
+                        ],
+                        'views' => [
+                            'list' => MitgliedAdmin::LIST_VIEW,
+                            'detail' => MitgliedAdmin::EDIT_FORM_VIEW,
+                        ],
+                    ],
+                ],
+            ]);
+        }
+    }
+
+    /**
+     * @param array<array<mixed>> $configs
+     */
+    public function load(array $configs, ContainerBuilder $container): void
+    {
+        $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
+        $loader->load('services.yaml');
+    }
+
+    public function getAlias(): string
+    {
+        return self::ALIAS;
+    }
+}

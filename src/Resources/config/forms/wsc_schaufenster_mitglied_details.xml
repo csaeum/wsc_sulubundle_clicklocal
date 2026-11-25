@@ -1,0 +1,64 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd">
+    <key>wsc_schaufenster_mitglied_details</key>
+
+    <properties>
+        <property name="account" type="single_selection" mandatory="true">
+            <meta>
+                <title>wsc_schaufenster.organisation</title>
+                <info_text>wsc_schaufenster.organisation_info</info_text>
+            </meta>
+            <params>
+                <param name="default_type" value="auto_complete"/>
+                <param name="resource_key" value="accounts"/>
+                <param name="types" type="collection">
+                    <param name="auto_complete">
+                        <param name="display_property" value="name"/>
+                        <param name="search_properties" type="collection">
+                            <param name="name"/>
+                        </param>
+                    </param>
+                </param>
+            </params>
+        </property>
+
+        <property name="status" type="single_select" mandatory="true" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.status</title>
+            </meta>
+            <params>
+                <param name="default_value" value="aktiv"/>
+                <param name="values" type="collection">
+                    <param name="aktiv"><meta><title>wsc_schaufenster.status_aktiv</title></meta></param>
+                    <param name="pausiert"><meta><title>wsc_schaufenster.status_pausiert</title></meta></param>
+                </param>
+            </params>
+        </property>
+
+        <property name="reviewRequired" type="checkbox" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.review_required</title>
+                <info_text>wsc_schaufenster.review_required_info</info_text>
+            </meta>
+            <params>
+                <param name="type" value="toggler"/>
+            </params>
+        </property>
+
+        <property name="maxSlides" type="number" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.max_slides</title>
+                <info_text>wsc_schaufenster.max_slides_info</info_text>
+            </meta>
+        </property>
+
+        <property name="maxSlidesPerMonitor" type="number" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.max_slides_per_monitor</title>
+                <info_text>wsc_schaufenster.max_slides_per_monitor_info</info_text>
+            </meta>
+        </property>
+    </properties>
+</form>
