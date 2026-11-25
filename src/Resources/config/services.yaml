@@ -24,3 +24,7 @@ services:
     WSC\SuluSchaufenster\Service\OrganisationProfile:
         arguments:
             $categoryRootKey: '%wsc_sulu_schaufenster.category_root_key%'
+
+    WSC\SuluSchaufenster\EventListener\MemberCategoryScopeListener:
+        arguments:
+            $rootKey: '%wsc_sulu_schaufenster.category_root_key%'
