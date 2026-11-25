@@ -1,0 +1,14 @@
+{
+    "wsc_schaufenster.mitglieder": "Members",
+    "wsc_schaufenster.organisation": "Organisation",
+    "wsc_schaufenster.organisation_info": "Create the organisation (Contacts → Organisations) first. It cannot be changed after creating the member.",
+    "wsc_schaufenster.status": "Status",
+    "wsc_schaufenster.status_aktiv": "Active",
+    "wsc_schaufenster.status_pausiert": "Paused",
+    "wsc_schaufenster.review_required": "Review required",
+    "wsc_schaufenster.review_required_info": "Off: the member publishes directly. On: changes go live only after an admin approves.",
+    "wsc_schaufenster.max_slides": "Slides in total (X)",
+    "wsc_schaufenster.max_slides_info": "Leave empty for the default (100).",
+    "wsc_schaufenster.max_slides_per_monitor": "Slides per monitor (Y)",
+    "wsc_schaufenster.max_slides_per_monitor_info": "Leave empty for the default (5)."
+}

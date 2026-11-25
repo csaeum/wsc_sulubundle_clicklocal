@@ -1,0 +1,186 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of WSC Sulu Schaufenster Bundle.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
+namespace WSC\SuluSchaufenster\Controller\Admin;
+
+use Doctrine\ORM\EntityManagerInterface;
+use FOS\RestBundle\View\ViewHandlerInterface;
+use Sulu\Bundle\ContactBundle\Entity\AccountInterface;
+use Sulu\Component\Rest\AbstractRestController;
+use Sulu\Component\Rest\ListBuilder\Doctrine\DoctrineListBuilderFactoryInterface;
+use Sulu\Component\Rest\ListBuilder\Metadata\FieldDescriptorFactoryInterface;
+use Sulu\Component\Rest\ListBuilder\PaginatedRepresentation;
+use Sulu\Component\Rest\RestHelperInterface;
+use Sulu\Component\Security\SecuredControllerInterface;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
+use WSC\SuluSchaufenster\Dto\MitgliedPayload;
+use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluSchaufenster\Entity\MitgliedStatus;
+
+/**
+ * Admin API for the member list and form. Only for users with the security context of MitgliedAdmin
+ * (the SuluSecurityListener checks it from getSecurityContext() before every action).
+ */
+final class MitgliedController extends AbstractRestController implements SecuredControllerInterface
+{
+    public function __construct(
+        ViewHandlerInterface $viewHandler,
+        private readonly EntityManagerInterface $entityManager,
+        private readonly RestHelperInterface $restHelper,
+        private readonly FieldDescriptorFactoryInterface $fieldDescriptorFactory,
+        private readonly DoctrineListBuilderFactoryInterface $listBuilderFactory,
+    ) {
+        parent::__construct($viewHandler);
+    }
+
+    public function cgetAction(Request $request): Response
+    {
+        $fieldDescriptors = $this->fieldDescriptorFactory->getFieldDescriptors(Mitglied::RESOURCE_KEY);
+        $listBuilder = $this->listBuilderFactory->create(Mitglied::class);
+        $this->restHelper->initializeListBuilder($listBuilder, $fieldDescriptors ?? []);
+
+        return $this->handleView($this->view(new PaginatedRepresentation(
+            $this->statusAsTranslationKey($listBuilder->execute()),
+            Mitglied::RESOURCE_KEY,
+            (int) $listBuilder->getCurrentPage(),
+            (int) $listBuilder->getLimit(),
+            (int) $listBuilder->count(),
+        )));
+    }
+
+    public function getAction(int $id): Response
+    {
+        $mitglied = $this->entityManager->find(Mitglied::class, $id);
+
+        return null === $mitglied
+            ? $this->handleView($this->view(['code' => 404, 'message' => 'Mitglied nicht gefunden.'], 404))
+            : $this->handleView($this->view($this->toArray($mitglied)));
+    }
+
+    public function postAction(Request $request): Response
+    {
+        try {
+            $payload = MitgliedPayload::fromArray($request->getPayload()->all(), true);
+        } catch (\InvalidArgumentException $e) {
+            return $this->error($e->getMessage());
+        }
+
+        $account = $this->entityManager->find(AccountInterface::class, (int) $payload->accountId);
+        if (null === $account) {
+            return $this->error('Organisation nicht gefunden.');
+        }
+        if (null !== $this->entityManager->getRepository(Mitglied::class)->findOneBy(['account' => $account])) {
+            return $this->error('Diese Organisation ist bereits Mitglied.');
+        }
+
+        $mitglied = new Mitglied($account);
+        $this->apply($mitglied, $payload);
+        $this->entityManager->persist($mitglied);
+        $this->entityManager->flush();
+
+        return $this->handleView($this->view($this->toArray($mitglied)));
+    }
+
+    public function putAction(Request $request, int $id): Response
+    {
+        $mitglied = $this->entityManager->find(Mitglied::class, $id);
+        if (null === $mitglied) {
+            return $this->handleView($this->view(['code' => 404, 'message' => 'Mitglied nicht gefunden.'], 404));
+        }
+
+        try {
+            // The organisation of an existing member never changes
+            $payload = MitgliedPayload::fromArray($request->getPayload()->all(), false);
+        } catch (\InvalidArgumentException $e) {
+            return $this->error($e->getMessage());
+        }
+
+        $this->apply($mitglied, $payload);
+        $this->entityManager->flush();
+
+        return $this->handleView($this->view($this->toArray($mitglied)));
+    }
+
+    public function deleteAction(int $id): Response
+    {
+        $mitglied = $this->entityManager->find(Mitglied::class, $id);
+        if (null !== $mitglied) {
+            // Only the record itself. The full cascade (page, role, users, form, slides, files) is issue #12.
+            $this->entityManager->remove($mitglied);
+            $this->entityManager->flush();
+        }
+
+        return new Response('', Response::HTTP_NO_CONTENT);
+    }
+
+    public function getSecurityContext(): string
+    {
+        return MitgliedAdmin::SECURITY_CONTEXT;
+    }
+
+    public function getLocale(Request $request): ?string
+    {
+        return null;
+    }
+
+    /**
+     * The list builder hydrates the status enum as an object. The admin list needs the plain
+     * value, its translation column adds the prefix.
+     *
+     * @param array<int, array<string, mixed>> $rows
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function statusAsTranslationKey(array $rows): array
+    {
+        foreach ($rows as &$row) {
+            if ($row['status'] instanceof MitgliedStatus) {
+                $row['status'] = $row['status']->value;
+            }
+        }
+
+        return $rows;
+    }
+
+    private function apply(Mitglied $mitglied, MitgliedPayload $payload): void
+    {
+        $mitglied->setStatus($payload->status)
+            ->setMaxSlides($payload->maxSlides)
+            ->setMaxSlidesPerMonitor($payload->maxSlidesPerMonitor)
+            ->setReviewRequired($payload->reviewRequired);
+        $mitglied->touch();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function toArray(Mitglied $mitglied): array
+    {
+        return [
+            'id' => $mitglied->getId(),
+            'account' => $mitglied->getAccount()->getId(),
+            'accountName' => $mitglied->getAccount()->getName(),
+            'status' => $mitglied->getStatus()->value,
+            'maxSlides' => $mitglied->getMaxSlides(),
+            'maxSlidesPerMonitor' => $mitglied->getMaxSlidesPerMonitor(),
+            'reviewRequired' => $mitglied->isReviewRequired(),
+        ];
+    }
+
+    private function error(string $message): Response
+    {
+        return $this->handleView($this->view(['code' => 400, 'message' => $message], 400));
+    }
+}

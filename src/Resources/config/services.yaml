@@ -1,0 +1,14 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    WSC\SuluSchaufenster\:
+        resource: '../../*'
+        exclude: '../../{DependencyInjection,Dto,Entity,Migrations,Resources,WSCSuluSchaufensterBundle.php}'
+
+    WSC\SuluSchaufenster\Controller\:
+        resource: '../../Controller'
+        public: true
+        tags: ['controller.service_arguments']

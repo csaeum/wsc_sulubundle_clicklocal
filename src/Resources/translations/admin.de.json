@@ -1,0 +1,14 @@
+{
+    "wsc_schaufenster.mitglieder": "Mitglieder",
+    "wsc_schaufenster.organisation": "Organisation",
+    "wsc_schaufenster.organisation_info": "Die Organisation (Kontakte → Organisationen) muss vorher angelegt sein. Sie kann nach dem Anlegen nicht mehr gewechselt werden.",
+    "wsc_schaufenster.status": "Status",
+    "wsc_schaufenster.status_aktiv": "Aktiv",
+    "wsc_schaufenster.status_pausiert": "Pausiert",
+    "wsc_schaufenster.review_required": "Prüfung erforderlich",
+    "wsc_schaufenster.review_required_info": "Aus: Das Mitglied veröffentlicht direkt. An: Änderungen gehen erst nach Freigabe durch einen Admin live.",
+    "wsc_schaufenster.max_slides": "Slides gesamt (X)",
+    "wsc_schaufenster.max_slides_info": "Leer lassen für den Standard (100).",
+    "wsc_schaufenster.max_slides_per_monitor": "Slides pro Monitor (Y)",
+    "wsc_schaufenster.max_slides_per_monitor_info": "Leer lassen für den Standard (5)."
+}
