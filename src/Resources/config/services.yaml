@@ -106,3 +106,9 @@ services:
         arguments:
             $accessControlManager: '@sulu_security.access_control_manager'
             $permissions: '%sulu_security.permissions%'
+
+    WSC\SuluSchaufenster\Service\MemberPause:
+        arguments:
+            $pages: '@sulu_page.page_repository'
+            $contentManager: '@sulu_content.content_manager'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'

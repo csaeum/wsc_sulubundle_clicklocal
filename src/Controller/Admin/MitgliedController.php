@@ -30,6 +30,7 @@ use WSC\SuluSchaufenster\Entity\Mitglied;
 use WSC\SuluSchaufenster\Entity\MitgliedStatus;
 use WSC\SuluSchaufenster\Service\InvitationResender;
 use WSC\SuluSchaufenster\Service\MemberPageAccess;
+use WSC\SuluSchaufenster\Service\MemberPause;
 use WSC\SuluSchaufenster\Service\MemberTeardown;
 use WSC\SuluSchaufenster\Service\MitgliedProvisioner;
 
@@ -49,6 +50,7 @@ final class MitgliedController extends AbstractRestController implements Secured
         private readonly InvitationResender $invitations,
         private readonly MemberTeardown $teardown,
         private readonly MemberPageAccess $pageAccess,
+        private readonly MemberPause $pause,
     ) {
         parent::__construct($viewHandler);
     }
@@ -153,8 +155,16 @@ final class MitgliedController extends AbstractRestController implements Secured
         }
 
         $reviewBefore = $mitglied->isReviewRequired();
+        $statusBefore = $mitglied->getStatus();
         $this->apply($mitglied, $payload);
         $this->entityManager->flush();
+        if ($statusBefore !== $payload->status) {
+            try {
+                MitgliedStatus::Pausiert === $payload->status ? $this->pause->pause($mitglied) : $this->pause->resume($mitglied);
+            } catch (\Throwable $e) {
+                return $this->error('Der Status konnte nicht vollständig umgestellt werden: '.$e->getMessage());
+            }
+        }
         if ($reviewBefore !== $mitglied->isReviewRequired()) {
             $this->pageAccess->apply($mitglied);
         }
@@ -231,8 +241,8 @@ final class MitgliedController extends AbstractRestController implements Secured
 
     private function apply(Mitglied $mitglied, MitgliedPayload $payload): void
     {
-        $mitglied->setStatus($payload->status)
-            ->setMaxSlides($payload->maxSlides)
+        // The status itself is set by MemberPause, together with page and logins
+        $mitglied->setMaxSlides($payload->maxSlides)
             ->setMaxSlidesPerMonitor($payload->maxSlidesPerMonitor)
             ->setReviewRequired($payload->reviewRequired);
         $mitglied->touch();

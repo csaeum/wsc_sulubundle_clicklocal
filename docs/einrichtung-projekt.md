@@ -82,3 +82,9 @@ Der Titel der Mitglieder-Seite ist der Name der Organisation. Ändert das Mitgli
 Ist beim Mitglied „Prüfung erforderlich“ gesetzt, darf es die eigene Seite nur als Entwurf speichern. Dafür wird der Rolle des Mitglieds das Sulu-Recht „live“ auf der eigenen Seite entzogen (der Knopf „Veröffentlichen“ verschwindet), und der Server lehnt „Veröffentlichen“ zusätzlich ab. Admins sehen den Entwurf an der Seite und veröffentlichen ihn. Das Recht wird beim Umschalten des Hakens im Mitglieder-Formular sofort nachgezogen. Ein Namenswechsel ändert bei Prüfpflicht nur den Entwurf.
 
 Was noch fehlt: die Benachrichtigung der Admins (E-Mail und Hinweis im Admin) und eine Liste der Seiten mit offenem Entwurf. Bereits veröffentlichte Inhalte bleiben sichtbar, bis ein Admin etwas anderes veröffentlicht.
+
+## 8. Mitglied pausieren
+
+Im Mitglieder-Formular den Status auf „pausiert“ stellen und speichern. Dann geht die Seite offline (404, fällt aus der Sitemap), und die Benutzer des Mitglieds werden gesperrt. Nichts wird gelöscht. Beim Zurückstellen auf „aktiv“ werden die Benutzer wieder freigegeben, und die Seite geht wieder online, wenn sie vor der Pause online war (eine reine Entwurfsseite bleibt Entwurf, bei Prüfpflicht bleibt der Entwurf für einen Admin). Beim Anlegen eines neuen Mitglieds ist der Status immer „aktiv“.
+
+Offen: Slides werden mit den Monitoren (Milestone 5) aus der Anzeige genommen. Ob eine schon laufende Anmeldung sofort endet, ist nicht geprüft; neue Anmeldungen und „Passwort vergessen“ sind gesperrt.
