@@ -31,6 +31,11 @@
             </transformer>
         </property>
 
+        <property name="pendingReview" visibility="always" searchability="no" translation="wsc_schaufenster.pending_review">
+            <field-name>reviewRequired</field-name>
+            <entity-name>WSC\SuluSchaufenster\Entity\Mitglied</entity-name>
+        </property>
+
         <property name="maxSlides" visibility="yes" searchability="no" translation="wsc_schaufenster.max_slides">
             <field-name>maxSlides</field-name>
             <entity-name>WSC\SuluSchaufenster\Entity\Mitglied</entity-name>

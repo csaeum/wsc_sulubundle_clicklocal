@@ -121,3 +121,7 @@ services:
             $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
             $locale: '%wsc_sulu_schaufenster.page_locale%'
             $notifyAddress: '%wsc_sulu_schaufenster.notify_address%'
+
+    WSC\SuluSchaufenster\Service\ReviewPending:
+        arguments:
+            $locale: '%wsc_sulu_schaufenster.page_locale%'

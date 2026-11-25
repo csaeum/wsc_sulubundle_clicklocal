@@ -33,6 +33,7 @@ use WSC\SuluSchaufenster\Service\MemberPageAccess;
 use WSC\SuluSchaufenster\Service\MemberPause;
 use WSC\SuluSchaufenster\Service\MemberTeardown;
 use WSC\SuluSchaufenster\Service\MitgliedProvisioner;
+use WSC\SuluSchaufenster\Service\ReviewPending;
 
 /**
  * Admin API for the member list and form. Only for users with the security context of MitgliedAdmin
@@ -51,6 +52,7 @@ final class MitgliedController extends AbstractRestController implements Secured
         private readonly MemberTeardown $teardown,
         private readonly MemberPageAccess $pageAccess,
         private readonly MemberPause $pause,
+        private readonly ReviewPending $reviewPending,
     ) {
         parent::__construct($viewHandler);
     }
@@ -62,7 +64,7 @@ final class MitgliedController extends AbstractRestController implements Secured
         $this->restHelper->initializeListBuilder($listBuilder, $fieldDescriptors ?? []);
 
         return $this->handleView($this->view(new PaginatedRepresentation(
-            $this->statusAsTranslationKey($listBuilder->execute()),
+            $this->withReviewHint($this->statusAsTranslationKey($listBuilder->execute())),
             Mitglied::RESOURCE_KEY,
             (int) $listBuilder->getCurrentPage(),
             (int) $listBuilder->getLimit(),
@@ -234,6 +236,24 @@ final class MitgliedController extends AbstractRestController implements Secured
             if ($row['status'] instanceof MitgliedStatus) {
                 $row['status'] = $row['status']->value;
             }
+        }
+
+        return $rows;
+    }
+
+    /**
+     * The list column "Zu prüfen" has the review flag as its field only to be selectable; its value is set here:
+     * a text for members whose draft waits for an admin, empty for all others.
+     *
+     * @param array<int, array<string, mixed>> $rows
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function withReviewHint(array $rows): array
+    {
+        $pending = \array_flip($this->reviewPending->among(\array_values(\array_map(static fn (array $row): int => (int) $row['id'], $rows))));
+        foreach ($rows as &$row) {
+            $row['pendingReview'] = isset($pending[(int) $row['id']]) ? 'Zu prüfen' : '';
         }
 
         return $rows;
