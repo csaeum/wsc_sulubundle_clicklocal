@@ -70,6 +70,14 @@ final class MitgliedAdmin extends Admin
         if ($this->securityChecker->hasPermission(self::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
             $formActions[] = new ToolbarAction('sulu_admin.save');
         }
+        $editActions = $formActions;
+        if ($this->securityChecker->hasPermission(self::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
+            // A save with action=invite: the controller only sends the invitation again
+            $editActions[] = new ToolbarAction('sulu_admin.save', [
+                'label' => 'wsc_schaufenster.send_invitation',
+                'options' => ['action' => 'invite'],
+            ]);
+        }
         if ($this->securityChecker->hasPermission(self::SECURITY_CONTEXT, PermissionTypes::DELETE)) {
             $formActions[] = new ToolbarAction('sulu_admin.delete');
             $listActions[] = new ToolbarAction('sulu_admin.delete');
@@ -110,7 +118,7 @@ final class MitgliedAdmin extends Admin
                 ->setResourceKey(Mitglied::RESOURCE_KEY)
                 ->setFormKey('wsc_schaufenster_mitglied_details')
                 ->setTabTitle('sulu_admin.details')
-                ->addToolbarActions($formActions)
+                ->addToolbarActions($editActions)
                 ->setParent(self::EDIT_FORM_VIEW),
         );
     }
