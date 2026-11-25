@@ -1,6 +1,6 @@
 # Entwurf: Mitglieder, Rechte und „Meine Organisation“ (Milestone 3)
 
-Status: **Entwurf zur Freigabe**, noch nichts gebaut. Entscheidung vom 2026-11-25: Weg 1 (eigenes Formular, Rechteprüfung im eigenen Controller).
+Status: **Entwurf, Entscheidungen freigegeben (Abschnitt 8)**, noch nichts gebaut. Entscheidung vom 2026-11-25: Weg 1 (eigenes Formular, Rechteprüfung im eigenen Controller).
 
 ## 1. Grundidee (Hybridmodell)
 
@@ -85,8 +85,8 @@ Alles in **einer Transaktion** für die Datenbank. Die Seiten-API von Sulu commi
 6. Issues #36, #12: Pausieren, Löschen mit Kaskade.
 7. Issue #37: CSV-Import auf dem Provisioner.
 
-## 8. Entscheidungen, die ich von dir brauche
+## 8. Entschieden (2026-11-25)
 
-- Account als Quelle der Wahrheit (Abschnitt 4) bedeutet, dass Mitglieder Adresse/Telefon nur noch dort pflegen. Einverstanden?
-- Slug der Seite: aus dem Namen, bei Dublette Zähler anhängen. Soll das Mitglied die URL später selbst ändern dürfen? Vorschlag: nein.
-- Max. 2 Benutzer je Mitglied: Zweiten Benutzer legt der Admin an oder das Mitglied selbst einladen? Vorschlag: nur Admin.
+- **Account als Quelle der Wahrheit** für Adresse, Telefon und Webseite. Mitglieder pflegen sie nur in „Meine Organisation“. Die Templates aus Milestone 2 werden dafür beim Bau von #9/#10 angepasst.
+- **Slug der Seite:** aus dem Namen, bei Dublette Zähler anhängen. Das Mitglied ändert die URL **nicht** selbst (nur Admin).
+- **Zweiter Benutzer:** legt nur der Admin an, höchstens 2 je Mitglied.
