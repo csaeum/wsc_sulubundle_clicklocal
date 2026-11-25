@@ -29,6 +29,7 @@ use WSC\SuluSchaufenster\Dto\MitgliedPayload;
 use WSC\SuluSchaufenster\Entity\Mitglied;
 use WSC\SuluSchaufenster\Entity\MitgliedStatus;
 use WSC\SuluSchaufenster\Service\InvitationResender;
+use WSC\SuluSchaufenster\Service\MemberTeardown;
 use WSC\SuluSchaufenster\Service\MitgliedProvisioner;
 
 /**
@@ -45,6 +46,7 @@ final class MitgliedController extends AbstractRestController implements Secured
         private readonly DoctrineListBuilderFactoryInterface $listBuilderFactory,
         private readonly MitgliedProvisioner $provisioner,
         private readonly InvitationResender $invitations,
+        private readonly MemberTeardown $teardown,
     ) {
         parent::__construct($viewHandler);
     }
@@ -154,13 +156,39 @@ final class MitgliedController extends AbstractRestController implements Secured
         return $this->handleView($this->view($this->toArray($mitglied)));
     }
 
-    public function deleteAction(int $id): Response
+    public function deleteAction(Request $request, int $id): Response
     {
         $mitglied = $this->entityManager->find(Mitglied::class, $id);
-        if (null !== $mitglied) {
-            // Only the record itself. The full cascade (page, role, users, form, slides, files) is issue #12.
-            $this->entityManager->remove($mitglied);
-            $this->entityManager->flush();
+        if (null === $mitglied) {
+            return new Response('', Response::HTTP_NO_CONTENT);
+        }
+
+        // Without "force" nothing is deleted: the answer is the list of what would go, which Sulu's admin shows in
+        // its confirmation dialog (the same answer it gets for entries that others refer to) and sends again with force
+        if (!$request->query->getBoolean('force')) {
+            $lines = $this->teardown->describe($mitglied);
+
+            return $this->handleView($this->view([
+                'code' => 1106,
+                'message' => 'Das Mitglied wird mit allen Daten gelöscht.',
+                'resource' => [
+                    'id' => $id,
+                    'resourceKey' => Mitglied::RESOURCE_KEY,
+                    'title' => 'Mitglied „'.$mitglied->getAccount()->getName().'“',
+                ],
+                'referencingResources' => \array_map(
+                    static fn (int $index, string $line): array => ['id' => $index, 'resourceKey' => MemberTeardown::RESOURCE_KEY, 'title' => $line],
+                    \array_keys($lines),
+                    $lines,
+                ),
+                'referencingResourcesCount' => \count($lines),
+            ], Response::HTTP_CONFLICT));
+        }
+
+        try {
+            $this->teardown->remove($mitglied);
+        } catch (\Throwable $e) {
+            return $this->error('Das Löschen ist nicht vollständig gelaufen: '.$e->getMessage().' Was bis dahin gelöscht wurde, bleibt gelöscht. Das Mitglied ist noch in der Liste, das Löschen kann erneut gestartet werden.');
         }
 
         return new Response('', Response::HTTP_NO_CONTENT);
