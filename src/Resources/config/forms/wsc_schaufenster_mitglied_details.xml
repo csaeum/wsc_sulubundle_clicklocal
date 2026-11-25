@@ -5,23 +5,11 @@
     <key>wsc_schaufenster_mitglied_details</key>
 
     <properties>
-        <property name="account" type="single_selection" mandatory="true">
+        <property name="account" type="single_account_selection" mandatory="true" disabledCondition="id != null">
             <meta>
                 <title>wsc_schaufenster.organisation</title>
                 <info_text>wsc_schaufenster.organisation_info</info_text>
             </meta>
-            <params>
-                <param name="default_type" value="auto_complete"/>
-                <param name="resource_key" value="accounts"/>
-                <param name="types" type="collection">
-                    <param name="auto_complete">
-                        <param name="display_property" value="name"/>
-                        <param name="search_properties" type="collection">
-                            <param name="name"/>
-                        </param>
-                    </param>
-                </param>
-            </params>
         </property>
 
         <property name="status" type="single_select" mandatory="true" colspan="6">

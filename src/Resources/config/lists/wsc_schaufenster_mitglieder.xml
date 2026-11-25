@@ -24,21 +24,29 @@
         <property name="status" visibility="always" searchability="no" translation="wsc_schaufenster.status">
             <field-name>status</field-name>
             <entity-name>WSC\SuluSchaufenster\Entity\Mitglied</entity-name>
+            <transformer type="translation">
+                <params>
+                    <param name="prefix" value="wsc_schaufenster.status_"/>
+                </params>
+            </transformer>
         </property>
 
-        <property name="maxSlides" type="integer" visibility="yes" searchability="no" translation="wsc_schaufenster.max_slides">
+        <property name="maxSlides" visibility="yes" searchability="no" translation="wsc_schaufenster.max_slides">
             <field-name>maxSlides</field-name>
             <entity-name>WSC\SuluSchaufenster\Entity\Mitglied</entity-name>
+            <transformer type="number"/>
         </property>
 
-        <property name="maxSlidesPerMonitor" type="integer" visibility="yes" searchability="no" translation="wsc_schaufenster.max_slides_per_monitor">
+        <property name="maxSlidesPerMonitor" visibility="yes" searchability="no" translation="wsc_schaufenster.max_slides_per_monitor">
             <field-name>maxSlidesPerMonitor</field-name>
             <entity-name>WSC\SuluSchaufenster\Entity\Mitglied</entity-name>
+            <transformer type="number"/>
         </property>
 
-        <property name="reviewRequired" type="bool" visibility="yes" searchability="no" translation="wsc_schaufenster.review_required">
+        <property name="reviewRequired" visibility="yes" searchability="no" translation="wsc_schaufenster.review_required">
             <field-name>reviewRequired</field-name>
             <entity-name>WSC\SuluSchaufenster\Entity\Mitglied</entity-name>
+            <transformer type="bool"/>
         </property>
     </properties>
 </list>

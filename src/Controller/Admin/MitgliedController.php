@@ -27,6 +27,7 @@ use Symfony\Component\HttpFoundation\Response;
 use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
 use WSC\SuluSchaufenster\Dto\MitgliedPayload;
 use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluSchaufenster\Entity\MitgliedStatus;
 
 /**
  * Admin API for the member list and form. Only for users with the security context of MitgliedAdmin
@@ -51,7 +52,7 @@ final class MitgliedController extends AbstractRestController implements Secured
         $this->restHelper->initializeListBuilder($listBuilder, $fieldDescriptors ?? []);
 
         return $this->handleView($this->view(new PaginatedRepresentation(
-            $listBuilder->execute(),
+            $this->statusAsTranslationKey($listBuilder->execute()),
             Mitglied::RESOURCE_KEY,
             (int) $listBuilder->getCurrentPage(),
             (int) $listBuilder->getLimit(),
@@ -132,6 +133,25 @@ final class MitgliedController extends AbstractRestController implements Secured
     public function getLocale(Request $request): ?string
     {
         return null;
+    }
+
+    /**
+     * The list builder hydrates the status enum as an object. The admin list needs the plain
+     * value, its translation column adds the prefix.
+     *
+     * @param array<int, array<string, mixed>> $rows
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function statusAsTranslationKey(array $rows): array
+    {
+        foreach ($rows as &$row) {
+            if ($row['status'] instanceof MitgliedStatus) {
+                $row['status'] = $row['status']->value;
+            }
+        }
+
+        return $rows;
     }
 
     private function apply(Mitglied $mitglied, MitgliedPayload $payload): void
