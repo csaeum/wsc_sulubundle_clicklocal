@@ -27,6 +27,7 @@ use WSC\SuluSchaufenster\Dto\OrganisationPayload;
 use WSC\SuluSchaufenster\Entity\Mitglied;
 use WSC\SuluSchaufenster\Service\MemberAccountResolver;
 use WSC\SuluSchaufenster\Service\MemberCollectionResolver;
+use WSC\SuluSchaufenster\Service\MemberPageTitleSync;
 use WSC\SuluSchaufenster\Service\OrganisationProfile;
 
 /**
@@ -42,6 +43,7 @@ final class MeineOrganisationController extends AbstractRestController implement
         private readonly MemberAccountResolver $memberResolver,
         private readonly MemberCollectionResolver $collectionResolver,
         private readonly OrganisationProfile $profile,
+        private readonly MemberPageTitleSync $titleSync,
     ) {
         parent::__construct($viewHandler);
     }
@@ -78,6 +80,7 @@ final class MeineOrganisationController extends AbstractRestController implement
 
         $mitglied->touch();
         $this->entityManager->flush();
+        $this->titleSync->sync($mitglied);
 
         return $this->handleView($this->view($this->profile->read($account)));
     }

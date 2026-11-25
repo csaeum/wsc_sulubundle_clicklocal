@@ -91,3 +91,9 @@ services:
             $permissions: '%sulu_security.permissions%'
             $removers: !tagged_iterator wsc_sulu_schaufenster.member_data_remover
             $trashManager: '@?sulu_trash.trash_manager'
+
+    WSC\SuluSchaufenster\Service\MemberPageTitleSync:
+        arguments:
+            $pages: '@sulu_page.page_repository'
+            $contentManager: '@sulu_content.content_manager'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
