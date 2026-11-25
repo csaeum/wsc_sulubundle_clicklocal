@@ -57,8 +57,8 @@ class MemberPageTitleSync
             new ModifyPageMessage(['uuid' => $uuid], ['locale' => $this->locale, 'template' => $template, 'title' => $name, 'url' => $url]),
             [new EnableFlushStamp()],
         ));
-        // A paused member has the page offline: only the draft is changed then
-        if ($mitglied->isActive()) {
+        // A paused member has the page offline and a member who needs a review has no right to publish: only the draft changes then
+        if ($mitglied->isActive() && !$mitglied->isReviewRequired()) {
             $this->messageBus->dispatch(new Envelope(
                 new ApplyWorkflowTransitionPageMessage(['uuid' => $uuid], $this->locale, 'publish'),
                 [new EnableFlushStamp()],

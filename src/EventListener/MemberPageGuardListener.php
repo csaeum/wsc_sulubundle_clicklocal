@@ -84,8 +84,14 @@ final class MemberPageGuardListener implements EventSubscriberInterface
         }
 
         $user = $this->security->getUser();
-        if (!$user instanceof UserInterface || null === $this->members->findMitglied($user)) {
+        $mitglied = $user instanceof UserInterface ? $this->members->findMitglied($user) : null;
+        if (null === $mitglied) {
             return;
+        }
+
+        // Members who need a review only save drafts: an admin publishes (the missing "live" right hides the button too)
+        if ($mitglied->isReviewRequired() && 'publish' === $request->query->getString('action')) {
+            throw new AccessDeniedHttpException('This member may only save drafts, an admin publishes the page.');
         }
 
         if (self::SAVE_ROUTE !== $route || !\in_array($request->query->getString('action'), self::ALLOWED_ACTIONS, true)) {
