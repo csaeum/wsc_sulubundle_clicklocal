@@ -54,6 +54,8 @@ Verbots-Einträge je Mitglied-Rolle (wachsen quadratisch, bei 60 Mitgliedern run
 
 - Die Rolle des Mitglieds hat **kein** Recht auf alle Medien, nur einen ACL-Eintrag auf die eigene Sammlung. Das sind N Einträge bei N Mitgliedern.
 - Sulus erste Prüfung (Ordner-Liste, Medien-Liste, Medium per ID) kennt keinen Ordner in der Anfrage und fragt deshalb das Recht auf alle Medien ab. Der Listener `MemberMediaRootListener` ergänzt für Benutzer, die genau auf **einen** Ordner ein ACL-Recht haben, diesen Ordner in der Anfrage (bei Medium per ID den Ordner, in dem das Medium wirklich liegt). Er gewährt nichts selbst, Sulus Prüfung läuft danach gegen die ACL des Ordners.
+- **Ordnerstruktur:** `Mitgliederdaten/Mitglied_<id oder Name>`. Der Oberordner `Mitgliederdaten` bekommt für jede Mitglied-Rolle nur den Eintrag „view“, der Unterordner des Mitglieds „view, add, edit, delete“ (nur diese Rolle). Der Listener wählt den Ordner mit Schreibrecht (`add`). Die Rechte werden **nicht** vom Oberordner vererbt (beim Setzen ohne Vererbung, sonst sähen alle alles).
+- Mitglieder dürfen Ordner nicht anlegen, umbenennen, verschieben oder löschen (Listener, 403). Die Ordner legt der Provisioner an.
 - Ordner mit ACL-Einträgen anderer Rollen blenden Sulus Ordner-Baum und die Medienauswahl für das Mitglied aus. Ordner ganz ohne ACL-Eintrag sind für alle sichtbar, deshalb bekommt jede Mitglieder-Sammlung beim Anlegen ihren Eintrag.
 
 Per API getestet (Benutzer ohne Medien-Recht, ACL nur auf Ordner A, Ordner B gehört einer anderen Rolle):
@@ -63,7 +65,8 @@ Per API getestet (Benutzer ohne Medien-Recht, ACL nur auf Ordner A, Ordner B geh
 | Ordner im Baum der Medienauswahl | sichtbar | nicht sichtbar |
 | Medien-Liste, Medium lesen, ändern, löschen, hochladen | 200/204 | 403 |
 | Fremdes Medium mit gefälschtem `collection=A` | | 403 (Sulus zweite Prüfung am Medium greift) |
-| Ordner in der Wurzel anlegen | | 403 |
+| Ordner anlegen, umbenennen, löschen | | 403 (Listener) |
+| In `Mitgliederdaten` selbst hochladen oder Ordner anlegen | | 403 |
 
 Offen: Die flache Ordner-Liste (`flat=true`) nennt auch fremde Ordner (nur Namen). Medienauswahl im Browser als Mitglied noch nicht gesehen. Das Menü „Medien“ fehlt dem Mitglied ohnehin (reduzierter Admin, #11).
 

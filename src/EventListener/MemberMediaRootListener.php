@@ -21,6 +21,7 @@ use Sulu\Component\Security\Authentication\UserInterface;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
@@ -30,12 +31,17 @@ use Symfony\Component\HttpKernel\KernelEvents;
  * Sulu checks the collection list and the root media list against the context permission, because the request names
  * no collection. A member only has an ACL entry on their own collection. For such users this listener adds their
  * collection to the request, so Sulu's own check runs against that one collection. It grants nothing itself:
- * a user without an ACL view entry on exactly one collection is left untouched, and Sulu still filters the tree
+ * a user without an ACL add entry on exactly one collection is left untouched, and Sulu still filters the tree
  * and checks every action against the ACL.
  */
 final class MemberMediaRootListener implements EventSubscriberInterface
 {
     private const COLLECTION_LIST_ROUTE = 'sulu_media.get_collections';
+
+    /**
+     * A member never creates, renames, moves or deletes folders: the folder tree is managed by the provisioner.
+     */
+    private const COLLECTION_WRITE_ROUTES = ['sulu_media.post_collection', 'sulu_media.put_collection', 'sulu_media.delete_collection', 'sulu_media.post_collection_trigger'];
 
     private const MEDIA_LIST_ROUTE = 'sulu_media.cget_media';
 
@@ -64,6 +70,12 @@ final class MemberMediaRootListener implements EventSubscriberInterface
     {
         $request = $event->getRequest();
         $route = $request->attributes->get('_route');
+
+        if (\in_array($route, self::COLLECTION_WRITE_ROUTES, true)) {
+            $this->denyFolderChangesForMembers();
+
+            return;
+        }
 
         if (!\in_array($route, [self::COLLECTION_LIST_ROUTE, self::MEDIA_LIST_ROUTE, ...self::MEDIA_ITEM_ROUTES], true)) {
             return;
@@ -100,6 +112,14 @@ final class MemberMediaRootListener implements EventSubscriberInterface
         $request->query->set($parameter, (string) $collectionId);
     }
 
+    private function denyFolderChangesForMembers(): void
+    {
+        $user = $this->security->getUser();
+        if ($user instanceof UserInterface && null !== $this->ownCollectionId($user)) {
+            throw new AccessDeniedHttpException('Members cannot change the folder structure.');
+        }
+    }
+
     private function collectionOfMedia(int $mediaId): ?int
     {
         $id = $this->connection->fetchOne('SELECT idCollections FROM me_media WHERE id = ?', [$mediaId], [ParameterType::INTEGER]);
@@ -108,7 +128,8 @@ final class MemberMediaRootListener implements EventSubscriberInterface
     }
 
     /**
-     * The one collection the user may view through an ACL entry of one of their roles, otherwise null
+     * The one collection the user may add media to through an ACL entry of one of their roles, otherwise null.
+     * A member may also view parent folders such as "Mitgliederdaten", but writes only in the own one.
      * (also null when the user has the context permission, so admins are never changed).
      */
     private function ownCollectionId(UserInterface $user): ?int
@@ -124,7 +145,7 @@ final class MemberMediaRootListener implements EventSubscriberInterface
         $ids = $this->connection->fetchFirstColumn(
             'SELECT DISTINCT entityIdInteger FROM se_access_controls'
             . ' WHERE entityClass = ? AND idRoles IN (?) AND (permissions & ?) > 0',
-            [Collection::class, $roleIds, $this->permissions[PermissionTypes::VIEW]],
+            [Collection::class, $roleIds, $this->permissions[PermissionTypes::ADD]],
             [ParameterType::STRING, ArrayParameterType::INTEGER, ParameterType::INTEGER],
         );
 
