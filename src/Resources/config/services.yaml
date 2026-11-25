@@ -12,3 +12,7 @@ services:
         resource: '../../Controller'
         public: true
         tags: ['controller.service_arguments']
+
+    WSC\SuluSchaufenster\EventListener\MemberMediaRootListener:
+        arguments:
+            $permissions: '%sulu_security.permissions%'

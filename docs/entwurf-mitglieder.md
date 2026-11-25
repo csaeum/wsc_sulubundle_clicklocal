@@ -41,12 +41,31 @@ Getestet im DDEV (2026-11-25): Sulu-ACL pro Objekt trennt **Seiten** und **Medie
 | Ressource | Mechanismus |
 |---|---|
 | Seite | Rolle `Mitglied-<id>` ohne Webspace-Rechte, ACL `view`+`edit` (+`live`, wenn `pruefungErforderlich` false) nur auf die eigene Seite. Kein `add`/`delete`/`security` |
-| Medien | eigene Sammlung je Mitglied, ACL (Resource-Key `media`) |
+| Medien | eigene Sammlung je Mitglied, **ein** ACL-Eintrag für die Rolle des Mitglieds (Resource-Key `media`), die Rolle hat kein Recht auf alle Medien. Siehe Abschnitt 3a |
 | Organisation | **eigener Controller** `/admin/api/schaufenster/meine-organisation`, lädt/speichert nur den Account des angemeldeten Benutzers (Ermittlung über Contact, nie über eine ID aus dem Request) |
 | Formular-Einträge | eigener Controller/Filter nach `formId` (Milestone 4) |
 | Slides | Voter/Filter nach Mitglied (Milestone 5) |
 
 Offen, vor dem Bau im Admin zu prüfen: (a) Medienauswahl zeigt bei ACL nur auf eine Sammlung evtl. nichts, weil die Sammlungs-Liste 403 liefert; (b) Menü des reduzierten Admins (bei leeren Rechten bleibt nur „Suche“, die Einträge für „Meine Organisation“, Slides, Einträge muss das Bundle über eigene Admin-Klasse mit eigenem Security-Context liefern); (c) Verhalten von `live` ohne Recht (Entwurf speichern, Admins benachrichtigen).
+
+## 3a. Medien: Ergebnis des Tests (2026-11-25)
+
+Verbots-Einträge je Mitglied-Rolle (wachsen quadratisch, bei 60 Mitgliedern rund 3.500) und eine gemeinsame Sammlung (Mitglieder könnten fremde Bilder löschen) sind verworfen. Stattdessen:
+
+- Die Rolle des Mitglieds hat **kein** Recht auf alle Medien, nur einen ACL-Eintrag auf die eigene Sammlung. Das sind N Einträge bei N Mitgliedern.
+- Sulus erste Prüfung (Ordner-Liste, Medien-Liste, Medium per ID) kennt keinen Ordner in der Anfrage und fragt deshalb das Recht auf alle Medien ab. Der Listener `MemberMediaRootListener` ergänzt für Benutzer, die genau auf **einen** Ordner ein ACL-Recht haben, diesen Ordner in der Anfrage (bei Medium per ID den Ordner, in dem das Medium wirklich liegt). Er gewährt nichts selbst, Sulus Prüfung läuft danach gegen die ACL des Ordners.
+- Ordner mit ACL-Einträgen anderer Rollen blenden Sulus Ordner-Baum und die Medienauswahl für das Mitglied aus. Ordner ganz ohne ACL-Eintrag sind für alle sichtbar, deshalb bekommt jede Mitglieder-Sammlung beim Anlegen ihren Eintrag.
+
+Per API getestet (Benutzer ohne Medien-Recht, ACL nur auf Ordner A, Ordner B gehört einer anderen Rolle):
+
+| Aktion | Eigen (A) | Fremd (B) |
+|---|---|---|
+| Ordner im Baum der Medienauswahl | sichtbar | nicht sichtbar |
+| Medien-Liste, Medium lesen, ändern, löschen, hochladen | 200/204 | 403 |
+| Fremdes Medium mit gefälschtem `collection=A` | | 403 (Sulus zweite Prüfung am Medium greift) |
+| Ordner in der Wurzel anlegen | | 403 |
+
+Offen: Die flache Ordner-Liste (`flat=true`) nennt auch fremde Ordner (nur Namen). Medienauswahl im Browser als Mitglied noch nicht gesehen. Das Menü „Medien“ fehlt dem Mitglied ohnehin (reduzierter Admin, #11).
 
 ## 4. „Meine Organisation“
 
