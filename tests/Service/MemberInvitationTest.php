@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace WSC\SuluSchaufenster\Tests\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
-use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\SecurityBundle\Entity\User;
 use Sulu\Bundle\SecurityBundle\Util\TokenGeneratorInterface;

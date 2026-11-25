@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace WSC\SuluSchaufenster\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Sulu\Bundle\SecurityBundle\Util\TokenGeneratorInterface;
 use Sulu\Bundle\SecurityBundle\Entity\User;
+use Sulu\Bundle\SecurityBundle\Util\TokenGeneratorInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
