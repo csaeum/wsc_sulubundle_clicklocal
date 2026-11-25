@@ -55,6 +55,7 @@ class MemberTeardown
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly Connection $connection,
+        private readonly MemberUsers $users,
         private readonly PageRepositoryInterface $pages,
         private readonly MediaManagerInterface $mediaManager,
         private readonly CollectionManagerInterface $collectionManager,
@@ -78,7 +79,7 @@ class MemberTeardown
             $lines[] = \sprintf('Seite „%s“', $name);
         }
 
-        $users = $this->users($mitglied);
+        $users = $this->users->of($mitglied);
         foreach ($users as $user) {
             $lines[] = \sprintf('Benutzer %s', $user->getEmail() ?: $user->getUsername());
         }
@@ -110,7 +111,7 @@ class MemberTeardown
     public function remove(Mitglied $mitglied): void
     {
         $account = $mitglied->getAccount();
-        $users = $this->users($mitglied);
+        $users = $this->users->of($mitglied);
         $userIds = \array_map(static fn (User $user): int => (int) $user->getId(), $users);
         $contacts = $this->ownContacts($mitglied, $users);
         $contactIds = \array_map(static fn (ContactInterface $contact): int => (int) $contact->getId(), $contacts);
@@ -193,23 +194,6 @@ class MemberTeardown
             $this->entityManager->flush();
         }
         $this->connection->executeStatement('DELETE FROM se_access_controls WHERE entityClass = ? AND entityId = ?', [Page::class, $uuid]);
-    }
-
-    /**
-     * @return list<User>
-     */
-    private function users(Mitglied $mitglied): array
-    {
-        if (null === $mitglied->getRoleId()) {
-            return [];
-        }
-
-        /** @var list<User> $users */
-        $users = $this->entityManager->createQuery(
-            'SELECT u FROM '.User::class.' u JOIN u.userRoles ur WHERE IDENTITY(ur.role) = :role'
-        )->setParameter('role', $mitglied->getRoleId())->getResult();
-
-        return $users;
     }
 
     /**
