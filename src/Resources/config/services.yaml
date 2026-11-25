@@ -1,3 +1,7 @@
+parameters:
+    # Key of the root category whose children are the industries a member may choose from
+    wsc_sulu_schaufenster.category_root_key: 'branchen'
+
 services:
     _defaults:
         autowire: true
@@ -12,3 +16,15 @@ services:
         resource: '../../Controller'
         public: true
         tags: ['controller.service_arguments']
+
+    WSC\SuluSchaufenster\Service\MemberCollectionResolver:
+        arguments:
+            $permissions: '%sulu_security.permissions%'
+
+    WSC\SuluSchaufenster\Service\OrganisationProfile:
+        arguments:
+            $categoryRootKey: '%wsc_sulu_schaufenster.category_root_key%'
+
+    WSC\SuluSchaufenster\EventListener\MemberCategoryScopeListener:
+        arguments:
+            $rootKey: '%wsc_sulu_schaufenster.category_root_key%'

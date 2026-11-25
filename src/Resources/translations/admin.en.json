@@ -10,5 +10,21 @@
     "wsc_schaufenster.max_slides": "Slides in total (X)",
     "wsc_schaufenster.max_slides_info": "Leave empty for the default (100).",
     "wsc_schaufenster.max_slides_per_monitor": "Slides per monitor (Y)",
-    "wsc_schaufenster.max_slides_per_monitor_info": "Leave empty for the default (5)."
+    "wsc_schaufenster.max_slides_per_monitor_info": "Leave empty for the default (5).",
+    "wsc_schaufenster.meine_organisation": "My organisation",
+    "wsc_schaufenster.org.name": "Name",
+    "wsc_schaufenster.org.contact": "Contact",
+    "wsc_schaufenster.org.email": "Email",
+    "wsc_schaufenster.org.phone": "Phone",
+    "wsc_schaufenster.org.website": "Website",
+    "wsc_schaufenster.org.website_info": "Start with https://.",
+    "wsc_schaufenster.org.address": "Address",
+    "wsc_schaufenster.org.street": "Street",
+    "wsc_schaufenster.org.number": "No.",
+    "wsc_schaufenster.org.zip": "ZIP",
+    "wsc_schaufenster.org.city": "City",
+    "wsc_schaufenster.org.presentation": "Presentation",
+    "wsc_schaufenster.org.logo": "Logo",
+    "wsc_schaufenster.org.logo_info": "Choose or upload an image in your own folder.",
+    "wsc_schaufenster.org.categories": "Industry"
 }
