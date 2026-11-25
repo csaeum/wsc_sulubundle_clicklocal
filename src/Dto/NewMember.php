@@ -26,10 +26,10 @@ final readonly class NewMember
         public string $locale = 'de',
     ) {
         if ('' === \trim($firstName) || '' === \trim($lastName)) {
-            throw new \InvalidArgumentException('First and last name are required.');
+            throw new \InvalidArgumentException('Bitte Vor- und Nachnamen der Kontaktperson angeben.');
         }
         if (false === \filter_var($email, \FILTER_VALIDATE_EMAIL)) {
-            throw new \InvalidArgumentException('A valid e-mail address is required.');
+            throw new \InvalidArgumentException('Bitte eine gültige E-Mail-Adresse der Kontaktperson angeben.');
         }
     }
 }

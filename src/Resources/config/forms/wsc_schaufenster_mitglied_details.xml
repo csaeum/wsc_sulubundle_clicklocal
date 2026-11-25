@@ -12,6 +12,24 @@
             </meta>
         </property>
 
+        <section name="contact" visibleCondition="id == null" colspan="12">
+            <meta>
+                <title>wsc_schaufenster.contact_person</title>
+                <info_text>wsc_schaufenster.contact_person_info</info_text>
+            </meta>
+            <properties>
+                <property name="contactFirstName" type="text_line" colspan="6">
+                    <meta><title>wsc_schaufenster.contact_first_name</title></meta>
+                </property>
+                <property name="contactLastName" type="text_line" colspan="6">
+                    <meta><title>wsc_schaufenster.contact_last_name</title></meta>
+                </property>
+                <property name="contactEmail" type="email" colspan="12">
+                    <meta><title>wsc_schaufenster.contact_email</title></meta>
+                </property>
+            </properties>
+        </section>
+
         <property name="status" type="single_select" mandatory="true" colspan="6">
             <meta>
                 <title>wsc_schaufenster.status</title>

@@ -27,5 +27,10 @@
     "wsc_schaufenster.org.logo": "Logo",
     "wsc_schaufenster.org.logo_info": "Bitte ein Bild aus Ihrem eigenen Ordner wählen oder hochladen.",
     "wsc_schaufenster.org.categories": "Branche",
-    "wsc_schaufenster.meine_seite": "Meine Seite"
+    "wsc_schaufenster.meine_seite": "Meine Seite",
+    "wsc_schaufenster.contact_person": "Kontaktperson",
+    "wsc_schaufenster.contact_person_info": "Diese Person bekommt den Zugang und per E-Mail eine Einladung, um das Passwort selbst zu setzen. Seite, Ordner und Rolle werden automatisch angelegt.",
+    "wsc_schaufenster.contact_first_name": "Vorname",
+    "wsc_schaufenster.contact_last_name": "Nachname",
+    "wsc_schaufenster.contact_email": "E-Mail-Adresse (auch der Benutzername)"
 }
