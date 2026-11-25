@@ -34,3 +34,17 @@ wsc_schaufenster.delete_mitglied:
     methods: DELETE
     requirements: { id: '\d+' }
     defaults: { _format: json }
+
+wsc_schaufenster.get_meine_organisation:
+    path: /schaufenster/meine-organisation/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\MeineOrganisationController::getAction
+    methods: GET
+    requirements: { id: 'mein' }
+    defaults: { _format: json }
+
+wsc_schaufenster.put_meine_organisation:
+    path: /schaufenster/meine-organisation/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\MeineOrganisationController::putAction
+    methods: PUT
+    requirements: { id: 'mein' }
+    defaults: { _format: json }

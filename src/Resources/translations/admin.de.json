@@ -10,5 +10,21 @@
     "wsc_schaufenster.max_slides": "Slides gesamt (X)",
     "wsc_schaufenster.max_slides_info": "Leer lassen für den Standard (100).",
     "wsc_schaufenster.max_slides_per_monitor": "Slides pro Monitor (Y)",
-    "wsc_schaufenster.max_slides_per_monitor_info": "Leer lassen für den Standard (5)."
+    "wsc_schaufenster.max_slides_per_monitor_info": "Leer lassen für den Standard (5).",
+    "wsc_schaufenster.meine_organisation": "Meine Organisation",
+    "wsc_schaufenster.org.name": "Name",
+    "wsc_schaufenster.org.contact": "Kontakt",
+    "wsc_schaufenster.org.email": "E-Mail",
+    "wsc_schaufenster.org.phone": "Telefon",
+    "wsc_schaufenster.org.website": "Webseite",
+    "wsc_schaufenster.org.website_info": "Mit https:// beginnen.",
+    "wsc_schaufenster.org.address": "Adresse",
+    "wsc_schaufenster.org.street": "Straße",
+    "wsc_schaufenster.org.number": "Nr.",
+    "wsc_schaufenster.org.zip": "PLZ",
+    "wsc_schaufenster.org.city": "Ort",
+    "wsc_schaufenster.org.presentation": "Darstellung",
+    "wsc_schaufenster.org.logo": "Logo",
+    "wsc_schaufenster.org.logo_info": "Bitte ein Bild aus Ihrem eigenen Ordner wählen oder hochladen.",
+    "wsc_schaufenster.org.categories": "Branche"
 }

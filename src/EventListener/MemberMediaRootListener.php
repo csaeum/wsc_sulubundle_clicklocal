@@ -13,20 +13,16 @@ declare(strict_types=1);
 
 namespace WSC\SuluSchaufenster\EventListener;
 
-use Doctrine\DBAL\ArrayParameterType;
-use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\ParameterType;
-use Sulu\Bundle\MediaBundle\Entity\Collection;
 use Sulu\Component\Security\Authentication\UserInterface;
-use Sulu\Component\Security\Authorization\PermissionTypes;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
+use WSC\SuluSchaufenster\Service\MemberCollectionResolver;
 
 /**
- * SPIKE (issue #11): lets a member open the media overlay without a right on all media.
+ * Lets a member open the media overlay without a right on all media.
  *
  * Sulu checks the collection list and the root media list against the context permission, because the request names
  * no collection. A member only has an ACL entry on their own collection. For such users this listener adds their
@@ -50,13 +46,9 @@ final class MemberMediaRootListener implements EventSubscriberInterface
      */
     private const MEDIA_ITEM_ROUTES = ['sulu_media.get_media', 'sulu_media.put_media', 'sulu_media.delete_media'];
 
-    /**
-     * @param array<string, int> $permissions the bit values of Sulu's permission types (parameter sulu_security.permissions)
-     */
     public function __construct(
         private readonly Security $security,
-        private readonly Connection $connection,
-        private readonly array $permissions,
+        private readonly MemberCollectionResolver $resolver,
     ) {
     }
 
@@ -94,14 +86,14 @@ final class MemberMediaRootListener implements EventSubscriberInterface
             return;
         }
 
-        $ownCollectionId = $this->ownCollectionId($user);
+        $ownCollectionId = $this->resolver->ownCollectionId($user);
         if (null === $ownCollectionId) {
             return;
         }
 
         if (\in_array($route, self::MEDIA_ITEM_ROUTES, true)) {
             // The check must run against the collection the media really lives in, not against the member's own one
-            $collectionId = $this->collectionOfMedia((int) $request->attributes->get('id'));
+            $collectionId = $this->resolver->collectionOfMedia((int) $request->attributes->get('id'));
             if (null === $collectionId) {
                 return;
             }
@@ -115,40 +107,8 @@ final class MemberMediaRootListener implements EventSubscriberInterface
     private function denyFolderChangesForMembers(): void
     {
         $user = $this->security->getUser();
-        if ($user instanceof UserInterface && null !== $this->ownCollectionId($user)) {
+        if ($user instanceof UserInterface && null !== $this->resolver->ownCollectionId($user)) {
             throw new AccessDeniedHttpException('Members cannot change the folder structure.');
         }
-    }
-
-    private function collectionOfMedia(int $mediaId): ?int
-    {
-        $id = $this->connection->fetchOne('SELECT idCollections FROM me_media WHERE id = ?', [$mediaId], [ParameterType::INTEGER]);
-
-        return false === $id || null === $id ? null : (int) $id;
-    }
-
-    /**
-     * The one collection the user may add media to through an ACL entry of one of their roles, otherwise null.
-     * A member may also view parent folders such as "Mitgliederdaten", but writes only in the own one.
-     * (also null when the user has the context permission, so admins are never changed).
-     */
-    private function ownCollectionId(UserInterface $user): ?int
-    {
-        $roleIds = [];
-        foreach ($user->getRoleObjects() as $role) {
-            $roleIds[] = $role->getId();
-        }
-        if ([] === $roleIds) {
-            return null;
-        }
-
-        $ids = $this->connection->fetchFirstColumn(
-            'SELECT DISTINCT entityIdInteger FROM se_access_controls'
-            . ' WHERE entityClass = ? AND idRoles IN (?) AND (permissions & ?) > 0',
-            [Collection::class, $roleIds, $this->permissions[PermissionTypes::ADD]],
-            [ParameterType::STRING, ArrayParameterType::INTEGER, ParameterType::INTEGER],
-        );
-
-        return 1 === \count($ids) && null !== $ids[0] ? (int) $ids[0] : null;
     }
 }
