@@ -72,3 +72,7 @@ Gelöscht wird alles, auch das, was Sulu sonst aufhebt: Sulus Papierkorb (die Or
 **Backups:** Gelöschte Daten stehen weiter in älteren Sicherungen von Datenbank und Dateien. Die Aufbewahrungsfrist der Sicherungen muss deshalb festgelegt und in der Datenschutzerklärung genannt werden (Issue „Backups“). Wird eine Sicherung zurückgespielt, müssen bereits gelöschte Mitglieder erneut gelöscht werden.
 
 Andere Funktionen, die Daten je Mitglied speichern (Kontaktformular, Slides), tragen sich über das Interface `MemberDataRemoverInterface` ein: Der Dienst bekommt das Tag automatisch und wird beim Löschen mit aufgelistet und ausgeführt.
+
+## 6. Name, Seitentitel und Adresse
+
+Der Titel der Mitglieder-Seite ist der Name der Organisation. Ändert das Mitglied den Namen unter „Meine Organisation“, ändern sich Titel **und Adresse** der Seite (`/mitglieder/<name>`, bei Doppelungen mit Zähler), und die Seite wird neu veröffentlicht (bei pausiertem Mitglied nur der Entwurf). Die alte Adresse leitet Sulu automatisch mit 301 auf die neue weiter (im DDEV geprüft). Bleibt der Name gleich, bleibt die Adresse. Hinweis: Dabei werden auch ungespeicherte Entwurfsänderungen des Mitglieds an der Seite veröffentlicht.

@@ -29,11 +29,9 @@ use Sulu\Page\Application\Message\ApplyWorkflowTransitionPageMessage;
 use Sulu\Page\Application\Message\CreatePageMessage;
 use Sulu\Page\Domain\Model\Page;
 use Sulu\Page\Domain\Model\PageInterface;
-use Sulu\Route\Domain\Repository\RouteRepositoryInterface;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
-use Symfony\Component\String\Slugger\AsciiSlugger;
 use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
 use WSC\SuluSchaufenster\Admin\MeineSeiteAdmin;
 use WSC\SuluSchaufenster\Dto\NewMember;
@@ -52,8 +50,6 @@ class MitgliedProvisioner
 {
     use HandleTrait;
 
-    private const MAX_SLUG_TRIES = 200;
-
     /**
      * @param array<string, int> $permissions the bit values of Sulu's permission types
      */
@@ -62,13 +58,12 @@ class MitgliedProvisioner
         private readonly CollectionManagerInterface $collectionManager,
         private readonly AccessControlManagerInterface $accessControlManager,
         private readonly UserManager $userManager,
-        private readonly RouteRepositoryInterface $routeRepository,
+        private readonly MemberPageUrl $pageUrl,
         private readonly MemberInvitation $invitation,
         MessageBusInterface $messageBus,
         private readonly array $permissions,
         private readonly string $webspaceKey,
         private readonly string $parentPageUuid,
-        private readonly string $urlPrefix,
         private readonly string $pageTemplate,
         private readonly string $collectionKey,
     ) {
@@ -192,7 +187,7 @@ class MitgliedProvisioner
      */
     private function createPage(string $name, string $locale, array $categoryIds): string
     {
-        $url = $this->freeUrl($name, $locale);
+        $url = $this->pageUrl->free($name, $locale);
 
         /** @var PageInterface $page */
         $page = $this->handle(new Envelope(
@@ -212,26 +207,6 @@ class MitgliedProvisioner
         ));
 
         return $uuid;
-    }
-
-    /**
-     * The page address from the name, with a counter if it exists already. The member cannot change it.
-     */
-    private function freeUrl(string $name, string $locale): string
-    {
-        $slug = (new AsciiSlugger('de'))->slug($name)->lower()->toString();
-        if ('' === $slug) {
-            $slug = 'mitglied';
-        }
-
-        for ($i = 1; $i <= self::MAX_SLUG_TRIES; ++$i) {
-            $url = \rtrim($this->urlPrefix, '/') . '/' . $slug . (1 === $i ? '' : '-' . $i);
-            if (!$this->routeRepository->existBy(['webspace' => $this->webspaceKey, 'locale' => $locale, 'slug' => $url])) {
-                return $url;
-            }
-        }
-
-        throw new \RuntimeException('No free page address found for "' . $name . '".');
     }
 
     private function createUser(Mitglied $mitglied, NewMember $person, int $roleId): User
