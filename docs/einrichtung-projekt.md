@@ -7,6 +7,7 @@ Was nach dem Einbinden des Bundles in einer neuen Installation einmalig zu tun i
 | Parameter | Bedeutung | Pflicht |
 |---|---|---|
 | `wsc_sulu_schaufenster.members_parent_page_uuid` | Seite, unter der die Mitglieder-Seiten angelegt werden (z. B. „Mitglieder“) | ja, sonst bricht das Anlegen eines Mitglieds mit einer Meldung ab |
+| `wsc_sulu_schaufenster.notify_address` | Zusätzliche Sammeladresse für die Hinweise „Zu prüfen“ (optional, die Admins bekommen sie ohnehin) | nein |
 | `wsc_sulu_schaufenster.mail_sender` | Absenderadresse der Einladungs-Mail (alternativ `sulu_security.reset_password.mail.sender`) | ja, sonst wird nichts angelegt. SPF und DKIM müssen zur Domain passen |
 | `wsc_sulu_schaufenster.members_collection_key` | Schlüssel des Medien-Ordners, der die Mitglieder-Ordner enthält (Standard `mitgliederdaten`) | nein |
 | `wsc_sulu_schaufenster.member_page_template` | Template der neuen Mitglieder-Seiten | nein |
@@ -81,7 +82,9 @@ Der Titel der Mitglieder-Seite ist der Name der Organisation. Ändert das Mitgli
 
 Ist beim Mitglied „Prüfung erforderlich“ gesetzt, darf es die eigene Seite nur als Entwurf speichern. Dafür wird der Rolle des Mitglieds das Sulu-Recht „live“ auf der eigenen Seite entzogen (der Knopf „Veröffentlichen“ verschwindet), und der Server lehnt „Veröffentlichen“ zusätzlich ab. Admins sehen den Entwurf an der Seite und veröffentlichen ihn. Das Recht wird beim Umschalten des Hakens im Mitglieder-Formular sofort nachgezogen. Ein Namenswechsel ändert bei Prüfpflicht nur den Entwurf.
 
-Was noch fehlt: die Benachrichtigung der Admins (E-Mail und Hinweis im Admin) und eine Liste der Seiten mit offenem Entwurf. Bereits veröffentlichte Inhalte bleiben sichtbar, bis ein Admin etwas anderes veröffentlicht.
+**Benachrichtigung:** Speichert ein Mitglied mit Prüfpflicht einen Entwurf, geht eine E-Mail „Zu prüfen“ mit Link zur Seite an alle aktiven Benutzer, deren Rolle die Mitglieder sehen darf (Recht „Schaufenster → Mitglieder“), plus optional an `notify_address`. Pro Mitglied höchstens eine Mail pro Stunde. Ein Mailfehler bricht das Speichern nicht ab, er steht im Log.
+
+Was noch fehlt: der Hinweis im Admin selbst und eine Liste der Seiten mit offenem Entwurf. Bereits veröffentlichte Inhalte bleiben sichtbar, bis ein Admin etwas anderes veröffentlicht.
 
 ## 8. Mitglied pausieren
 
