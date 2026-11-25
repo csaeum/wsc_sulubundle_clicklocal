@@ -233,7 +233,7 @@ final class MitgliedController extends AbstractRestController implements Secured
     private function statusAsTranslationKey(array $rows): array
     {
         foreach ($rows as &$row) {
-            if ($row['status'] instanceof MitgliedStatus) {
+            if (($row['status'] ?? null) instanceof MitgliedStatus) {
                 $row['status'] = $row['status']->value;
             }
         }
@@ -251,9 +251,9 @@ final class MitgliedController extends AbstractRestController implements Secured
      */
     private function withReviewHint(array $rows): array
     {
-        $pending = \array_flip($this->reviewPending->among(\array_values(\array_map(static fn (array $row): int => (int) $row['id'], $rows))));
+        $pending = \array_flip($this->reviewPending->among(\array_values(\array_map(static fn (array $row): int => (int) ($row['id'] ?? 0), $rows))));
         foreach ($rows as &$row) {
-            $row['pendingReview'] = isset($pending[(int) $row['id']]) ? 'Zu prüfen' : '';
+            $row['pendingReview'] = isset($pending[(int) ($row['id'] ?? 0)]) ? 'Zu prüfen' : '';
         }
 
         return $rows;

@@ -84,7 +84,7 @@ Ist beim Mitglied „Prüfung erforderlich“ gesetzt, darf es die eigene Seite 
 
 **Benachrichtigung:** Speichert ein Mitglied mit Prüfpflicht einen Entwurf, geht eine E-Mail „Zu prüfen“ mit Link zur Seite an alle aktiven Benutzer, deren Rolle die Mitglieder sehen darf (Recht „Schaufenster → Mitglieder“), plus optional an `notify_address`. Pro Mitglied höchstens eine Mail pro Stunde. Ein Mailfehler bricht das Speichern nicht ab, er steht im Log.
 
-Was noch fehlt: der Hinweis im Admin selbst und eine Liste der Seiten mit offenem Entwurf. Bereits veröffentlichte Inhalte bleiben sichtbar, bis ein Admin etwas anderes veröffentlicht.
+**Hinweis im Admin:** In der Mitglieder-Liste zeigt die Spalte „Zu prüfen“ bei jedem aktiven Mitglied mit Prüfpflicht, dessen Entwurf von der Live-Seite abweicht, den Text „Zu prüfen“. Er wird bei jedem Laden der Liste aus dem Vergleich Entwurf gegen Live berechnet (nichts wird gespeichert, keine Migration nötig), verschwindet also, sobald ein Admin die Seite veröffentlicht, auch über den Seitenbaum. Bereits veröffentlichte Inhalte bleiben sichtbar, bis ein Admin etwas anderes veröffentlicht.
 
 ## 8. Mitglied pausieren
 

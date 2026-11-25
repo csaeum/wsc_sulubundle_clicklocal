@@ -20,7 +20,8 @@ use Doctrine\DBAL\ParameterType;
 /**
  * Which members have changes in the draft of their page that an admin has not published yet. Nothing is stored:
  * it is the difference between the draft and the live version, so it is right whatever way the page was
- * published (also by an admin in the page tree) and needs no extra column.
+ * published (also by an admin in the page tree) and needs no extra column. Rows with a version number are the
+ * history of Sulu, only the current ones (version 0) count.
  */
 class ReviewPending
 {
@@ -45,8 +46,8 @@ class ReviewPending
 
         $ids = $this->connection->fetchFirstColumn(
             'SELECT m.id FROM wsc_schaufenster_mitglieder m'
-            . ' JOIN pa_page_dimension_contents d ON d.pageUuid = m.page_uuid COLLATE utf8mb4_unicode_ci AND d.stage = \'draft\' AND d.locale = ?'
-            . ' LEFT JOIN pa_page_dimension_contents l ON l.pageUuid = m.page_uuid COLLATE utf8mb4_unicode_ci AND l.stage = \'live\' AND l.locale = ?'
+            . ' JOIN pa_page_dimension_contents d ON d.pageUuid = m.page_uuid COLLATE utf8mb4_unicode_ci AND d.stage = \'draft\' AND d.locale = ? AND d.version = 0'
+            . ' LEFT JOIN pa_page_dimension_contents l ON l.pageUuid = m.page_uuid COLLATE utf8mb4_unicode_ci AND l.stage = \'live\' AND l.locale = ? AND l.version = 0'
             . ' WHERE m.id IN (?) AND m.status = \'aktiv\' AND m.review_required = 1'
             . ' AND (l.id IS NULL OR NOT (d.title <=> l.title) OR NOT (d.templateData <=> l.templateData))',
             [$this->locale, $this->locale, $memberIds],
