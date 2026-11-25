@@ -27,3 +27,36 @@ Neue Sicherheitskontexte vergibt Sulu nicht automatisch. Ohne diesen Schritt feh
 - **Mitglieder → Neu:** Organisation (vorher unter Kontakte angelegt) und Kontaktperson wählen. Beim Speichern entstehen Seite, Ordner, Rolle, Benutzer und die Einladungs-Mail.
 - **Einladung erneut senden:** im Formular des Mitglieds, Knopf in der Werkzeugleiste. Sie geht an alle Benutzer des Mitglieds, die sich noch nie angemeldet haben, mit einem neuen Link (der alte wird ungültig). Wer sich schon angemeldet hat und das Passwort vergisst, nutzt „Passwort vergessen“.
 - Schlägt nur die Mail fehl, bleibt das Mitglied bestehen und die Meldung sagt das. Dann „Einladung erneut senden“.
+
+## 4. Mitglieder aus einer CSV-Datei anlegen
+
+Für den Start mit vielen Mitgliedern. Es gibt zwei Befehle, beide zeigen ohne `--apply` nur einen Bericht und ändern nichts.
+
+**Datei:** UTF-8 (in Excel „CSV UTF-8“), Trennzeichen `;` oder `,` wird erkannt, erste Zeile ist die Kopfzeile.
+
+| Spalte | Pflicht | Inhalt |
+|---|---|---|
+| `name` | ja | Name der Organisation, auch Titel der Seite (höchstens 190 Zeichen) |
+| `email` | ja | E-Mail der Kontaktperson, zugleich Benutzername und E-Mail der Organisation |
+| `vorname`, `nachname` | ja | Kontaktperson, die den Zugang bekommt |
+| `branche` | nein | Name einer Branche aus den Kategorien unter dem Schlüssel `branchen`. Mehrere mit `|` trennen |
+
+Eine Spalte `Firmenname`, `Firma` oder `Organisation` zählt als `name`, `E-Mail` und `Mail` als `email`. Gibt es eine solche Firmenspalte, ist eine Spalte `Name` der Nachname (so ist die Liste aus Küps aufgebaut: `Firmenname;Name;Vorname;E-Mail`). Höchstens 2000 Zeilen pro Datei. Enthält ein Text das Trennzeichen, gehört er in Anführungszeichen.
+
+```bash
+# 1. Bericht: was würde angelegt, welche Zeilen sind fehlerhaft (ändert nichts)
+bin/adminconsole schaufenster:mitglieder:import mitglieder.csv
+
+# 2. Anlegen, Einladungen zurückhalten
+bin/adminconsole schaufenster:mitglieder:import mitglieder.csv --apply --no-mail
+
+# 3. Später alle Einladungen gemeinsam senden (erst Liste, dann mit --apply)
+bin/adminconsole schaufenster:mitglieder:einladungen-senden
+bin/adminconsole schaufenster:mitglieder:einladungen-senden --apply
+```
+
+- Geprüft wird: Pflichtfelder, gültige E-Mail, doppelte E-Mail oder doppelter Name in der Datei, Organisation mit demselben Namen oder Benutzer mit derselben E-Mail gibt es schon, Branche unbekannt oder mehrdeutig. Eine unbekannte Branche wird **nicht** angelegt, das ist Sache des Admins unter Kategorien.
+- Mit `--apply` wird nichts angelegt, solange Zeilen fehlerhaft sind. Mit `--skip-errors` werden nur die richtigen Zeilen angelegt.
+- Ein technischer Fehler stoppt den Lauf bei der Zeile, die Meldung nennt sie. Was davor angelegt wurde, bleibt. Die Datei kann nach dem Korrigieren erneut laufen, bereits angelegte Zeilen werden dann als „gibt es schon“ gemeldet und übersprungen, sobald `--skip-errors` gesetzt ist.
+- **Einladungen gesammelt senden** erreicht alle Benutzer, die sich noch nie angemeldet haben, auch solche, die früher schon eine Mail bekamen. Jede Person bekommt einen neuen Link, der alte wird ungültig. Ein Merkmal „Einladung schon gesendet“ gibt es noch nicht.
+- Die Branchen landen sowohl bei der Organisation („Meine Organisation“) als auch im Reiter „Excerpt“ der Seite.

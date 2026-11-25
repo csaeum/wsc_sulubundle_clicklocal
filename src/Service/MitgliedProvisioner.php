@@ -76,9 +76,11 @@ class MitgliedProvisioner
     }
 
     /**
+     * @param list<int> $categoryIds industries to put on the new page (excerpt tab), the caller has checked them
+     *
      * @throws \InvalidArgumentException when the member was provisioned before or the setup is incomplete
      */
-    public function provision(Mitglied $mitglied, NewMember $person, bool $sendInvitation = true): ProvisioningResult
+    public function provision(Mitglied $mitglied, NewMember $person, bool $sendInvitation = true, array $categoryIds = []): ProvisioningResult
     {
         if ('' === $this->parentPageUuid) {
             throw new \InvalidArgumentException('Die Einrichtung ist unvollständig: Der Parameter wsc_sulu_schaufenster.members_parent_page_uuid (Seite, unter der die Mitglieder-Seiten liegen) ist nicht gesetzt.');
@@ -97,11 +99,11 @@ class MitgliedProvisioner
         $locale = $person->locale;
 
         /** @var array{0: ProvisioningResult, 1: User, 2: string} $created */
-        $created = $this->entityManager->wrapInTransaction(function () use ($mitglied, $person, $name, $locale): array {
+        $created = $this->entityManager->wrapInTransaction(function () use ($mitglied, $person, $name, $locale, $categoryIds): array {
             [$parentFolderId, $collectionId] = $this->createFolder($mitglied, $name, $locale);
             $role = $this->createRole($mitglied, $name);
             $this->grantFolder($parentFolderId, $collectionId, (int) $role->getId());
-            $pageUuid = $this->createPage($name, $locale);
+            $pageUuid = $this->createPage($name, $locale, $categoryIds);
             $this->accessControlManager->setPermissions(Page::class, $pageUuid, [
                 (int) $role->getId() => $this->grants([PermissionTypes::VIEW, PermissionTypes::EDIT, PermissionTypes::LIVE]),
             ]);
@@ -185,7 +187,10 @@ class MitgliedProvisioner
         $this->accessControlManager->setPermissions(Collection::class, (string) $parentFolderId, $existing);
     }
 
-    private function createPage(string $name, string $locale): string
+    /**
+     * @param list<int> $categoryIds
+     */
+    private function createPage(string $name, string $locale, array $categoryIds): string
     {
         $url = $this->freeUrl($name, $locale);
 
@@ -196,7 +201,7 @@ class MitgliedProvisioner
                 'template' => $this->pageTemplate,
                 'title' => $name,
                 'url' => $url,
-            ]),
+            ] + ([] === $categoryIds ? [] : ['excerptCategories' => $categoryIds])),
             [new EnableFlushStamp()],
         ));
         $uuid = $page->getUuid();

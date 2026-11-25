@@ -43,12 +43,7 @@ class InvitationResender
             throw new \InvalidArgumentException('Es ist keine Absenderadresse für die Einladung eingestellt: Parameter wsc_sulu_schaufenster.mail_sender (oder sulu_security.reset_password.mail.sender) setzen.');
         }
 
-        $pending = [];
-        foreach ($this->usersOf($mitglied) as $user) {
-            if ($user->getEnabled() && null === $user->getLastLogin() && '' !== (string) $user->getEmail()) {
-                $pending[] = $user;
-            }
-        }
+        $pending = $this->pendingUsers($mitglied);
         if ([] === $pending) {
             throw new \InvalidArgumentException('Alle Benutzer dieses Mitglieds haben sich schon angemeldet. Wer das Passwort vergessen hat, nutzt „Passwort vergessen“ auf der Anmeldeseite.');
         }
@@ -66,6 +61,27 @@ class InvitationResender
         }
 
         return \count($pending);
+    }
+
+    /**
+     * The users of the member who never logged in, so they still wait for an invitation.
+     *
+     * @return list<User>
+     */
+    public function pendingUsers(Mitglied $mitglied): array
+    {
+        if (null === $mitglied->getRoleId()) {
+            return [];
+        }
+
+        $pending = [];
+        foreach ($this->usersOf($mitglied) as $user) {
+            if ($user->getEnabled() && null === $user->getLastLogin() && '' !== (string) $user->getEmail()) {
+                $pending[] = $user;
+            }
+        }
+
+        return $pending;
     }
 
     /**
