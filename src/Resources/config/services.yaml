@@ -72,3 +72,9 @@ services:
         arguments:
             $pages: '@sulu_page.page_repository'
             $contentManager: '@sulu_content.content_manager'
+
+    WSC\SuluSchaufenster\Service\MemberImporter:
+        arguments:
+            $userManager: '@sulu_security.user_manager'
+            $categoryRootKey: '%wsc_sulu_schaufenster.category_root_key%'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
