@@ -27,7 +27,6 @@ use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Messenger\Infrastructure\Symfony\Messenger\FlushMiddleware\EnableFlushStamp;
 use Sulu\Page\Application\Message\ApplyWorkflowTransitionPageMessage;
 use Sulu\Page\Application\Message\CreatePageMessage;
-use Sulu\Page\Domain\Model\Page;
 use Sulu\Page\Domain\Model\PageInterface;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\HandleTrait;
@@ -59,6 +58,7 @@ class MitgliedProvisioner
         private readonly AccessControlManagerInterface $accessControlManager,
         private readonly UserManager $userManager,
         private readonly MemberPageUrl $pageUrl,
+        private readonly MemberPageAccess $pageAccess,
         private readonly MemberInvitation $invitation,
         MessageBusInterface $messageBus,
         private readonly array $permissions,
@@ -99,9 +99,9 @@ class MitgliedProvisioner
             $role = $this->createRole($mitglied, $name);
             $this->grantFolder($parentFolderId, $collectionId, (int) $role->getId());
             $pageUuid = $this->createPage($name, $locale, $categoryIds);
-            $this->accessControlManager->setPermissions(Page::class, $pageUuid, [
-                (int) $role->getId() => $this->grants([PermissionTypes::VIEW, PermissionTypes::EDIT, PermissionTypes::LIVE]),
-            ]);
+            $mitglied->setPageUuid($pageUuid);
+            $mitglied->setRoleId($role->getId());
+            $this->pageAccess->apply($mitglied);
             $user = $this->createUser($mitglied, $person, (int) $role->getId());
             $link = $this->invitation->prepare($user);
 

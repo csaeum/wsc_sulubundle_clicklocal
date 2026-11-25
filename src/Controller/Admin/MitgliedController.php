@@ -29,6 +29,7 @@ use WSC\SuluSchaufenster\Dto\MitgliedPayload;
 use WSC\SuluSchaufenster\Entity\Mitglied;
 use WSC\SuluSchaufenster\Entity\MitgliedStatus;
 use WSC\SuluSchaufenster\Service\InvitationResender;
+use WSC\SuluSchaufenster\Service\MemberPageAccess;
 use WSC\SuluSchaufenster\Service\MemberTeardown;
 use WSC\SuluSchaufenster\Service\MitgliedProvisioner;
 
@@ -47,6 +48,7 @@ final class MitgliedController extends AbstractRestController implements Secured
         private readonly MitgliedProvisioner $provisioner,
         private readonly InvitationResender $invitations,
         private readonly MemberTeardown $teardown,
+        private readonly MemberPageAccess $pageAccess,
     ) {
         parent::__construct($viewHandler);
     }
@@ -150,8 +152,12 @@ final class MitgliedController extends AbstractRestController implements Secured
             return $this->error($e->getMessage());
         }
 
+        $reviewBefore = $mitglied->isReviewRequired();
         $this->apply($mitglied, $payload);
         $this->entityManager->flush();
+        if ($reviewBefore !== $mitglied->isReviewRequired()) {
+            $this->pageAccess->apply($mitglied);
+        }
 
         return $this->handleView($this->view($this->toArray($mitglied)));
     }

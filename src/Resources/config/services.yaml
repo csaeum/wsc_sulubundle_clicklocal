@@ -101,3 +101,8 @@ services:
             $routeRepository: '@sulu_route.route_repository'
             $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
             $urlPrefix: '%wsc_sulu_schaufenster.members_url_prefix%'
+
+    WSC\SuluSchaufenster\Service\MemberPageAccess:
+        arguments:
+            $accessControlManager: '@sulu_security.access_control_manager'
+            $permissions: '%sulu_security.permissions%'

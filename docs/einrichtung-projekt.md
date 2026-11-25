@@ -76,3 +76,9 @@ Andere Funktionen, die Daten je Mitglied speichern (Kontaktformular, Slides), tr
 ## 6. Name, Seitentitel und Adresse
 
 Der Titel der Mitglieder-Seite ist der Name der Organisation. Ändert das Mitglied den Namen unter „Meine Organisation“, ändern sich Titel **und Adresse** der Seite (`/mitglieder/<name>`, bei Doppelungen mit Zähler), und die Seite wird neu veröffentlicht (bei pausiertem Mitglied nur der Entwurf). Die alte Adresse leitet Sulu automatisch mit 301 auf die neue weiter (im DDEV geprüft). Bleibt der Name gleich, bleibt die Adresse. Hinweis: Dabei werden auch ungespeicherte Entwurfsänderungen des Mitglieds an der Seite veröffentlicht.
+
+## 7. Prüfung erforderlich (Entwurf statt Veröffentlichen)
+
+Ist beim Mitglied „Prüfung erforderlich“ gesetzt, darf es die eigene Seite nur als Entwurf speichern. Dafür wird der Rolle des Mitglieds das Sulu-Recht „live“ auf der eigenen Seite entzogen (der Knopf „Veröffentlichen“ verschwindet), und der Server lehnt „Veröffentlichen“ zusätzlich ab. Admins sehen den Entwurf an der Seite und veröffentlichen ihn. Das Recht wird beim Umschalten des Hakens im Mitglieder-Formular sofort nachgezogen. Ein Namenswechsel ändert bei Prüfpflicht nur den Entwurf.
+
+Was noch fehlt: die Benachrichtigung der Admins (E-Mail und Hinweis im Admin) und eine Liste der Seiten mit offenem Entwurf. Bereits veröffentlichte Inhalte bleiben sichtbar, bis ein Admin etwas anderes veröffentlicht.

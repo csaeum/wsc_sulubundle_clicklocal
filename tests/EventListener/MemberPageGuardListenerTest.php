@@ -108,6 +108,30 @@ final class MemberPageGuardListenerTest extends TestCase
         self::assertSame('Neu', $request->request->get('description'));
     }
 
+    public function testMemberWhoNeedsReviewCannotPublish(): void
+    {
+        $mitglied = $this->createStub(Mitglied::class);
+        $mitglied->method('isReviewRequired')->willReturn(true);
+        $this->security->method('getUser')->willReturn($this->createStub(User::class));
+        $this->members->method('findMitglied')->willReturn($mitglied);
+
+        $this->expectException(AccessDeniedHttpException::class);
+        $this->handle('sulu_page.put_page', ['action' => 'publish'], []);
+    }
+
+    public function testMemberWhoNeedsReviewMaySaveDrafts(): void
+    {
+        $mitglied = $this->createStub(Mitglied::class);
+        $mitglied->method('isReviewRequired')->willReturn(true);
+        $this->security->method('getUser')->willReturn($this->createStub(User::class));
+        $this->members->method('findMitglied')->willReturn($mitglied);
+        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'schaufenster_mitglied_a']);
+
+        $request = $this->handle('sulu_page.put_page', ['action' => 'draft'], ['description' => 'Neu']);
+
+        self::assertSame('Neu', $request->request->get('description'));
+    }
+
     /**
      * @return iterable<string, array{string}>
      */
