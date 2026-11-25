@@ -50,11 +50,9 @@ services:
             $collectionManager: '@sulu_media.collection_manager'
             $accessControlManager: '@sulu_security.access_control_manager'
             $userManager: '@sulu_security.user_manager'
-            $routeRepository: '@sulu_route.route_repository'
             $permissions: '%sulu_security.permissions%'
             $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
             $parentPageUuid: '%wsc_sulu_schaufenster.members_parent_page_uuid%'
-            $urlPrefix: '%wsc_sulu_schaufenster.members_url_prefix%'
             $pageTemplate: '%wsc_sulu_schaufenster.member_page_template%'
             $collectionKey: '%wsc_sulu_schaufenster.members_collection_key%'
 
@@ -97,3 +95,9 @@ services:
             $pages: '@sulu_page.page_repository'
             $contentManager: '@sulu_content.content_manager'
             $locale: '%wsc_sulu_schaufenster.page_locale%'
+
+    WSC\SuluSchaufenster\Service\MemberPageUrl:
+        arguments:
+            $routeRepository: '@sulu_route.route_repository'
+            $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
+            $urlPrefix: '%wsc_sulu_schaufenster.members_url_prefix%'

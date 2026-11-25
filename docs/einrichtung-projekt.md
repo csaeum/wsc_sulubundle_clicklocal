@@ -73,6 +73,6 @@ Gelöscht wird alles, auch das, was Sulu sonst aufhebt: Sulus Papierkorb (die Or
 
 Andere Funktionen, die Daten je Mitglied speichern (Kontaktformular, Slides), tragen sich über das Interface `MemberDataRemoverInterface` ein: Der Dienst bekommt das Tag automatisch und wird beim Löschen mit aufgelistet und ausgeführt.
 
-## 6. Name und Seitentitel
+## 6. Name, Seitentitel und Adresse
 
-Der Titel der Mitglieder-Seite ist der Name der Organisation. Ändert das Mitglied den Namen unter „Meine Organisation“, wird der Titel der Seite mit geändert und die Seite neu veröffentlicht (bei pausiertem Mitglied nur der Entwurf). Die Adresse (URL) der Seite bleibt gleich. Hinweis: Dabei werden auch ungespeicherte Entwurfsänderungen des Mitglieds an der Seite veröffentlicht.
+Der Titel der Mitglieder-Seite ist der Name der Organisation. Ändert das Mitglied den Namen unter „Meine Organisation“, ändern sich Titel **und Adresse** der Seite (`/mitglieder/<name>`, bei Doppelungen mit Zähler), und die Seite wird neu veröffentlicht (bei pausiertem Mitglied nur der Entwurf). Die alte Adresse leitet Sulu automatisch mit 301 auf die neue weiter (im DDEV geprüft). Bleibt der Name gleich, bleibt die Adresse. Hinweis: Dabei werden auch ungespeicherte Entwurfsänderungen des Mitglieds an der Seite veröffentlicht.
