@@ -20,13 +20,14 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use WSC\SuluSchaufenster\Service\EntryRetention;
+use WSC\SuluSchaufenster\Service\GeneralSettings;
 
 #[AsCommand(name: 'schaufenster:anfragen:aufraeumen', description: 'Deletes entries of the member contact forms after the retention period (shows the number unless --apply is given)')]
 final class AnfragenAufraeumenCommand extends Command
 {
     public function __construct(
         private readonly EntryRetention $retention,
-        private readonly int $defaultDays,
+        private readonly GeneralSettings $settings,
     ) {
         parent::__construct();
     }
@@ -34,7 +35,7 @@ final class AnfragenAufraeumenCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addOption('tage', null, InputOption::VALUE_REQUIRED, 'Retention period in days, default is the parameter wsc_sulu_schaufenster.entry_retention_days')
+            ->addOption('tage', null, InputOption::VALUE_REQUIRED, 'Retention period in days, default is the retention period of the general settings (else the parameter wsc_sulu_schaufenster.entry_retention_days)')
             ->addOption('apply', null, InputOption::VALUE_NONE, 'Really delete. Without it only the number is shown');
     }
 
@@ -43,9 +44,9 @@ final class AnfragenAufraeumenCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         $option = $input->getOption('tage');
-        $days = null === $option ? $this->defaultDays : (int) $option;
+        $days = null === $option ? $this->settings->entryRetentionDays() : (int) $option;
         if ($days < 1) {
-            $io->note('Es ist keine Löschfrist eingestellt (Parameter wsc_sulu_schaufenster.entry_retention_days oder --tage). Nichts zu tun.');
+            $io->note('Es ist keine Löschfrist eingestellt (Einstellungen → Schaufenster, Parameter wsc_sulu_schaufenster.entry_retention_days oder --tage). Nichts zu tun.');
 
             return Command::SUCCESS;
         }

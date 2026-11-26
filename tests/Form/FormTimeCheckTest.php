@@ -15,12 +15,13 @@ namespace WSC\SuluSchaufenster\Tests\Form;
 
 use PHPUnit\Framework\TestCase;
 use WSC\SuluSchaufenster\Form\FormTimeCheck;
+use WSC\SuluSchaufenster\Service\GeneralSettings;
 
 final class FormTimeCheckTest extends TestCase
 {
     public function testAcceptsAStampThatIsOldEnough(): void
     {
-        $check = new FormTimeCheck('secret', 3);
+        $check = new FormTimeCheck('secret', $this->settings(3));
 
         self::assertTrue($check->isAcceptable($check->token(1000), 1003));
         self::assertTrue($check->isAcceptable($check->token(1000), 900000));
@@ -28,7 +29,7 @@ final class FormTimeCheckTest extends TestCase
 
     public function testRefusesTooFastMissingForgedAndFutureStamps(): void
     {
-        $check = new FormTimeCheck('secret', 3);
+        $check = new FormTimeCheck('secret', $this->settings(3));
 
         self::assertFalse($check->isAcceptable($check->token(1000), 1002), 'too fast');
         self::assertFalse($check->isAcceptable(null, 2000), 'missing');
@@ -36,15 +37,23 @@ final class FormTimeCheckTest extends TestCase
         self::assertFalse($check->isAcceptable(['1000.x'], 2000));
         self::assertFalse($check->isAcceptable('1000.' . \str_repeat('a', 64), 2000), 'forged signature');
         self::assertFalse($check->isAcceptable('1.' . \explode('.', $check->token(1000))[1], 2000), 'stamp changed, signature of another');
-        self::assertFalse((new FormTimeCheck('other', 3))->isAcceptable($check->token(1000), 2000), 'other secret');
+        self::assertFalse((new FormTimeCheck('other', $this->settings(3)))->isAcceptable($check->token(1000), 2000), 'other secret');
         self::assertFalse($check->isAcceptable($check->token(5000), 2000), 'from the future');
     }
 
     public function testSwitchedOffAcceptsEverything(): void
     {
-        $check = new FormTimeCheck('secret', 0);
+        $check = new FormTimeCheck('secret', $this->settings(0));
 
         self::assertFalse($check->isEnabled());
         self::assertTrue($check->isAcceptable(null, 1));
+    }
+
+    private function settings(int $minSeconds): GeneralSettings
+    {
+        $settings = $this->createStub(GeneralSettings::class);
+        $settings->method('formMinSeconds')->willReturn($minSeconds);
+
+        return $settings;
     }
 }
