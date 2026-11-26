@@ -31,6 +31,7 @@ use Sulu\Page\Domain\Model\PageInterface;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
+use WSC\SuluSchaufenster\Admin\MeineAnfragenAdmin;
 use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
 use WSC\SuluSchaufenster\Admin\MeineSeiteAdmin;
 use WSC\SuluSchaufenster\Dto\NewMember;
@@ -156,6 +157,7 @@ class MitgliedProvisioner
         foreach ([
             MeineOrganisationAdmin::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::EDIT],
             MeineSeiteAdmin::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::EDIT, PermissionTypes::LIVE],
+            MeineAnfragenAdmin::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::DELETE],
             'sulu.settings.categories' => [PermissionTypes::VIEW],
         ] as $context => $types) {
             $permission = new Permission();
