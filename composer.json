@@ -19,6 +19,7 @@
     ],
     "require": {
         "php": ">=8.4",
+        "sulu/form-bundle": "^3.0.1",
         "sulu/sulu": "^3.0"
     },
     "require-dev": {

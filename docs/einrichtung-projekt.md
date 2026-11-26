@@ -91,3 +91,17 @@ Ist beim Mitglied „Prüfung erforderlich“ gesetzt, darf es die eigene Seite 
 Im Mitglieder-Formular den Status auf „pausiert“ stellen und speichern. Dann geht die Seite offline (404, fällt aus der Sitemap), und die Benutzer des Mitglieds werden gesperrt. Nichts wird gelöscht. Beim Zurückstellen auf „aktiv“ werden die Benutzer wieder freigegeben, und die Seite geht wieder online, wenn sie vor der Pause online war (eine reine Entwurfsseite bleibt Entwurf). Hatte ein Mitglied mit Prüfpflicht beim Pausieren Änderungen im Entwurf, die noch kein Admin freigegeben hat, geht die Seite beim Fortsetzen nicht von selbst online: Sulu leert beim Offline-Nehmen die Live-Fassung, ein Wiederveröffentlichen würde die ungeprüften Änderungen mit veröffentlichen. Der Admin prüft den Entwurf und veröffentlicht ihn. Ohne offene Änderungen kommt die Seite wie vorher zurück. Beim Anlegen eines neuen Mitglieds ist der Status immer „aktiv“.
 
 Offen: Slides werden mit den Monitoren (Milestone 5) aus der Anzeige genommen. Ob eine schon laufende Anmeldung sofort endet, ist nicht geprüft; neue Anmeldungen und „Passwort vergessen“ sind gesperrt.
+
+## 9. Kontaktformular je Mitglied
+
+Beim Anlegen eines Mitglieds (Admin und CSV-Import) legt das Bundle ein eigenes Formular des Sulu-Form-Bundles an (`sulu/form-bundle`, jetzt Abhängigkeit des Bundles). Die Formular-Nummer steht am Mitglied (Spalte `form_id`, schon in der ersten Migration, **keine neue Migration nötig**).
+
+- **Felder (fest):** Name, E-Mail-Adresse, Nachricht und eine Einwilligungs-Checkbox, alle Pflicht. Das Mitglied baut das Formular nicht selbst und wählt es nicht aus.
+- **Empfänger:** die E-Mail-Adresse der Organisation („Meine Organisation“), sonst die Login-Adresse des Mitglieds. Ändert das Mitglied Adresse oder Namen, zieht das Formular mit.
+- **Mail:** nur an das Mitglied, Antwort geht direkt an den Besucher (Reply-To). Der Besucher bekommt **keine Kopie**, damit niemand den Server dazu bringen kann, fremde Adressen anzuschreiben. Absender ist `wsc_sulu_schaufenster.mail_sender`.
+- **Spam-Schutz:** Honeypot des Form-Bundles. Kein reCAPTCHA (Google).
+- **Einträge:** werden im Form-Bundle gespeichert (Sulu-Admin → Formulare) und zusammen mit dem Mitglied gelöscht (Formular, Einträge, Papierkorb, Protokoll). Die Löschbestätigung nennt „Kontaktformular mit n Einträgen“.
+- **Seite:** Die Twig-Funktion `wsc_schaufenster_contact_form_id(resource.uuid)` liefert die Nummer für die Vorlage der Mitglieder-Seite. Wichtig: Als Typ gilt `pages` (so heißt der Titel-Anbieter des Form-Bundles), nicht `page`.
+
+**Noch nicht gebaut:** Ansicht „Meine Anfragen“ für Mitglieder (das Form-Bundle kennt nur ein globales Recht, ein Mitglied würde alle Formulare sehen), Löschfrist für Einträge, Zeitprüfung gegen Spam. Pausierte Mitglieder: die Seite ist offline, damit auch das Formular.
+

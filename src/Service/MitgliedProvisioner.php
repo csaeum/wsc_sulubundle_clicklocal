@@ -60,6 +60,7 @@ class MitgliedProvisioner
         private readonly MemberPageUrl $pageUrl,
         private readonly MemberPageAccess $pageAccess,
         private readonly MemberInvitation $invitation,
+        private readonly MemberContactForm $contactForm,
         MessageBusInterface $messageBus,
         private readonly array $permissions,
         private readonly string $webspaceKey,
@@ -104,6 +105,7 @@ class MitgliedProvisioner
             $this->pageAccess->apply($mitglied);
             $user = $this->createUser($mitglied, $person, (int) $role->getId());
             $link = $this->invitation->prepare($user);
+            $this->contactForm->create($mitglied, $locale, $person->email);
 
             $mitglied->setPageUuid($pageUuid);
             $mitglied->setRoleId($role->getId());
