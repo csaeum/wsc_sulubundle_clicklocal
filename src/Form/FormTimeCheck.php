@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace WSC\SuluSchaufenster\Form;
 
+use WSC\SuluSchaufenster\Service\GeneralSettings;
+
 /**
  * Time check against spam bots: the form carries a signed time stamp from the moment it was built, and a
  * submission that comes in sooner than a human could fill it in, or without a valid stamp, is refused.
@@ -24,13 +26,13 @@ class FormTimeCheck
 {
     public function __construct(
         private readonly string $secret,
-        private readonly int $minSeconds,
+        private readonly GeneralSettings $settings,
     ) {
     }
 
     public function isEnabled(): bool
     {
-        return $this->minSeconds > 0;
+        return $this->settings->formMinSeconds() > 0;
     }
 
     public function token(int $now): string
@@ -49,7 +51,7 @@ class FormTimeCheck
 
         $issued = (int) $match[1];
 
-        return \hash_equals($this->signature($issued), $match[2]) && $now - $issued >= $this->minSeconds;
+        return \hash_equals($this->signature($issued), $match[2]) && $now - $issued >= $this->settings->formMinSeconds();
     }
 
     private function signature(int $issued): string

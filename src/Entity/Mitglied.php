@@ -23,10 +23,6 @@ class Mitglied
 {
     public const RESOURCE_KEY = 'wsc_schaufenster_mitglieder';
 
-    public const DEFAULT_MAX_SLIDES = 100;
-
-    public const DEFAULT_MAX_SLIDES_PER_MONITOR = 5;
-
     // Set by Doctrine through reflection, never in code
     // @phpstan-ignore property.unusedType
     private ?int $id = null;
@@ -132,14 +128,6 @@ class Mitglied
         return $this;
     }
 
-    /**
-     * Quota X: own value or the default when none is set.
-     */
-    public function getEffectiveMaxSlides(): int
-    {
-        return $this->maxSlides ?? self::DEFAULT_MAX_SLIDES;
-    }
-
     public function getMaxSlidesPerMonitor(): ?int
     {
         return $this->maxSlidesPerMonitor;
@@ -150,14 +138,6 @@ class Mitglied
         $this->maxSlidesPerMonitor = $maxSlidesPerMonitor;
 
         return $this;
-    }
-
-    /**
-     * Quota Y: own value or the default when none is set (a monitor may override it again).
-     */
-    public function getEffectiveMaxSlidesPerMonitor(): int
-    {
-        return $this->maxSlidesPerMonitor ?? self::DEFAULT_MAX_SLIDES_PER_MONITOR;
     }
 
     public function isReviewRequired(): bool

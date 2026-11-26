@@ -61,3 +61,17 @@ wsc_schaufenster.delete_meine_anfrage:
     methods: DELETE
     requirements: { id: '\d+' }
     defaults: { _format: json }
+
+wsc_schaufenster.get_einstellungen:
+    path: /schaufenster/einstellungen/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\EinstellungenController::getAction
+    methods: GET
+    requirements: { id: 'allgemein' }
+    defaults: { _format: json }
+
+wsc_schaufenster.put_einstellungen:
+    path: /schaufenster/einstellungen/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\EinstellungenController::putAction
+    methods: PUT
+    requirements: { id: 'allgemein' }
+    defaults: { _format: json }

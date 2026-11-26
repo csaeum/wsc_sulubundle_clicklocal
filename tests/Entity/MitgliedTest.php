@@ -20,24 +20,14 @@ use WSC\SuluSchaufenster\Entity\MitgliedStatus;
 
 final class MitgliedTest extends TestCase
 {
-    public function testNewMemberIsActiveWithDefaultQuotasAndNoReview(): void
+    public function testNewMemberIsActiveWithoutOwnQuotasAndNoReview(): void
     {
         $mitglied = new Mitglied($this->createStub(AccountInterface::class));
 
         self::assertTrue($mitglied->isActive());
         self::assertFalse($mitglied->isReviewRequired());
-        self::assertSame(100, $mitglied->getEffectiveMaxSlides());
-        self::assertSame(5, $mitglied->getEffectiveMaxSlidesPerMonitor());
-    }
-
-    public function testOwnQuotasOverrideTheDefaults(): void
-    {
-        $mitglied = (new Mitglied($this->createStub(AccountInterface::class)))
-            ->setMaxSlides(10)
-            ->setMaxSlidesPerMonitor(0);
-
-        self::assertSame(10, $mitglied->getEffectiveMaxSlides());
-        self::assertSame(0, $mitglied->getEffectiveMaxSlidesPerMonitor());
+        self::assertNull($mitglied->getMaxSlides());
+        self::assertNull($mitglied->getMaxSlidesPerMonitor());
     }
 
     public function testPausedMemberIsNotActive(): void

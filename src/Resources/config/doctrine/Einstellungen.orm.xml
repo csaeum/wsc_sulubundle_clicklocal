@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="WSC\SuluSchaufenster\Entity\Einstellungen" table="wsc_schaufenster_einstellungen">
+        <id name="id" type="integer" column="id">
+            <generator strategy="NONE"/>
+        </id>
+
+        <field name="maxSlides" column="max_slides" type="integer" nullable="true"/>
+        <field name="maxSlidesPerMonitor" column="max_slides_per_monitor" type="integer" nullable="true"/>
+        <field name="entryRetentionDays" column="entry_retention_days" type="integer" nullable="true"/>
+        <field name="formMinSeconds" column="form_min_seconds" type="integer" nullable="true"/>
+        <field name="updatedAt" column="updated_at" type="datetime_immutable"/>
+    </entity>
+
+</doctrine-mapping>

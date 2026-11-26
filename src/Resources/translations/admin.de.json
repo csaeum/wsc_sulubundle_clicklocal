@@ -8,9 +8,9 @@
     "wsc_schaufenster.review_required": "Prüfung erforderlich",
     "wsc_schaufenster.review_required_info": "Aus: Das Mitglied veröffentlicht direkt. An: Änderungen gehen erst nach Freigabe durch einen Admin live.",
     "wsc_schaufenster.max_slides": "Slides gesamt (X)",
-    "wsc_schaufenster.max_slides_info": "Leer lassen für den Standard (100).",
+    "wsc_schaufenster.max_slides_info": "Leer lassen: Es gilt der allgemeine Wert unter Einstellungen → Schaufenster.",
     "wsc_schaufenster.max_slides_per_monitor": "Slides pro Monitor (Y)",
-    "wsc_schaufenster.max_slides_per_monitor_info": "Leer lassen für den Standard (5).",
+    "wsc_schaufenster.max_slides_per_monitor_info": "Leer lassen: Es gilt der allgemeine Wert unter Einstellungen → Schaufenster.",
     "wsc_schaufenster.meine_organisation": "Meine Organisation",
     "wsc_schaufenster.org.name": "Name",
     "wsc_schaufenster.org.contact": "Kontakt",
@@ -40,5 +40,15 @@
     "wsc_schaufenster.anfrage_eingegangen": "Eingegangen",
     "wsc_schaufenster.anfrage_name": "Name",
     "wsc_schaufenster.anfrage_email": "E-Mail",
-    "wsc_schaufenster.anfrage_nachricht": "Nachricht"
+    "wsc_schaufenster.anfrage_nachricht": "Nachricht",
+    "wsc_schaufenster.einstellungen": "Schaufenster",
+    "wsc_schaufenster.einstellungen.slides": "Slides (für alle Mitglieder)",
+    "wsc_schaufenster.einstellungen.slides_info": "Gilt für jedes Mitglied, das bei sich keinen eigenen Wert eingetragen hat. Ein eigener Wert beim Mitglied geht vor.",
+    "wsc_schaufenster.einstellungen.max_slides_info": "Leer lassen für den festen Standard (100).",
+    "wsc_schaufenster.einstellungen.max_slides_per_monitor_info": "Leer lassen für den festen Standard (5).",
+    "wsc_schaufenster.einstellungen.formulare": "Kontaktformulare",
+    "wsc_schaufenster.einstellungen.retention": "Löschfrist der Einträge (Tage)",
+    "wsc_schaufenster.einstellungen.retention_info": "Einträge der Mitglieder-Formulare werden nach so vielen Tagen vom nächtlichen Aufräum-Befehl gelöscht. 0 oder leer: Es gilt der Parameter der Installation (Standard: nie).",
+    "wsc_schaufenster.einstellungen.min_seconds": "Mindestzeit bis zum Absenden (Sekunden)",
+    "wsc_schaufenster.einstellungen.min_seconds_info": "Wer schneller absendet, gilt als Spam und wird abgewiesen. 0: Prüfung aus. Leer: Es gilt der Parameter der Installation (Standard: 3)."
 }

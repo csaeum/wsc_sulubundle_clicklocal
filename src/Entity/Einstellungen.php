@@ -1,0 +1,81 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of WSC Sulu Schaufenster Bundle.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
+namespace WSC\SuluSchaufenster\Entity;
+
+/**
+ * The general settings of the installation: one row (id 1). A null value means "not set here", then the fixed
+ * default applies. A member's own quota beats these values, see GeneralSettings.
+ */
+class Einstellungen
+{
+    public const ID = 1;
+
+    private int $id = self::ID;
+
+    private ?int $maxSlides = null;
+
+    private ?int $maxSlidesPerMonitor = null;
+
+    private ?int $entryRetentionDays = null;
+
+    private ?int $formMinSeconds = null;
+
+    private \DateTimeImmutable $updatedAt;
+
+    public function __construct()
+    {
+        $this->updatedAt = new \DateTimeImmutable();
+    }
+
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+    public function getMaxSlides(): ?int
+    {
+        return $this->maxSlides;
+    }
+
+    public function getMaxSlidesPerMonitor(): ?int
+    {
+        return $this->maxSlidesPerMonitor;
+    }
+
+    public function getEntryRetentionDays(): ?int
+    {
+        return $this->entryRetentionDays;
+    }
+
+    public function getFormMinSeconds(): ?int
+    {
+        return $this->formMinSeconds;
+    }
+
+    public function getUpdatedAt(): \DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
+
+    public function apply(?int $maxSlides, ?int $maxSlidesPerMonitor, ?int $entryRetentionDays, ?int $formMinSeconds): static
+    {
+        $this->maxSlides = $maxSlides;
+        $this->maxSlidesPerMonitor = $maxSlidesPerMonitor;
+        $this->entryRetentionDays = $entryRetentionDays;
+        $this->formMinSeconds = $formMinSeconds;
+        $this->updatedAt = new \DateTimeImmutable();
+
+        return $this;
+    }
+}
