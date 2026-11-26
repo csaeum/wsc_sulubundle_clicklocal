@@ -48,3 +48,16 @@ wsc_schaufenster.put_meine_organisation:
     methods: PUT
     requirements: { id: 'mein' }
     defaults: { _format: json }
+
+wsc_schaufenster.get_meine_anfragen:
+    path: /schaufenster/meine-anfragen.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\MeineAnfragenController::cgetAction
+    methods: GET
+    defaults: { _format: json }
+
+wsc_schaufenster.delete_meine_anfrage:
+    path: /schaufenster/meine-anfragen/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\MeineAnfragenController::deleteAction
+    methods: DELETE
+    requirements: { id: '\d+' }
+    defaults: { _format: json }
