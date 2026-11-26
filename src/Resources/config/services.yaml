@@ -14,6 +14,10 @@ parameters:
     # Sender of the invitation mail, empty = the sender Sulu uses for "forgot password" (set per installation)
     wsc_sulu_schaufenster.notify_address: ''
     wsc_sulu_schaufenster.mail_sender: ''
+    # Entries of the member contact forms are deleted by the command schaufenster:anfragen:aufraeumen after this many days (0 = never)
+    wsc_sulu_schaufenster.entry_retention_days: 0
+    # A form submitted sooner than this many seconds after it was built is refused as spam (0 = off)
+    wsc_sulu_schaufenster.form_min_seconds: 3
 
 services:
     _defaults:
@@ -33,6 +37,15 @@ services:
         resource: '../../Controller'
         public: true
         tags: ['controller.service_arguments']
+
+    WSC\SuluSchaufenster\Form\FormTimeCheck:
+        arguments:
+            $secret: '%kernel.secret%'
+            $minSeconds: '%wsc_sulu_schaufenster.form_min_seconds%'
+
+    WSC\SuluSchaufenster\Command\AnfragenAufraeumenCommand:
+        arguments:
+            $defaultDays: '%wsc_sulu_schaufenster.entry_retention_days%'
 
     WSC\SuluSchaufenster\Service\MemberCollectionResolver:
         arguments:
