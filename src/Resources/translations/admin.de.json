@@ -50,5 +50,22 @@
     "wsc_schaufenster.einstellungen.retention": "Löschfrist der Einträge (Tage)",
     "wsc_schaufenster.einstellungen.retention_info": "Einträge der Mitglieder-Formulare werden nach so vielen Tagen vom nächtlichen Aufräum-Befehl gelöscht. 0 oder leer: Es gilt der Parameter der Installation (Standard: nie).",
     "wsc_schaufenster.einstellungen.min_seconds": "Mindestzeit bis zum Absenden (Sekunden)",
-    "wsc_schaufenster.einstellungen.min_seconds_info": "Wer schneller absendet, gilt als Spam und wird abgewiesen. 0: Prüfung aus. Leer: Es gilt der Parameter der Installation (Standard: 3)."
+    "wsc_schaufenster.einstellungen.min_seconds_info": "Wer schneller absendet, gilt als Spam und wird abgewiesen. 0: Prüfung aus. Leer: Es gilt der Parameter der Installation (Standard: 3).",
+    "wsc_schaufenster.monitore": "Monitore",
+    "wsc_schaufenster.monitor.name": "Name",
+    "wsc_schaufenster.monitor.identifier": "Kennung",
+    "wsc_schaufenster.monitor.identifier_info": "Wird zur Adresse des Monitors, zum Beispiel „rathaus“ für rathaus.ihre-domain.de. Nur Kleinbuchstaben, Ziffern und Bindestriche.",
+    "wsc_schaufenster.monitor.orientation": "Ausrichtung",
+    "wsc_schaufenster.monitor.orientation_quer": "Querformat",
+    "wsc_schaufenster.monitor.orientation_hoch": "Hochformat",
+    "wsc_schaufenster.monitor.width": "Breite (Pixel)",
+    "wsc_schaufenster.monitor.height": "Höhe (Pixel)",
+    "wsc_schaufenster.monitor.resolution_info": "Auflösung des Bildschirms, zum Beispiel 1920 × 1080. Daraus ergeben sich Bildvorgaben für die Slides.",
+    "wsc_schaufenster.monitor.interval": "Wechsel nach (Sekunden)",
+    "wsc_schaufenster.monitor.interval_info": "So lange bleibt eine Slide stehen (1 bis 300, Standard 5).",
+    "wsc_schaufenster.monitor.max_slides_per_member": "Slides pro Mitglied (Y)",
+    "wsc_schaufenster.monitor.max_slides_per_member_info": "Leer lassen: Es gilt der Wert des Mitglieds, sonst der allgemeine Wert. Ein eigener Wert beim Mitglied geht vor.",
+    "wsc_schaufenster.monitor.active": "Aktiv",
+    "wsc_schaufenster.monitor.active_info": "Ein inaktiver Monitor zeigt nichts an.",
+    "wsc_schaufenster.monitor.last_seen": "Zuletzt gesehen"
 }

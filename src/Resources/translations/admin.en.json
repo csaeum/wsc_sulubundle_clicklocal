@@ -50,5 +50,22 @@
     "wsc_schaufenster.einstellungen.retention": "Retention of entries (days)",
     "wsc_schaufenster.einstellungen.retention_info": "Entries of the member forms are deleted by the nightly clean-up command after this many days. 0 or empty: the parameter of the installation applies (default: never).",
     "wsc_schaufenster.einstellungen.min_seconds": "Minimum time before sending (seconds)",
-    "wsc_schaufenster.einstellungen.min_seconds_info": "A faster submission counts as spam and is refused. 0: check off. Empty: the parameter of the installation applies (default: 3)."
+    "wsc_schaufenster.einstellungen.min_seconds_info": "A faster submission counts as spam and is refused. 0: check off. Empty: the parameter of the installation applies (default: 3).",
+    "wsc_schaufenster.monitore": "Monitors",
+    "wsc_schaufenster.monitor.name": "Name",
+    "wsc_schaufenster.monitor.identifier": "Identifier",
+    "wsc_schaufenster.monitor.identifier_info": "Becomes the address of the monitor, for example \"rathaus\" for rathaus.your-domain.org. Lower case letters, digits and hyphens only.",
+    "wsc_schaufenster.monitor.orientation": "Orientation",
+    "wsc_schaufenster.monitor.orientation_quer": "Landscape",
+    "wsc_schaufenster.monitor.orientation_hoch": "Portrait",
+    "wsc_schaufenster.monitor.width": "Width (pixels)",
+    "wsc_schaufenster.monitor.height": "Height (pixels)",
+    "wsc_schaufenster.monitor.resolution_info": "Resolution of the screen, for example 1920 × 1080. The picture requirements for slides follow from it.",
+    "wsc_schaufenster.monitor.interval": "Change after (seconds)",
+    "wsc_schaufenster.monitor.interval_info": "How long a slide stays (1 to 300, default 5).",
+    "wsc_schaufenster.monitor.max_slides_per_member": "Slides per member (Y)",
+    "wsc_schaufenster.monitor.max_slides_per_member_info": "Leave empty: the member's value applies, else the general value. A member's own value comes first.",
+    "wsc_schaufenster.monitor.active": "Active",
+    "wsc_schaufenster.monitor.active_info": "An inactive monitor shows nothing.",
+    "wsc_schaufenster.monitor.last_seen": "Last seen"
 }

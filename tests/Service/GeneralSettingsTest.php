@@ -18,8 +18,10 @@ use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\ContactBundle\Entity\Account;
 use WSC\SuluSchaufenster\Dto\EinstellungenPayload;
+use WSC\SuluSchaufenster\Entity\Ausrichtung;
 use WSC\SuluSchaufenster\Entity\Einstellungen;
 use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluSchaufenster\Entity\Monitor;
 use WSC\SuluSchaufenster\Service\GeneralSettings;
 
 final class GeneralSettingsTest extends TestCase
@@ -36,6 +38,20 @@ final class GeneralSettingsTest extends TestCase
         self::assertSame(0, $settings->maxSlidesPerMonitor($own), 'an own 0 is a value, not "empty"');
         self::assertSame(50, $settings->maxSlides($none), 'the general value for a member without an own one');
         self::assertSame(5, $settings->maxSlidesPerMonitor($none), 'nothing set anywhere: the fixed default');
+    }
+
+    public function testMonitorValueSitsBetweenMemberAndGeneralValue(): void
+    {
+        $settings = $this->settings((new Einstellungen())->apply(null, 4, null, null));
+        $small = (new Monitor())->apply('Klein', 'klein', 5, Ausrichtung::Quer, 1920, 1080, 2, true);
+        $open = (new Monitor())->apply('Offen', 'offen', 5, Ausrichtung::Quer, 1920, 1080, null, true);
+        $none = new Mitglied(new Account());
+        $own = (new Mitglied(new Account()))->setMaxSlidesPerMonitor(10);
+
+        self::assertSame(2, $settings->maxSlidesPerMonitor($none, $small), 'the monitor value beats the general one');
+        self::assertSame(4, $settings->maxSlidesPerMonitor($none, $open), 'monitor without value: the general one');
+        self::assertSame(4, $settings->maxSlidesPerMonitor($none), 'no monitor given: the general one');
+        self::assertSame(10, $settings->maxSlidesPerMonitor($own, $small), 'the member own value beats the monitor');
     }
 
     public function testChangingTheGeneralValueReachesMembersWithoutOwnValue(): void

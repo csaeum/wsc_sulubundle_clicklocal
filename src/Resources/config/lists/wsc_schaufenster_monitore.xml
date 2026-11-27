@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>wsc_schaufenster_monitore</key>
+
+    <properties>
+        <property name="id" visibility="no" searchability="yes" translation="sulu_admin.id">
+            <field-name>id</field-name>
+            <entity-name>WSC\SuluSchaufenster\Entity\Monitor</entity-name>
+        </property>
+
+        <property name="name" visibility="always" searchability="yes" translation="wsc_schaufenster.monitor.name">
+            <field-name>name</field-name>
+            <entity-name>WSC\SuluSchaufenster\Entity\Monitor</entity-name>
+        </property>
+
+        <property name="identifier" visibility="always" searchability="yes" translation="wsc_schaufenster.monitor.identifier">
+            <field-name>identifier</field-name>
+            <entity-name>WSC\SuluSchaufenster\Entity\Monitor</entity-name>
+        </property>
+
+        <property name="orientation" visibility="yes" searchability="no" translation="wsc_schaufenster.monitor.orientation">
+            <field-name>orientation</field-name>
+            <entity-name>WSC\SuluSchaufenster\Entity\Monitor</entity-name>
+            <transformer type="translation">
+                <params>
+                    <param name="prefix" value="wsc_schaufenster.monitor.orientation_"/>
+                </params>
+            </transformer>
+        </property>
+
+        <property name="intervalSeconds" visibility="yes" searchability="no" translation="wsc_schaufenster.monitor.interval">
+            <field-name>intervalSeconds</field-name>
+            <entity-name>WSC\SuluSchaufenster\Entity\Monitor</entity-name>
+            <transformer type="number"/>
+        </property>
+
+        <property name="active" visibility="always" searchability="no" translation="wsc_schaufenster.monitor.active">
+            <field-name>active</field-name>
+            <entity-name>WSC\SuluSchaufenster\Entity\Monitor</entity-name>
+            <transformer type="bool"/>
+        </property>
+
+        <property name="lastSeenAt" visibility="yes" searchability="no" translation="wsc_schaufenster.monitor.last_seen">
+            <field-name>lastSeenAt</field-name>
+            <entity-name>WSC\SuluSchaufenster\Entity\Monitor</entity-name>
+            <transformer type="datetime"/>
+        </property>
+    </properties>
+</list>

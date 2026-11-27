@@ -20,7 +20,9 @@ use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
 use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
+use WSC\SuluSchaufenster\Admin\MonitorAdmin;
 use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluSchaufenster\Entity\Monitor;
 
 /**
  * Registers services, bundle migrations and the admin resources (lists, forms, routes of the member resource).
@@ -54,6 +56,16 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                         'views' => [
                             'list' => MitgliedAdmin::LIST_VIEW,
                             'detail' => MitgliedAdmin::EDIT_FORM_VIEW,
+                        ],
+                    ],
+                    Monitor::RESOURCE_KEY => [
+                        'routes' => [
+                            'list' => 'wsc_schaufenster.get_monitore',
+                            'detail' => 'wsc_schaufenster.get_monitor',
+                        ],
+                        'views' => [
+                            'list' => MonitorAdmin::LIST_VIEW,
+                            'detail' => MonitorAdmin::EDIT_FORM_VIEW,
                         ],
                     ],
                     MeineOrganisationAdmin::RESOURCE_KEY => [

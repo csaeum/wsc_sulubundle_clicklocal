@@ -125,3 +125,24 @@ Unter **Einstellungen → Schaufenster** pflegt der Admin die Werte, die für di
 **Beim Einspielen beachten**
 - **Migration:** `Version20261126170000` legt die Tabelle `wsc_schaufenster_einstellungen` an (eine Zeile, entsteht beim ersten Speichern). Wie jede Migration wird sie bewusst von Hand ausgeführt. Bis dahin laufen Seite und Formulare mit den Standards, das Speichern zeigt den Hinweis, die Migration fehle.
 - **Recht:** Das neue Recht „Schaufenster → Einstellungen“ bekommt keine bestehende Rolle von selbst (so arbeitet Sulu). Admin-Rolle einmal unter Einstellungen → Benutzerrollen ergänzen (Ansehen, Bearbeiten). Mitglieder bekommen es nie.
+
+## 11. Monitore (Issue #16)
+
+Unter **Schaufenster → Monitore** legt der Admin die Bildschirme an (nur Admins, Recht „Schaufenster → Monitore“, wie das neue Recht in Abschnitt 10 der Admin-Rolle einmal zuweisen). Beliebig viele.
+
+| Feld | Bedeutung |
+|---|---|
+| Name | Anzeigename in der Liste |
+| Kennung | wird zur Adresse des Monitors (`<kennung>.ihre-domain.de`), Kleinbuchstaben, Ziffern, Bindestriche, eindeutig; `www`, `admin`, `mail`, `ftp`, `api`, `cdn`, `static` sind gesperrt |
+| Ausrichtung, Breite, Höhe | Quer- oder Hochformat und Auflösung. Querformat verlangt Breite ≥ Höhe, Hochformat Höhe ≥ Breite |
+| Wechsel nach | Sekunden pro Slide, 1 bis 300, Standard 5 |
+| Slides pro Mitglied (Y) | optional, nur für diesen Monitor |
+| Aktiv | ein inaktiver Monitor zeigt nichts |
+| Zuletzt gesehen | wird vom Heartbeat gesetzt (Issue #39), im Formular nicht änderbar |
+
+**Bildvorgaben** leiten sich aus der Auflösung ab: empfohlen ist die Auflösung selbst, das Minimum ist die Hälfte je Seite (aufgerundet). Die Slides prüfen das später (Issues #19, #40).
+
+**Reihenfolge für Y:** eigener Wert beim Mitglied → Wert des Monitors → allgemeiner Wert (Einstellungen → Schaufenster) → fester Standard 5. Ein Mitglied mit mehr Platz behält ihn also auf jedem Monitor, ein kleiner Monitor begrenzt alle anderen (`GeneralSettings::maxSlidesPerMonitor($mitglied, $monitor)`).
+
+**Migration:** `Version20261127230000` legt `wsc_schaufenster_monitore` an. Wie immer von Hand ausführen. Löschen eines Monitors entfernt später auch dessen Zuordnungen (kommt mit der Slide-Entity, Issue #17).
+
