@@ -18,6 +18,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use WSC\SuluSchaufenster\Dto\EinstellungenPayload;
 use WSC\SuluSchaufenster\Entity\Einstellungen;
 use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluSchaufenster\Entity\Monitor;
 
 /**
  * The effective values of the installation. Order: the member's own value, then the general setting in the admin,
@@ -57,11 +58,15 @@ class GeneralSettings
     }
 
     /**
-     * Quota Y: slides a member may show on one monitor at the same time (a monitor may override it again).
+     * Quota Y: slides a member may show on one monitor at the same time. The member's own value goes first (a
+     * member who got more keeps it on every monitor), then the value of the monitor, then the general value.
      */
-    public function maxSlidesPerMonitor(Mitglied $mitglied): int
+    public function maxSlidesPerMonitor(Mitglied $mitglied, ?Monitor $monitor = null): int
     {
-        return $mitglied->getMaxSlidesPerMonitor() ?? $this->row()?->getMaxSlidesPerMonitor() ?? self::DEFAULT_MAX_SLIDES_PER_MONITOR;
+        return $mitglied->getMaxSlidesPerMonitor()
+            ?? $monitor?->getMaxSlidesPerMember()
+            ?? $this->row()?->getMaxSlidesPerMonitor()
+            ?? self::DEFAULT_MAX_SLIDES_PER_MONITOR;
     }
 
     public function entryRetentionDays(): int
