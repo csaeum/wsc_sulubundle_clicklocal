@@ -144,5 +144,27 @@ Unter **Schaufenster → Monitore** legt der Admin die Bildschirme an (nur Admin
 
 **Reihenfolge für Y:** eigener Wert beim Mitglied → Wert des Monitors → allgemeiner Wert (Einstellungen → Schaufenster) → fester Standard 5. Ein Mitglied mit mehr Platz behält ihn also auf jedem Monitor, ein kleiner Monitor begrenzt alle anderen (`GeneralSettings::maxSlidesPerMonitor($mitglied, $monitor)`).
 
-**Migration:** `Version20261127230000` legt `wsc_schaufenster_monitore` an. Wie immer von Hand ausführen. Löschen eines Monitors entfernt später auch dessen Zuordnungen (kommt mit der Slide-Entity, Issue #17).
+**Migration:** `Version20261127230000` legt `wsc_schaufenster_monitore` an. Wie immer von Hand ausführen. Löschen eines Monitors entfernt auch dessen Zuordnungen (siehe Abschnitt 12).
 
+
+## 12. Slides (Issue #17)
+
+Die Tabellen `wsc_schaufenster_slides` und `wsc_schaufenster_slide_monitor` und die Klassen `Slide`, `SlideMonitor`, `SlideStatus` sind da. Eine Oberfläche gibt es noch nicht (Mitglieder: #18, Admin: #42), ebenso noch keine Prüfung der Kontingente (#19).
+
+| Feld | Bedeutung |
+|---|---|
+| Mitglied | Besitzer. **Leer = Slide der Gemeinschaft:** ohne X und Y, ohne Freigabe, ohne Bestätigungen |
+| Bild | Id der Datei in den Sulu-Medien. Mitglieder liegen im Ordner `mitglied-<id>` (Sammlung `mitgliederdaten`). Für Slides der Gemeinschaft kommt ein eigener Ordner mit dem Schlüssel `admin-slides` (wird mit der Oberfläche angelegt) |
+| Titel | bis 150 Zeichen |
+| Status | `entwurf`, `zur_pruefung`, `freigegeben`, `abgelehnt`. Nur `freigegeben` läuft |
+| Ablehnungsgrund, geprüft von/am | Pflicht beim Ablehnen oder Sperren, wird dem Mitglied gezeigt |
+| Aktiv, gültig von/bis | Schalter und Zeitraum. Die zeitgesteuerte Umschaltung über die Automation kommt in Milestone 6 |
+| Rechte, Personen, Einwilligung | Mitglieder müssen die Bildrechte bestätigen und, wenn Personen zu sehen sind, deren Einwilligung. Ohne Personen wird die Einwilligung nicht gespeichert |
+
+`SlideMonitor` ordnet eine Slide einem Monitor zu (`position` = Reihenfolge, eine Slide je Monitor nur einmal). Löscht man ein Mitglied, einen Monitor oder eine Slide, gehen die Zuordnungen per Fremdschlüssel mit (`ON DELETE CASCADE`). Die Bilddateien löscht weiterhin der Abbau des Mitglieds über seinen Medien-Ordner.
+
+**Ablauf in der Klasse:** `submit()` (Entwurf oder abgelehnt → zur Prüfung), `approve()` (auch automatisch, dann ohne Benutzer), `reject()` (Grund Pflicht, gilt auch zum Sperren einer laufenden Slide). `apply(..., review: true)` setzt eine freigegebene Slide zurück auf „zur Prüfung“, wenn Bild oder Titel geändert wurden. Schalter und Zeitraum allein lösen das nicht aus. `isRunning($jetzt)` prüft Status, Aktiv und Zeitraum. Ob der Monitor aktiv ist und ob das Mitglied pausiert ist, prüft der Aufrufer (Slideshow, #20).
+
+Das Protokoll der Freigaben und Sperren (wer, wann) kommt als eigene Tabelle mit dem Workflow (Milestone 6). Bis dahin steht nur die letzte Prüfung an der Slide.
+
+**Migration:** `Version20261128220000` legt beide Tabellen an. Wie immer von Hand ausführen.
