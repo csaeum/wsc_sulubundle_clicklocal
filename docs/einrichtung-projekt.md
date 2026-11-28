@@ -120,7 +120,7 @@ Unter **Einstellungen → Schaufenster** pflegt der Admin die Werte, die für di
 | Löschfrist der Formular-Einträge (Tage) | Parameter `entry_retention_days` (Standard: nie) |
 | Mindestzeit bis zum Absenden (Sekunden) | Parameter `form_min_seconds` (Standard 3) |
 
-**Reihenfolge bei X und Y:** Der eigene Wert beim Mitglied gilt, wenn er eingetragen ist. Ist er leer, gilt der allgemeine Wert. Ist auch der leer, gilt der feste Standard. Ändert der Admin den allgemeinen Wert, gilt er sofort für alle Mitglieder ohne eigenen Wert, die eigenen Werte bleiben unberührt. Ein eigener Wert `0` ist ein Wert (keine Slides erlaubt), nicht „leer“. Die Prüfung der Kontingente selbst kommt mit den Slides (Milestone 5), `GeneralSettings::maxSlides()` und `maxSlidesPerMonitor()` liefern dann den gültigen Wert.
+**Reihenfolge bei X und Y:** Der eigene Wert beim Mitglied gilt, wenn er eingetragen ist. Ist er leer, gilt der allgemeine Wert. Ist auch der leer, gilt der feste Standard. Ändert der Admin den allgemeinen Wert, gilt er sofort für alle Mitglieder ohne eigenen Wert, die eigenen Werte bleiben unberührt. Ein eigener Wert `0` ist ein Wert (keine Slides erlaubt), nicht „leer“. Die Prüfung steht in Abschnitt 13.
 
 **Beim Einspielen beachten**
 - **Migration:** `Version20261126170000` legt die Tabelle `wsc_schaufenster_einstellungen` an (eine Zeile, entsteht beim ersten Speichern). Wie jede Migration wird sie bewusst von Hand ausgeführt. Bis dahin laufen Seite und Formulare mit den Standards, das Speichern zeigt den Hinweis, die Migration fehle.
@@ -149,7 +149,7 @@ Unter **Schaufenster → Monitore** legt der Admin die Bildschirme an (nur Admin
 
 ## 12. Slides (Issue #17)
 
-Die Tabellen `wsc_schaufenster_slides` und `wsc_schaufenster_slide_monitor` und die Klassen `Slide`, `SlideMonitor`, `SlideStatus` sind da. Eine Oberfläche gibt es noch nicht (Mitglieder: #18, Admin: #42), ebenso noch keine Prüfung der Kontingente (#19).
+Die Tabellen `wsc_schaufenster_slides` und `wsc_schaufenster_slide_monitor` und die Klassen `Slide`, `SlideMonitor`, `SlideStatus` sind da. Eine Oberfläche gibt es noch nicht (Mitglieder: #18, Admin: #42), die Kontingente werden in Abschnitt 13 geprüft.
 
 | Feld | Bedeutung |
 |---|---|
@@ -168,3 +168,22 @@ Die Tabellen `wsc_schaufenster_slides` und `wsc_schaufenster_slide_monitor` und 
 Das Protokoll der Freigaben und Sperren (wer, wann) kommt als eigene Tabelle mit dem Workflow (Milestone 6). Bis dahin steht nur die letzte Prüfung an der Slide.
 
 **Migration:** `Version20261128220000` legt beide Tabellen an. Wie immer von Hand ausführen.
+
+## 13. Kontingente und Bildvorgaben (Issue #19)
+
+Die Prüfung läuft auf dem Server, die Oberflächen (#18, #42) rufen sie nur auf und zeigen die Meldung an.
+
+| Dienst | Aufgabe |
+|---|---|
+| `SlideQuota::assertCanUpload($mitglied)` | Quote X: wirft `QuotaExceededException`, wenn das Mitglied schon so viele Slides hat wie erlaubt. Gezählt werden alle Slides in jedem Status |
+| `SlideQuota::assertCanShow($slide, $monitor)` | Quote Y: vor dem Zuordnen zu einem Monitor und vor dem Einschalten oder Einreichen einer Slide, die schon auf Monitoren liegt |
+| `SlideQuota::remainingUploads()` / `remainingOnMonitor()` | „Noch X frei“ für die Anzeige beim Mitglied |
+| `SlideImageCheck::check($mime, $bytes, $breite, $höhe, $monitore)` | Liste von Problemen, leer = Bild in Ordnung |
+
+**Was bei Y zählt:** Slides des Mitglieds auf diesem Monitor, die eingereicht (`zur_pruefung`) oder freigegeben und eingeschaltet sind. Entwürfe und abgelehnte Slides brauchen keinen Platz. Zählt man eingereichte mit, kann eine Freigabe die Grenze nicht mehr überschreiten. Die Slide, die gerade geändert wird, zählt nicht gegen sich selbst.
+
+**Grenzen:** wie in Abschnitt 10 und 11 (Mitglied, Monitor, Allgemein, Standard). Ein eigener Wert `0` heißt „keine Slides“ und hat eine eigene Meldung. Slides der Gemeinschaft haben weder X noch Y.
+
+**Bildvorgaben:** erlaubt sind JPEG, PNG und WebP. Die größte Dateigröße steht im Parameter `wsc_sulu_schaufenster.slide_max_file_size_mb` (Standard 5, 0 = keine Grenze). Für jeden gewählten Monitor muss das Bild mindestens die halbe Auflösung haben (Abschnitt 11), die Meldung nennt Minimum und Empfehlung.
+
+Die Meldungen sind für Mitglieder geschrieben und werden unverändert gezeigt.
