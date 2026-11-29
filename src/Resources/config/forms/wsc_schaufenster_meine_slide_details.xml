@@ -5,13 +5,13 @@
     <key>wsc_schaufenster_meine_slide_details</key>
 
     <properties>
-        <property name="quotaInfo" type="text_area" colspan="12" disabledCondition="true">
+        <property name="quotaInfo" type="text_area" colspan="12" disabledCondition="true" visibleCondition="quotaInfo">
             <meta>
                 <title>wsc_schaufenster.slide.quota</title>
             </meta>
         </property>
 
-        <property name="statusLabel" type="text_line" colspan="4" disabledCondition="true">
+        <property name="statusLabel" type="text_line" colspan="4" disabledCondition="true" visibleCondition="statusLabel">
             <meta>
                 <title>wsc_schaufenster.slide.status</title>
             </meta>

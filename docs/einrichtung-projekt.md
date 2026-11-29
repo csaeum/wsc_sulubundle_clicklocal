@@ -215,3 +215,38 @@ Die Kopie wird so verkleinert, dass das ganze Bild hineinpasst (nichts wird abge
 **Für den Raspberry Pi** gilt für die Slideshow (#20): die Bilder aus diesen Formaten verwenden, nie das Original. Höchstens das aktuelle und das nächste Bild im Speicher halten. Keine aufwendigen Übergänge (höchstens Ein- und Ausblenden), kein Video. JPEG oder WebP, kein AVIF (das Entpacken ist auf dem Pi langsam).
 
 Monitore mit anderer Auflösung als Full HD bekommen trotzdem diese Kopien. Ein Monitor mit weniger Pixeln skaliert sie selbst herunter. Für größere Auflösungen (4K) müsste ein weiteres Format ergänzt werden.
+
+## 15. Meine Slides (Issue #18)
+
+Im reduzierten Admin des Mitglieds gibt es den Punkt **Meine Slides** (Recht `wsc.schaufenster.meine_slides`: ansehen, anlegen, ändern, löschen). Neue Mitglieder bekommen das Recht mit ihrer Rolle. **Bestehende Mitglieder-Rollen** bekommen es nicht von selbst: unter Einstellungen → Benutzerrollen von Hand ergänzen (wie bei „Meine Anfragen“).
+
+**Liste:** Titel, Stand (Entwurf, In Prüfung, Freigegeben, Abgelehnt), Monitore, eingeschaltet, Zeitraum. Ein Mitglied sieht nur die eigenen Slides, eine fremde Slide wird wie eine nicht vorhandene beantwortet (404).
+
+**Formular:**
+
+| Feld | Bedeutung |
+|---|---|
+| Titel | bis 150 Zeichen |
+| Bild | Auswahl aus den Sulu-Medien. Es muss im **eigenen Medien-Ordner** des Mitglieds liegen, ein Bild aus einem anderen Ordner wird abgelehnt (der Server prüft das, nicht nur die Auswahl) |
+| Monitore | Liste der aktiven Monitore mit Bildgröße. Mindestens einer, außer bei einem Entwurf |
+| Läuft ab / bis | Zeitraum, optional |
+| Eingeschaltet | aus = läuft nicht, bleibt gespeichert |
+| Nur als Entwurf speichern | Entwurf läuft nicht und braucht keinen Platz auf dem Monitor |
+| Bildrechte, Personen, Einwilligung | Pflicht, siehe Abschnitt 12 |
+| Kontingent, Stand, Ablehnungsgrund | nur Anzeige, beim Bearbeiten (z. B. „3 von 100 Slides hochgeladen. Rathaus: 2 von 5 Plätzen belegt.“) |
+
+**Prüfungen beim Speichern** (Meldungen im Klartext): Bild vorhanden und im eigenen Ordner, Dateityp und Größe, Mindestauflösung für jeden gewählten Monitor, Kontingent X (nur neue Slides) und Y (je gewähltem Monitor, nur wenn die Slide nicht Entwurf und eingeschaltet ist), Bildrechte bestätigt.
+
+**Stand beim Speichern:**
+
+- Neue Slide ohne Prüfpflicht: sofort **freigegeben**. Mit Prüfpflicht: **in Prüfung**.
+- Entwurf: bleibt Entwurf, bis er ohne den Entwurfs-Schalter gespeichert wird (dann wie eine neue Slide).
+- Freigegebene Slide: bei geändertem Bild oder Titel und Prüfpflicht zurück auf „in Prüfung“. Nur Ein- und Ausschalten oder der Zeitraum ändern den Stand nicht.
+- Abgelehnte oder gesperrte Slide: nach dem Speichern immer „in Prüfung“, nie automatisch freigegeben. Ein Mitglied kann eine Sperre des Admins nicht durch erneutes Speichern aufheben.
+- Löschen entfernt die Slide und ihre Zuordnungen. Die Bilddatei bleibt im Medien-Ordner des Mitglieds.
+
+**Prüfpflicht:** Einstellungen → Schaufenster → Slides → „Alle Slides vor dem Anzeigen prüfen“ (neue Spalte `slide_review_required`, Migration `Version20261129210000`). Sie gilt zusätzlich zum Schalter „Prüfung erforderlich“ beim Mitglied: ist **einer von beiden** an, wird geprüft. Ein Mitglied kann also nicht von einer allgemeinen Prüfpflicht ausgenommen werden.
+
+**Noch nicht da:** die Freigabe und das Sperren durch den Admin samt Benachrichtigung (Milestone 6, #42). Bis dahin bleiben Slides bei Prüfpflicht „in Prüfung“. Die Vorschau vor dem Veröffentlichen (#40) und die Anzeige des Kontingents schon beim Anlegen (die Maske hat dort noch keine Daten, die Zahlen stehen beim Bearbeiten und in jeder Fehlermeldung) fehlen ebenfalls.
+
+**Im DDEV geprüft (2026-11-29):** Anlegen, Ändern, Entwurf, Prüfpflicht, Kontingent X und Y, zu kleines und zu großes Bild, Bild aus fremdem Ordner, fehlende Bildrechte und Löschen als Mitglied über die Admin-API. Die Maske (Felder, Monitor-Liste, Schalter) im Browser als Admin angesehen. Das Mitglied selbst wurde nicht im Browser angemeldet, damit die Admin-Sitzung bestehen bleibt.

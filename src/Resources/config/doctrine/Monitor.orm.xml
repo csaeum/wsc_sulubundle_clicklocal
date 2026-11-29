@@ -4,12 +4,16 @@
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
 
     <entity name="WSC\SuluSchaufenster\Entity\Monitor" table="wsc_schaufenster_monitore">
+        <unique-constraints>
+            <unique-constraint name="UNIQ_WSC_MONITOR_IDENTIFIER" columns="identifier"/>
+        </unique-constraints>
+
         <id name="id" type="integer" column="id">
             <generator strategy="AUTO"/>
         </id>
 
         <field name="name" column="name" type="string" length="100"/>
-        <field name="identifier" column="identifier" type="string" length="63" unique="true"/>
+        <field name="identifier" column="identifier" type="string" length="63"/>
         <field name="intervalSeconds" column="interval_seconds" type="integer"/>
         <field name="orientation" column="orientation" type="string" length="8" enum-type="WSC\SuluSchaufenster\Entity\Ausrichtung"/>
         <field name="width" column="width" type="integer"/>
