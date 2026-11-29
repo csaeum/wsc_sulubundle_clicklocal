@@ -14,23 +14,20 @@ declare(strict_types=1);
 namespace WSC\SuluSchaufenster\Controller\Website;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Twig\Environment;
 use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Routing\MonitorHostCondition;
 use WSC\SuluSchaufenster\Service\MonitorHeartbeat;
 use WSC\SuluSchaufenster\Service\SlideshowPage;
 
 /**
- * The full-screen page a monitor shows: at "monitor/<identifier>" on any host and at the root of the monitor's own
- * sub domain. No navigation, no cache (every load shows the current slides), not for search engines.
+ * The full-screen page a monitor shows: at "monitor/<identifier>" on any host (the root of the monitor's own sub domain is answered by
+ * MonitorHostListener). No navigation, no cache (every load shows the current slides), not for search engines.
  */
 final class SlideshowController
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
-        private readonly MonitorHostCondition $hostCondition,
         private readonly MonitorHeartbeat $heartbeat,
         private readonly SlideshowPage $page,
         private readonly Environment $twig,
@@ -44,12 +41,10 @@ final class SlideshowController
         return $this->show($monitor instanceof Monitor && $monitor->isActive() ? $monitor : null);
     }
 
-    public function byHost(Request $request): Response
-    {
-        return $this->show($this->hostCondition->monitor($request->getHost()));
-    }
-
-    private function show(?Monitor $monitor): Response
+    /**
+     * The page of a monitor (null: no such monitor). Also called by MonitorHostListener for the sub domain.
+     */
+    public function show(?Monitor $monitor): Response
     {
         if (null === $monitor) {
             return $this->headers(new Response('Monitor nicht gefunden.', Response::HTTP_NOT_FOUND, ['Content-Type' => 'text/plain; charset=utf-8']));
