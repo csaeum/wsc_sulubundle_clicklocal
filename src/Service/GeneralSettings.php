@@ -69,6 +69,15 @@ class GeneralSettings
             ?? self::DEFAULT_MAX_SLIDES_PER_MONITOR;
     }
 
+    /**
+     * Whether a slide of this member must be approved by an admin before it runs: the general setting or the
+     * member's own flag, one of them is enough.
+     */
+    public function slideReviewRequired(Mitglied $mitglied): bool
+    {
+        return $mitglied->isReviewRequired() || ($this->row()?->isSlideReviewRequired() ?? false);
+    }
+
     public function entryRetentionDays(): int
     {
         return $this->row()?->getEntryRetentionDays() ?? $this->defaultRetentionDays;
@@ -82,7 +91,7 @@ class GeneralSettings
     /**
      * What the admin form shows: only what is set in the settings, an empty field means "default".
      *
-     * @return array<string, int|string|null>
+     * @return array<string, int|string|bool|null>
      */
     public function read(): array
     {
@@ -94,6 +103,7 @@ class GeneralSettings
             'maxSlidesPerMonitor' => $row?->getMaxSlidesPerMonitor(),
             'entryRetentionDays' => $row?->getEntryRetentionDays(),
             'formMinSeconds' => $row?->getFormMinSeconds(),
+            'slideReviewRequired' => $row?->isSlideReviewRequired() ?? false,
         ];
     }
 
@@ -103,7 +113,7 @@ class GeneralSettings
     public function save(EinstellungenPayload $payload): void
     {
         $row = $this->row() ?? new Einstellungen();
-        $row->apply($payload->maxSlides, $payload->maxSlidesPerMonitor, $payload->entryRetentionDays, $payload->formMinSeconds);
+        $row->apply($payload->maxSlides, $payload->maxSlidesPerMonitor, $payload->entryRetentionDays, $payload->formMinSeconds, $payload->slideReviewRequired);
         try {
             $this->entityManager->persist($row);
             $this->entityManager->flush();

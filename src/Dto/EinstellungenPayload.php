@@ -23,6 +23,7 @@ final readonly class EinstellungenPayload
         public ?int $maxSlidesPerMonitor,
         public ?int $entryRetentionDays,
         public ?int $formMinSeconds,
+        public bool $slideReviewRequired = false,
     ) {
     }
 
@@ -38,6 +39,7 @@ final readonly class EinstellungenPayload
             self::number($data['maxSlidesPerMonitor'] ?? null, 'Slides pro Monitor', 100000),
             self::number($data['entryRetentionDays'] ?? null, 'Löschfrist', 3650),
             self::number($data['formMinSeconds'] ?? null, 'Mindestzeit', 60),
+            \filter_var($data['slideReviewRequired'] ?? false, \FILTER_VALIDATE_BOOLEAN),
         );
     }
 

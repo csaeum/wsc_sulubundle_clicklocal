@@ -12,6 +12,11 @@
         <field name="maxSlidesPerMonitor" column="max_slides_per_monitor" type="integer" nullable="true"/>
         <field name="entryRetentionDays" column="entry_retention_days" type="integer" nullable="true"/>
         <field name="formMinSeconds" column="form_min_seconds" type="integer" nullable="true"/>
+        <field name="slideReviewRequired" column="slide_review_required" type="boolean">
+            <options>
+                <option name="default">0</option>
+            </options>
+        </field>
         <field name="updatedAt" column="updated_at" type="datetime_immutable"/>
     </entity>
 

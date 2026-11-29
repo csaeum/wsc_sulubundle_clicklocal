@@ -34,6 +34,7 @@ use Symfony\Component\Messenger\MessageBusInterface;
 use WSC\SuluSchaufenster\Admin\MeineAnfragenAdmin;
 use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
 use WSC\SuluSchaufenster\Admin\MeineSeiteAdmin;
+use WSC\SuluSchaufenster\Admin\MeineSlidesAdmin;
 use WSC\SuluSchaufenster\Dto\NewMember;
 use WSC\SuluSchaufenster\Dto\ProvisioningResult;
 use WSC\SuluSchaufenster\Entity\Mitglied;
@@ -158,6 +159,7 @@ class MitgliedProvisioner
             MeineOrganisationAdmin::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::EDIT],
             MeineSeiteAdmin::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::EDIT, PermissionTypes::LIVE],
             MeineAnfragenAdmin::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::DELETE],
+            MeineSlidesAdmin::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::ADD, PermissionTypes::EDIT, PermissionTypes::DELETE],
             'sulu.settings.categories' => [PermissionTypes::VIEW],
         ] as $context => $types) {
             $permission = new Permission();

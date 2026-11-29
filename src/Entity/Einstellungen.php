@@ -31,6 +31,8 @@ class Einstellungen
 
     private ?int $formMinSeconds = null;
 
+    private bool $slideReviewRequired = false;
+
     private \DateTimeImmutable $updatedAt;
 
     public function __construct()
@@ -63,17 +65,26 @@ class Einstellungen
         return $this->formMinSeconds;
     }
 
+    /**
+     * Every slide of every member is checked by an admin before it runs (a member's own flag adds to this).
+     */
+    public function isSlideReviewRequired(): bool
+    {
+        return $this->slideReviewRequired;
+    }
+
     public function getUpdatedAt(): \DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
-    public function apply(?int $maxSlides, ?int $maxSlidesPerMonitor, ?int $entryRetentionDays, ?int $formMinSeconds): static
+    public function apply(?int $maxSlides, ?int $maxSlidesPerMonitor, ?int $entryRetentionDays, ?int $formMinSeconds, bool $slideReviewRequired = false): static
     {
         $this->maxSlides = $maxSlides;
         $this->maxSlidesPerMonitor = $maxSlidesPerMonitor;
         $this->entryRetentionDays = $entryRetentionDays;
         $this->formMinSeconds = $formMinSeconds;
+        $this->slideReviewRequired = $slideReviewRequired;
         $this->updatedAt = new \DateTimeImmutable();
 
         return $this;
