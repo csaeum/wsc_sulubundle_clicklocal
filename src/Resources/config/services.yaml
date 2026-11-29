@@ -34,7 +34,7 @@ services:
 
     WSC\SuluSchaufenster\:
         resource: '../../*'
-        exclude: '../../{DependencyInjection,Dto,Entity,Migrations,Resources,WSCSuluSchaufensterBundle.php}'
+        exclude: '../../{DependencyInjection,Dto,Entity,Migrations,Playlist/Playlist.php,Playlist/PlaylistItem.php,Resources,WSCSuluSchaufensterBundle.php}'
 
     WSC\SuluSchaufenster\Controller\:
         resource: '../../Controller'

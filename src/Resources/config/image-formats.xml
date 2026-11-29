@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formats xmlns="http://schemas.sulu.io/media/formats"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://schemas.sulu.io/media/formats http://schemas.sulu.io/media/formats-1.1.xsd">
+
+    <!-- Slides for the monitors. A monitor never gets the original (members upload 3 to 5 MB): the picture is
+         scaled down to fit into the screen (inset, nothing is cut off) and saved with a lower quality. A Full-HD
+         picture is then a few hundred KB, which a Raspberry Pi 3 decodes without trouble. -->
+    <format key="wsc_monitor_quer">
+        <meta>
+            <title lang="de">Monitor-Slide (Querformat, Full HD)</title>
+            <title lang="en">Monitor slide (landscape, Full HD)</title>
+        </meta>
+
+        <scale x="1920" y="1080" mode="inset"/>
+
+        <options>
+            <option name="jpeg_quality">80</option>
+            <option name="webp_quality">80</option>
+        </options>
+    </format>
+
+    <format key="wsc_monitor_hoch">
+        <meta>
+            <title lang="de">Monitor-Slide (Hochformat, Full HD)</title>
+            <title lang="en">Monitor slide (portrait, Full HD)</title>
+        </meta>
+
+        <scale x="1080" y="1920" mode="inset"/>
+
+        <options>
+            <option name="jpeg_quality">80</option>
+            <option name="webp_quality">80</option>
+        </options>
+    </format>
+
+    <!-- Small preview for lists and the member's overview -->
+    <format key="wsc_monitor_vorschau">
+        <meta>
+            <title lang="de">Monitor-Slide (Vorschau)</title>
+            <title lang="en">Monitor slide (preview)</title>
+        </meta>
+
+        <scale x="480" y="480" mode="inset"/>
+
+        <options>
+            <option name="jpeg_quality">70</option>
+            <option name="webp_quality">70</option>
+        </options>
+    </format>
+</formats>
