@@ -1,0 +1,103 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of WSC Sulu Schaufenster Bundle.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
+namespace WSC\SuluSchaufenster\Tests\Service;
+
+use PHPUnit\Framework\TestCase;
+use Sulu\Bundle\ContactBundle\Entity\Account;
+use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
+use WSC\SuluSchaufenster\Entity\Ausrichtung;
+use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluSchaufenster\Entity\Monitor;
+use WSC\SuluSchaufenster\Entity\Slide;
+use WSC\SuluSchaufenster\Entity\SlideMonitor;
+use WSC\SuluSchaufenster\Playlist\Playlist;
+use WSC\SuluSchaufenster\Playlist\PlaylistBuilder;
+use WSC\SuluSchaufenster\Service\SlideshowPage;
+
+final class SlideshowPageTest extends TestCase
+{
+    public function testPicturesComeAsScaledJpegInPlaylistOrder(): void
+    {
+        $monitor = (new Monitor())->apply('Rathaus', 'rathaus', 8, Ausrichtung::Quer, 1920, 1080, null, true);
+        $page = $this->page($monitor, [[1, 'Erste'], [2, 'Zweite']], [
+            1 => ['wsc_monitor_quer.jpg' => '/u/1.jpg', 'wsc_monitor_hoch.jpg' => '/u/1h.jpg'],
+            2 => ['wsc_monitor_quer.jpg' => '/u/2.jpg'],
+        ]);
+
+        $data = $page->build($monitor);
+
+        self::assertSame('Rathaus', $data['name']);
+        self::assertSame([['url' => '/u/1.jpg', 'title' => 'Erste'], ['url' => '/u/2.jpg', 'title' => 'Zweite']], $data['slides']);
+        self::assertSame(8, $data['intervalSeconds']);
+        self::assertSame(Playlist::MIN_RELOAD_SECONDS, $data['reloadAfterSeconds'], '2 × 8 s is shorter than the shortest reload time');
+    }
+
+    public function testPortraitMonitorGetsThePortraitFormat(): void
+    {
+        $monitor = (new Monitor())->apply('Hoch', 'hoch', 5, Ausrichtung::Hoch, 1080, 1920, null, true);
+        $page = $this->page($monitor, [[1, 'A']], [1 => ['wsc_monitor_quer.jpg' => '/u/q.jpg', 'wsc_monitor_hoch.jpg' => '/u/h.jpg']]);
+
+        self::assertSame('/u/h.jpg', $page->build($monitor)['slides'][0]['url']);
+    }
+
+    public function testPictureWithoutScaledCopyIsLeftOutAndReloadFollowsTheShownSlides(): void
+    {
+        $monitor = (new Monitor())->apply('Rathaus', 'rathaus', 5, Ausrichtung::Quer, 1920, 1080, null, true);
+        $rows = [];
+        $urls = [];
+        for ($i = 1; $i <= 40; ++$i) {
+            $rows[] = [$i, 'S' . $i];
+            if ($i > 1) {
+                $urls[$i] = ['wsc_monitor_quer.jpg' => '/u/' . $i . '.jpg'];
+            }
+        }
+
+        $data = $this->page($monitor, $rows, $urls)->build($monitor);
+
+        self::assertCount(39, $data['slides'], 'slide 1 has no copy');
+        self::assertSame(195, $data['reloadAfterSeconds'], '39 × 5 s');
+    }
+
+    public function testEmptyPlaylistGivesNoSlidesAndAskesAgainSoon(): void
+    {
+        $monitor = (new Monitor())->apply('Rathaus', 'rathaus', 5, Ausrichtung::Quer, 1920, 1080, null, true);
+
+        $data = $this->page($monitor, [], [])->build($monitor);
+
+        self::assertSame([], $data['slides']);
+        self::assertSame(Playlist::MIN_RELOAD_SECONDS, $data['reloadAfterSeconds']);
+    }
+
+    /**
+     * @param list<array{int, string}>                $slides [media id, title]
+     * @param array<int, array<string, string>>       $urls
+     */
+    private function page(Monitor $monitor, array $slides, array $urls): SlideshowPage
+    {
+        $links = [];
+        foreach ($slides as $position => [$mediaId, $title]) {
+            $slide = (new Slide(new Mitglied(new Account()), $mediaId))
+                ->apply($title, $mediaId, true, null, null, true, false, false)
+                ->approve(null, new \DateTimeImmutable('2020-01-01'));
+            $links[] = new SlideMonitor($slide, $monitor, $position);
+        }
+
+        $builder = $this->createStub(PlaylistBuilder::class);
+        $builder->method('build')->willReturn(Playlist::fromLinks($links, $monitor, new \DateTimeImmutable('2026-12-01')));
+        $media = $this->createStub(MediaManagerInterface::class);
+        $media->method('getFormatUrls')->willReturn($urls);
+
+        return new SlideshowPage($builder, $media, 'de');
+    }
+}
