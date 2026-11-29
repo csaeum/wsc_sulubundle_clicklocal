@@ -1,0 +1,120 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd">
+    <key>wsc_schaufenster_meine_slide_details</key>
+
+    <properties>
+        <property name="quotaInfo" type="text_area" colspan="12" disabledCondition="true" visibleCondition="quotaInfo">
+            <meta>
+                <title>wsc_schaufenster.slide.quota</title>
+            </meta>
+        </property>
+
+        <property name="statusLabel" type="text_line" colspan="4" disabledCondition="true" visibleCondition="statusLabel">
+            <meta>
+                <title>wsc_schaufenster.slide.status</title>
+            </meta>
+        </property>
+
+        <property name="rejectionReason" type="text_area" colspan="8" disabledCondition="true" visibleCondition="rejectionReason != null">
+            <meta>
+                <title>wsc_schaufenster.slide.rejection_reason</title>
+            </meta>
+        </property>
+
+        <property name="title" type="text_line" mandatory="true" colspan="12">
+            <meta>
+                <title>wsc_schaufenster.slide.title</title>
+            </meta>
+        </property>
+
+        <property name="image" type="single_media_selection" mandatory="true" colspan="12">
+            <meta>
+                <title>wsc_schaufenster.slide.image</title>
+                <info_text>wsc_schaufenster.slide.image_info</info_text>
+            </meta>
+            <params>
+                <param name="types" value="image"/>
+            </params>
+        </property>
+
+        <property name="monitors" type="wsc_monitor_selection" colspan="12">
+            <meta>
+                <title>wsc_schaufenster.slide.monitors</title>
+                <info_text>wsc_schaufenster.slide.monitors_info</info_text>
+            </meta>
+        </property>
+
+        <property name="validFrom" type="datetime" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.slide.valid_from</title>
+                <info_text>wsc_schaufenster.slide.valid_info</info_text>
+            </meta>
+        </property>
+
+        <property name="validTo" type="datetime" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.slide.valid_to</title>
+            </meta>
+        </property>
+
+        <property name="active" type="checkbox" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.slide.active</title>
+                <info_text>wsc_schaufenster.slide.active_info</info_text>
+            </meta>
+            <params>
+                <param name="type" value="toggler"/>
+                <param name="default_value" value="true"/>
+            </params>
+        </property>
+
+        <property name="draft" type="checkbox" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.slide.draft</title>
+                <info_text>wsc_schaufenster.slide.draft_info</info_text>
+            </meta>
+            <params>
+                <param name="type" value="toggler"/>
+                <param name="default_value" value="false"/>
+            </params>
+        </property>
+
+        <section name="terms" colspan="12">
+            <meta>
+                <title>wsc_schaufenster.slide.terms</title>
+                <info_text>wsc_schaufenster.slide.terms_info</info_text>
+            </meta>
+            <properties>
+                <property name="rightsConfirmed" type="checkbox" colspan="12" mandatory="true">
+                    <meta>
+                        <title>wsc_schaufenster.slide.rights</title>
+                    </meta>
+                    <params>
+                        <param name="type" value="toggler"/>
+                        <param name="default_value" value="false"/>
+                    </params>
+                </property>
+                <property name="peopleShown" type="checkbox" colspan="6">
+                    <meta>
+                        <title>wsc_schaufenster.slide.people_shown</title>
+                    </meta>
+                    <params>
+                        <param name="type" value="toggler"/>
+                        <param name="default_value" value="false"/>
+                    </params>
+                </property>
+                <property name="peopleConsent" type="checkbox" colspan="6" visibleCondition="peopleShown">
+                    <meta>
+                        <title>wsc_schaufenster.slide.people_consent</title>
+                    </meta>
+                    <params>
+                        <param name="type" value="toggler"/>
+                        <param name="default_value" value="false"/>
+                    </params>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

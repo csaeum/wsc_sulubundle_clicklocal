@@ -93,7 +93,21 @@ final class GeneralSettingsTest extends TestCase
 
         $settings->save(EinstellungenPayload::fromArray(['maxSlides' => '7', 'maxSlidesPerMonitor' => '', 'entryRetentionDays' => null, 'formMinSeconds' => 5]));
 
-        self::assertSame(['id' => 'allgemein', 'maxSlides' => 7, 'maxSlidesPerMonitor' => null, 'entryRetentionDays' => null, 'formMinSeconds' => 5], $settings->read());
+        self::assertSame(['id' => 'allgemein', 'maxSlides' => 7, 'maxSlidesPerMonitor' => null, 'entryRetentionDays' => null, 'formMinSeconds' => 5, 'slideReviewRequired' => false], $settings->read());
+    }
+
+    public function testReviewIsRequiredByTheGeneralSettingOrByTheMember(): void
+    {
+        $none = new Mitglied(new Account());
+        $flagged = (new Mitglied(new Account()))->setReviewRequired(true);
+
+        $off = $this->settings(null);
+        self::assertFalse($off->slideReviewRequired($none));
+        self::assertTrue($off->slideReviewRequired($flagged));
+
+        $on = $this->settings((new Einstellungen())->apply(null, null, null, null, true));
+        self::assertTrue($on->slideReviewRequired($none));
+        self::assertTrue($on->slideReviewRequired($flagged));
     }
 
     public function testSaveWithoutTableSaysWhatToDo(): void

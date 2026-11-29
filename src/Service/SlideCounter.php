@@ -44,6 +44,22 @@ class SlideCounter
     }
 
     /**
+     * The place after the last one on a monitor.
+     */
+    public function nextPosition(Monitor $monitor): int
+    {
+        $max = $this->entityManager->createQueryBuilder()
+            ->select('MAX(sm.position)')
+            ->from(SlideMonitor::class, 'sm')
+            ->where('sm.monitor = :monitor')
+            ->setParameter('monitor', $monitor)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return null === $max ? 0 : (int) $max + 1;
+    }
+
+    /**
      * Slides of the member that are active on this monitor or will be after the review (quota Y): handed in
      * or approved, and switched on. Drafts and rejected slides do not take a place.
      *

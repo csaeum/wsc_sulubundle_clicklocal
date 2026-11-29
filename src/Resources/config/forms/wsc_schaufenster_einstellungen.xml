@@ -23,6 +23,16 @@
                         <info_text>wsc_schaufenster.einstellungen.max_slides_per_monitor_info</info_text>
                     </meta>
                 </property>
+                <property name="slideReviewRequired" type="checkbox" colspan="12">
+                    <meta>
+                        <title>wsc_schaufenster.einstellungen.slide_review</title>
+                        <info_text>wsc_schaufenster.einstellungen.slide_review_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="type" value="toggler"/>
+                        <param name="default_value" value="false"/>
+                    </params>
+                </property>
             </properties>
         </section>
 

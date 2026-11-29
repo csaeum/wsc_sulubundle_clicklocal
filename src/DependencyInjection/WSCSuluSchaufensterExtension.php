@@ -19,6 +19,7 @@ use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
+use WSC\SuluSchaufenster\Admin\MeineSlidesAdmin;
 use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
 use WSC\SuluSchaufenster\Admin\MonitorAdmin;
 use WSC\SuluSchaufenster\Entity\Mitglied;
@@ -54,6 +55,21 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
             $container->prependExtensionConfig('sulu_admin', [
                 'lists' => ['directories' => [$resources . '/lists']],
                 'forms' => ['directories' => [$resources . '/forms']],
+                'field_type_options' => [
+                    'selection' => [
+                        // The monitors a member chooses for a slide: a list with check marks
+                        'wsc_monitor_selection' => [
+                            'default_type' => 'list',
+                            'resource_key' => MeineSlidesAdmin::MONITORS_RESOURCE_KEY,
+                            'types' => [
+                                'list' => [
+                                    'adapter' => 'table',
+                                    'list_key' => MeineSlidesAdmin::MONITORS_RESOURCE_KEY,
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
                 'resources' => [
                     Mitglied::RESOURCE_KEY => [
                         'routes' => [
@@ -73,6 +89,21 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                         'views' => [
                             'list' => MonitorAdmin::LIST_VIEW,
                             'detail' => MonitorAdmin::EDIT_FORM_VIEW,
+                        ],
+                    ],
+                    MeineSlidesAdmin::RESOURCE_KEY => [
+                        'routes' => [
+                            'list' => 'wsc_schaufenster.get_meine_slides',
+                            'detail' => 'wsc_schaufenster.get_meine_slide',
+                        ],
+                        'views' => [
+                            'list' => MeineSlidesAdmin::LIST_VIEW,
+                            'detail' => MeineSlidesAdmin::EDIT_FORM_VIEW,
+                        ],
+                    ],
+                    MeineSlidesAdmin::MONITORS_RESOURCE_KEY => [
+                        'routes' => [
+                            'list' => 'wsc_schaufenster.get_meine_monitore',
                         ],
                     ],
                     MeineOrganisationAdmin::RESOURCE_KEY => [
