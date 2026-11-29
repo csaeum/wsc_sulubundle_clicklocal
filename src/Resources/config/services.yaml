@@ -19,6 +19,8 @@ parameters:
     wsc_sulu_schaufenster.entry_retention_days: 0
     # A form submitted sooner than this many seconds after it was built is refused as spam (0 = off)
     wsc_sulu_schaufenster.form_min_seconds: 3
+    # Biggest file for a slide picture, in megabytes (0 = no limit)
+    wsc_sulu_schaufenster.slide_max_file_size_mb: 5
 
 services:
     _defaults:
@@ -47,6 +49,10 @@ services:
         arguments:
             $defaultRetentionDays: '%wsc_sulu_schaufenster.entry_retention_days%'
             $defaultMinSeconds: '%wsc_sulu_schaufenster.form_min_seconds%'
+
+    WSC\SuluSchaufenster\Service\SlideImageCheck:
+        arguments:
+            $maxFileSizeMegabytes: '%wsc_sulu_schaufenster.slide_max_file_size_mb%'
 
     WSC\SuluSchaufenster\Service\MemberCollectionResolver:
         arguments:
