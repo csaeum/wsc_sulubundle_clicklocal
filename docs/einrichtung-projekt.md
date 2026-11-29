@@ -250,3 +250,42 @@ Im reduzierten Admin des Mitglieds gibt es den Punkt **Meine Slides** (Recht `ws
 **Noch nicht da:** die Freigabe und das Sperren durch den Admin samt Benachrichtigung (Milestone 6, #42). Bis dahin bleiben Slides bei Prüfpflicht „in Prüfung“. Die Vorschau vor dem Veröffentlichen (#40) und die Anzeige des Kontingents schon beim Anlegen (die Maske hat dort noch keine Daten, die Zahlen stehen beim Bearbeiten und in jeder Fehlermeldung) fehlen ebenfalls.
 
 **Im DDEV geprüft (2026-11-29):** Anlegen, Ändern, Entwurf, Prüfpflicht, Kontingent X und Y, zu kleines und zu großes Bild, Bild aus fremdem Ordner, fehlende Bildrechte und Löschen als Mitglied über die Admin-API. Die Maske (Felder, Monitor-Liste, Schalter) im Browser als Admin angesehen. Das Mitglied selbst wurde nicht im Browser angemeldet, damit die Admin-Sitzung bestehen bleibt.
+
+## 16. Slideshow der Monitore (Issues #20, #39)
+
+**Adressen:** Ein Monitor ruft eine feste Adresse auf. Es gibt zwei Wege, beide zeigen dieselbe Seite:
+
+| Adresse | Voraussetzung |
+|---|---|
+| `https://domain.de/monitor/<kennung>` | keine, funktioniert immer (zum Ausprobieren und wenn es keine Subdomains gibt) |
+| `https://<kennung>.domain.de/` | die Subdomain zeigt auf denselben Webspace (KAS), siehe „Einrichtung im Projekt“ unten |
+
+Bei der Subdomain nimmt das Bundle den ersten Teil des Hostnamens als Kennung des Monitors. `www.domain.de` und `domain.de` sind nie ein Monitor. Ein inaktiver oder unbekannter Monitor antwortet mit 404. Die Kennungen aktiver Monitore stehen eine Minute im Cache: ein neuer Monitor ist nach höchstens einer Minute über seine Subdomain erreichbar, die normale Website zahlt nur einen Cache-Zugriff pro Aufruf der Startseite. Ohne die Monitor-Tabelle (Migration nicht ausgeführt) gibt es keine Monitore und nichts bricht.
+
+**Warum ein Listener und keine Route:** Sulu lehnt jeden Host ab, der nicht zu den URLs des Webspaces gehört, und tut das vor dem Routing. Der `MonitorHostListener` läuft davor (`kernel.request`, Priorität 512) und beantwortet nur `GET`/`HEAD` auf `/` eines Monitor-Hosts. Alles andere läuft unverändert durch Sulu.
+
+**Einrichtung im Projekt:**
+
+1. In `config/routes/wsc_schaufenster.yaml` die Website-Routen einbinden:
+
+```yaml
+wsc_schaufenster_website:
+    resource: '@WSCSuluSchaufensterBundle/Resources/config/routing_website.yaml'
+```
+
+2. Subdomains im KAS anlegen (Wildcard `*.domain.de` oder je Monitor eine), Ziel ist derselbe Webspace. Das ist je Hoster zu prüfen (offener Punkt). Danach muss das TLS-Zertifikat auch die Subdomains abdecken (bei All-Inkl Let's Encrypt je Subdomain oder Wildcard).
+3. Im DDEV gilt: `ddev-router` kennt nur die eingetragenen Hostnamen. Die Subdomain-Variante lässt sich dort nur mit `additional_hostnames` oder im Container mit `curl -H 'Host: …'` prüfen. Der Weg über `/monitor/<kennung>` geht ohne alles.
+
+**Die Seite** (`Resources/views/slideshow.html.twig`): reines HTML und ein kleines Skript, kein Framework, Vollbild auf Schwarz, kein Mauszeiger, `noindex` (Meta-Tag und Header `X-Robots-Tag`), `Cache-Control: no-store` (jeder Aufruf zeigt den aktuellen Stand).
+
+- **Reihenfolge und Laufzeit:** die Playlist aus Abschnitt 14. Die Seite bekommt Bilder, Wechselzeit und die Zeit bis zum Neuladen vom Server.
+- **Schonend für den Raspberry Pi:** zwei Bildelemente, das nächste Bild wird geladen, während das aktuelle läuft. Nur die verkleinerten JPEG-Kopien (`wsc_monitor_quer`/`_hoch`), nie das Original. Übergang nur als Überblenden der Deckkraft.
+- **Neuladen:** nach einem Durchlauf (Slides × Wechselzeit, mindestens 60 Sekunden, höchstens 30 Minuten) lädt die Seite neu, damit getauschte Slides erscheinen und der Browser Speicher freigibt. Vorher fragt sie den Server per `HEAD`: antwortet er nicht (Netzausfall, Wartung), läuft die Show mit den schon geladenen Bildern weiter und fragt nach 30 Sekunden wieder.
+- **Fehlerhafte Bilder:** ein Bild, das nicht lädt, wird sofort übersprungen. Laden alle nicht, wird nach 30 Sekunden neu versucht.
+- **Nichts zu zeigen:** eine schwarze Seite mit dem Namen des Monitors, die jede Minute neu fragt.
+- **Eine einzige Slide:** wird nur angezeigt, ohne Wechsel.
+- **Hinweis:** die verkleinerte Kopie legt Sulu beim ersten Abruf an. Das erste Laden einer neuen Slide dauert deshalb einen Moment länger, ab dem zweiten Mal kommt sie aus dem Cache.
+
+**Heartbeat (#39):** Jeder Aufruf der Seite setzt „Zuletzt gesehen“ des Monitors (höchstens alle 30 Sekunden ein Schreibzugriff). Es steht in der Monitor-Liste und im Monitor-Formular. Ein Monitor meldet sich also mindestens einmal pro Neuladen, also spätestens alle 30 Minuten.
+
+**Im DDEV geprüft (2026-11-29):** Testmonitor mit drei Slides eines Mitglieds (zwei Full-HD-Bilder, ein 4000 × 3000-Bild): `/monitor/<kennung>` zeigt sie nacheinander in der Reihenfolge der Plätze mit Überblenden, Bilder je 38 bis 53 KB, die Seite lädt nach 60 Sekunden neu, „Zuletzt gesehen“ wird gesetzt, unbekannte Kennung gibt 404, Header stimmen. Die Subdomain-Variante im Container mit `Host`-Header (200, gleiche Seite), `www` und die Startseite bleiben unberührt. **Nicht geprüft:** ein echter Raspberry Pi 3 (Speicher, Entpackzeit, Dauerbetrieb), Verhalten bei echtem Netzausfall, eine echte Subdomain bei All-Inkl, viele Slides.

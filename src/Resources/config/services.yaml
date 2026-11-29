@@ -50,6 +50,11 @@ services:
             $defaultRetentionDays: '%wsc_sulu_schaufenster.entry_retention_days%'
             $defaultMinSeconds: '%wsc_sulu_schaufenster.form_min_seconds%'
 
+    WSC\SuluSchaufenster\Service\SlideshowPage:
+        arguments:
+            $mediaManager: '@sulu_media.media_manager'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+
     WSC\SuluSchaufenster\Service\SlideImageCheck:
         arguments:
             $maxFileSizeMegabytes: '%wsc_sulu_schaufenster.slide_max_file_size_mb%'
