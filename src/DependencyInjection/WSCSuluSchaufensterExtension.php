@@ -43,6 +43,13 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
             ]);
         }
 
+        if ($container->hasExtension('sulu_media')) {
+            // Scaled-down copies for the monitors, see the comment in the file
+            $container->prependExtensionConfig('sulu_media', [
+                'image_format_files' => [$resources . '/image-formats.xml'],
+            ]);
+        }
+
         if ($container->hasExtension('sulu_admin')) {
             $container->prependExtensionConfig('sulu_admin', [
                 'lists' => ['directories' => [$resources . '/lists']],

@@ -187,3 +187,31 @@ Die Prüfung läuft auf dem Server, die Oberflächen (#18, #42) rufen sie nur au
 **Bildvorgaben:** erlaubt sind JPEG, PNG und WebP. Die größte Dateigröße steht im Parameter `wsc_sulu_schaufenster.slide_max_file_size_mb` (Standard 5, 0 = keine Grenze). Für jeden gewählten Monitor muss das Bild mindestens die halbe Auflösung haben (Abschnitt 11), die Meldung nennt Minimum und Empfehlung.
 
 Die Meldungen sind für Mitglieder geschrieben und werden unverändert gezeigt.
+
+## 14. Playlist, Laufzeit und Bildgröße für die Monitore
+
+Am Monitor hängt ein Raspberry Pi 3 (1 GB Arbeitsspeicher) mit einem Browser. Er soll nur anzeigen und nicht rechnen müssen.
+
+### Reihenfolge und Laufzeit (`Playlist`)
+
+- **Pro Mitglied hintereinander:** Die Slides eines Mitglieds laufen nacheinander, dann kommt das nächste Mitglied. Die Slides der Gemeinschaft zählen als eine weitere Gruppe. Die Gruppen stehen in der Reihenfolge ihres ersten Platzes auf dem Monitor, die Slides eines Mitglieds in ihrer eigenen Reihenfolge (`SlideMonitor::position`).
+- **Was in der Liste steht:** nur, was jetzt läuft: freigegeben, eingeschaltet, im Zeitraum, Mitglied nicht pausiert, Monitor aktiv (`PlaylistBuilder::build($monitor)`).
+- **Ein Durchlauf** dauert Anzahl der Slides × Wechselzeit des Monitors (Standard 5 Sekunden): `Playlist::cycleSeconds()`.
+- **Neu laden:** Die Slideshow lädt die Seite nach einem Durchlauf neu (`Playlist::reloadAfterSeconds()`). So erscheint ein getauschter oder entfernter Slide spätestens nach einem Durchlauf. Die Pause liegt zwischen 60 Sekunden und 30 Minuten: kürzere Durchläufe würden dauernd neu laden, längere alte Slides zu lange zeigen. Das Neuladen gibt auch den Speicher des Browsers frei.
+- **Größtmögliche Laufzeit:** `Playlist::worstCaseCycleSeconds($mitglieder, $slidesProMitglied, $sekunden)`. Beispiel: 40 Mitglieder × 5 Slides × 5 Sekunden = 1000 Sekunden, also sieht jedes Mitglied seine Slides alle gut 16 Minuten. Der Admin soll das beim Monitor angezeigt bekommen (#42).
+
+### Bildgröße
+
+Mitglieder laden Bilder mit 3 bis 5 MB hoch. Der Monitor bekommt nie das Original, sondern eine verkleinerte Kopie aus Sulus Bildformaten (`Resources/config/image-formats.xml`, vom Bundle eingebunden):
+
+| Format | Größe | Zweck |
+|---|---|---|
+| `wsc_monitor_quer` | höchstens 1920 × 1080 | Monitore im Querformat |
+| `wsc_monitor_hoch` | höchstens 1080 × 1920 | Monitore im Hochformat |
+| `wsc_monitor_vorschau` | höchstens 480 × 480 | Listen und Übersicht beim Mitglied |
+
+Die Kopie wird so verkleinert, dass das ganze Bild hineinpasst (nichts wird abgeschnitten), und mit Qualität 80 gespeichert. Sulu legt sie beim ersten Abruf an und liefert sie danach aus dem Cache. Geprüft im DDEV mit einem absichtlich ungünstigen Rauschbild (4000 × 3000, 8,6 MB): als `wsc_monitor_quer` kam es mit 1440 × 1080 und 129 KB (JPEG) bzw. 73 KB (WebP) an. Echte Fotos werden größer ausfallen, das ist nicht gemessen.
+
+**Für den Raspberry Pi** gilt für die Slideshow (#20): die Bilder aus diesen Formaten verwenden, nie das Original. Höchstens das aktuelle und das nächste Bild im Speicher halten. Keine aufwendigen Übergänge (höchstens Ein- und Ausblenden), kein Video. JPEG oder WebP, kein AVIF (das Entpacken ist auf dem Pi langsam).
+
+Monitore mit anderer Auflösung als Full HD bekommen trotzdem diese Kopien. Ein Monitor mit weniger Pixeln skaliert sie selbst herunter. Für größere Auflösungen (4K) müsste ein weiteres Format ergänzt werden.
