@@ -55,6 +55,15 @@ services:
             $mediaManager: '@sulu_media.media_manager'
             $locale: '%wsc_sulu_schaufenster.page_locale%'
 
+    WSC\SuluSchaufenster\Service\SlidePreview:
+        arguments:
+            $mediaManager: '@sulu_media.media_manager'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+
+    WSC\SuluSchaufenster\Preview\SlidePreviewProvider:
+        tags:
+            - { name: 'sulu_preview.object_provider', provider-key: 'wsc_schaufenster_meine_slides' }
+
     WSC\SuluSchaufenster\Service\SlideImageCheck:
         arguments:
             $maxFileSizeMegabytes: '%wsc_sulu_schaufenster.slide_max_file_size_mb%'

@@ -110,8 +110,9 @@ final class MeineSlidesAdmin extends Admin
                 ->setTitleProperty('title'),
         );
         $viewCollection->add(
-            $this->viewBuilderFactory->createFormViewBuilder(self::EDIT_FORM_VIEW . '.details', '/details')
+            $this->viewBuilderFactory->createPreviewFormViewBuilder(self::EDIT_FORM_VIEW . '.details', '/details')
                 ->setResourceKey(self::RESOURCE_KEY)
+                ->setPreviewResourceKey(self::RESOURCE_KEY)
                 ->setFormKey('wsc_schaufenster_meine_slide_details')
                 ->setTabTitle('sulu_admin.details')
                 ->addToolbarActions($formActions)
