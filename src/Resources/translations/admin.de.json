@@ -91,5 +91,8 @@
     "wsc_schaufenster.slide.terms_info": "Ohne diese Bestätigung kann die Slide nicht gespeichert werden.",
     "wsc_schaufenster.slide.rights": "Ich habe die Rechte, dieses Bild zu zeigen",
     "wsc_schaufenster.slide.people_shown": "Auf dem Bild sind Personen zu sehen",
-    "wsc_schaufenster.slide.people_consent": "Die abgebildeten Personen haben zugestimmt"
+    "wsc_schaufenster.slide.people_consent": "Die abgebildeten Personen haben zugestimmt",
+    "wsc_schaufenster.admin_slides": "Admin-Slides",
+    "wsc_schaufenster.slide.community_info": "Slides der Gemeinschaft laufen ohne Prüfung und ohne Begrenzung (X, Y). Mitglieder sehen sie nicht. Das Bild darf aus jedem Medien-Ordner kommen.",
+    "wsc_schaufenster.slide.community_monitors_info": "Auf diesen Monitoren soll die Slide laufen. Für Slides der Gemeinschaft gibt es keine Begrenzung pro Monitor."
 }

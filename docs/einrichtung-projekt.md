@@ -308,3 +308,16 @@ Im Formular „Meine Slides“ (Bearbeiten) gibt es das Vorschau-Feld von Sulu. 
 - **Zeitpunkt:** `termsConfirmedAt` an der Slide (Migration `Version20261130100000`) wird bei jedem Speichern durch das Mitglied neu gesetzt. Vorhandene bestätigte Slides bekommen ihren letzten Änderungszeitpunkt.
 - **Erneut bestätigen:** Das Formular zeigt die Bestätigungen beim Öffnen immer **ungesetzt**. Damit ist jedes Speichern, auch ein Bildwechsel, eine neue Bestätigung. Nachteil: Auch eine reine Änderung des Zeitraums verlangt das Häkchen erneut. Die gespeicherte Antwort und ihr Zeitpunkt bleiben an der Slide.
 - **Text der Nutzungsbedingungen:** liegt nicht im Bundle. Das Projekt legt eine normale Seite an und lässt den Text juristisch prüfen. **Offen:** Der Link vom Formular auf diese Seite fehlt noch.
+
+## 19. Admin-Slides (Issue #42)
+
+Slides der Gemeinschaft (Weihnachtsmarkt, Sponsoren, Eigenwerbung) gehören keinem Mitglied. Menüpunkt **Admin-Slides**.
+
+- **Recht:** neues Recht „Schaufenster → Admin-Slides“ (`wsc.schaufenster.admin_slides`). Bestehende Rollen bekommen es nicht von selbst: Admin-Rolle von Hand ergänzen (Einstellungen → Benutzerrollen). Mitglieder bekommen es nie.
+- **Regeln:** weder X (Uploads) noch Y (Plätze pro Monitor) gelten, keine Freigabe (Status ist sofort „freigegeben“), kein Entwurf. Bild-Prüfung gegen die Monitore wie bei Mitgliedern (Format, Größe, Mindestmaße). Das Bild darf aus jedem Medien-Ordner kommen. Keine Rechte-Bestätigung.
+- **Sichtbarkeit:** Die Admin-Ansicht zeigt nur Slides ohne Mitglied, eine Mitglieder-Slide ist dort „nicht gefunden“. Mitglieder-Abfragen filtern immer nach dem eigenen Mitglied, Mitglieder sehen die Admin-Slides also nie. Das Löschen eines Mitglieds berührt sie nicht.
+- **Zeitsteuerung und Monitore:** wie bei Mitglieder-Slides (von–bis, Auswahl der Monitore). Die Monitor-Auswahl nutzt dieselbe Schnittstelle wie „Meine Slides“, die auch mit dem Recht „Admin-Slides“ erreichbar ist.
+- **Reihenfolge und Anteil:** In der Playlist zählt die Gemeinschaft als **eine weitere Gruppe** wie ein Mitglied. Ihre Slides laufen hintereinander, die Gruppe steht an der Stelle ihrer ersten Slide auf dem Monitor. Eine Obergrenze gibt es bewusst nicht (das Ziel der Gemeinschaft ist Sache des Admins). Mitglieder werden dadurch nicht verdrängt, ihre Plätze (Y) bleiben, nur der Durchlauf wird länger (Anzahl Slides × Intervall).
+- **Tests:** `CommunitySlidesTest` (Kontingent ignoriert Admin-Slides, Mitglieder-Slide nicht gefunden, immer freigegeben, Bildprüfung).
+
+**Geprüft (DDEV, 2026-11-30):** Schnittstelle (anlegen, lesen, ändern, Monitor fehlt, Bild zu klein), Liste und Formular im Admin-Browser, Slide erscheint auf der Monitor-Seite. Testdaten danach gelöscht. **Nicht geprüft:** Anlegen und Speichern über das Formular im Browser (nur Laden), Löschen über die Liste, Verhalten für eine Rolle ohne Recht „Meine Slides“ im Browser.
