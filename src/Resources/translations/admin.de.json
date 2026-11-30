@@ -107,8 +107,14 @@
     "wsc_schaufenster.pruefung.reason": "Begründung",
     "wsc_schaufenster.pruefung.valid": "Zeitraum",
     "wsc_schaufenster.protokoll.created": "Zeitpunkt",
-    "wsc_schaufenster.protokoll.object": "Slide",
+    "wsc_schaufenster.protokoll.object": "Objekt",
     "wsc_schaufenster.protokoll.action": "Entscheidung",
     "wsc_schaufenster.protokoll.user": "Durch",
-    "wsc_schaufenster.protokoll.reason": "Begründung"
+    "wsc_schaufenster.protokoll.reason": "Begründung",
+    "wsc_schaufenster.seiten_pruefen": "Seiten prüfen",
+    "wsc_schaufenster.seiten_pruefen.page_link": "Entwurf ansehen",
+    "wsc_schaufenster.seiten_pruefen.page_link_info": "Diese Adresse im Browser öffnen: Der Entwurf steht im Seiten-Editor, die Vorschau zeigt ihn.",
+    "wsc_schaufenster.seiten_pruefen.decision_info": "Das Mitglied bekommt eine Mail mit dem Ergebnis. Beim Ablehnen ist eine Begründung Pflicht, der Entwurf bleibt erhalten.",
+    "wsc_schaufenster.seiten_pruefen.publish": "Veröffentlichen",
+    "wsc_schaufenster.seiten_pruefen.reject": "Ablehnen (Entwurf bleibt, Mitglied ändert ihn)"
 }
