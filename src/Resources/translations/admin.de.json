@@ -94,5 +94,21 @@
     "wsc_schaufenster.slide.people_consent": "Die abgebildeten Personen haben zugestimmt",
     "wsc_schaufenster.admin_slides": "Admin-Slides",
     "wsc_schaufenster.slide.community_info": "Slides der Gemeinschaft laufen ohne Prüfung und ohne Begrenzung (X, Y). Mitglieder sehen sie nicht. Das Bild darf aus jedem Medien-Ordner kommen.",
-    "wsc_schaufenster.slide.community_monitors_info": "Auf diesen Monitoren soll die Slide laufen. Für Slides der Gemeinschaft gibt es keine Begrenzung pro Monitor."
+    "wsc_schaufenster.slide.community_monitors_info": "Auf diesen Monitoren soll die Slide laufen. Für Slides der Gemeinschaft gibt es keine Begrenzung pro Monitor.",
+    "wsc_schaufenster.slides_pruefen": "Slides prüfen",
+    "wsc_schaufenster.protokoll": "Protokoll",
+    "wsc_schaufenster.pruefung.organisation": "Mitglied",
+    "wsc_schaufenster.pruefung.updated": "Zuletzt geändert",
+    "wsc_schaufenster.pruefung.decision": "Entscheidung",
+    "wsc_schaufenster.pruefung.decision_info": "Das Mitglied bekommt eine Mail mit dem Ergebnis. Bei „Ablehnen“ und „Sperren“ ist eine Begründung Pflicht.",
+    "wsc_schaufenster.pruefung.approve": "Freigeben",
+    "wsc_schaufenster.pruefung.reject": "Ablehnen (Slide in Prüfung)",
+    "wsc_schaufenster.pruefung.block": "Sperren (läuft schon oder in Prüfung)",
+    "wsc_schaufenster.pruefung.reason": "Begründung",
+    "wsc_schaufenster.pruefung.valid": "Zeitraum",
+    "wsc_schaufenster.protokoll.created": "Zeitpunkt",
+    "wsc_schaufenster.protokoll.object": "Slide",
+    "wsc_schaufenster.protokoll.action": "Entscheidung",
+    "wsc_schaufenster.protokoll.user": "Durch",
+    "wsc_schaufenster.protokoll.reason": "Begründung"
 }

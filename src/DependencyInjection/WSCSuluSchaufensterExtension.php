@@ -23,6 +23,8 @@ use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
 use WSC\SuluSchaufenster\Admin\MeineSlidesAdmin;
 use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
 use WSC\SuluSchaufenster\Admin\MonitorAdmin;
+use WSC\SuluSchaufenster\Admin\ProtokollAdmin;
+use WSC\SuluSchaufenster\Admin\SlidePruefungAdmin;
 use WSC\SuluSchaufenster\Entity\Mitglied;
 use WSC\SuluSchaufenster\Entity\Monitor;
 
@@ -100,6 +102,21 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                         'views' => [
                             'list' => MeineSlidesAdmin::LIST_VIEW,
                             'detail' => MeineSlidesAdmin::EDIT_FORM_VIEW,
+                        ],
+                    ],
+                    SlidePruefungAdmin::RESOURCE_KEY => [
+                        'routes' => [
+                            'list' => 'wsc_schaufenster.get_slides_pruefen',
+                            'detail' => 'wsc_schaufenster.get_slide_pruefung',
+                        ],
+                        'views' => [
+                            'list' => SlidePruefungAdmin::LIST_VIEW,
+                            'detail' => SlidePruefungAdmin::EDIT_FORM_VIEW,
+                        ],
+                    ],
+                    ProtokollAdmin::RESOURCE_KEY => [
+                        'routes' => [
+                            'list' => 'wsc_schaufenster.get_protokoll',
                         ],
                     ],
                     AdminSlidesAdmin::RESOURCE_KEY => [

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="WSC\SuluSchaufenster\Entity\Protokoll" table="wsc_schaufenster_protokoll">
+        <indexes>
+            <index name="IDX_WSC_PROTOKOLL_CREATED" columns="created_at"/>
+        </indexes>
+
+        <id name="id" type="integer" column="id">
+            <generator strategy="AUTO"/>
+        </id>
+
+        <many-to-one field="mitglied" target-entity="WSC\SuluSchaufenster\Entity\Mitglied">
+            <join-column name="mitglied_id" referenced-column-name="id" nullable="true" on-delete="CASCADE"/>
+        </many-to-one>
+
+        <field name="objectType" column="object_type" type="string" length="16"/>
+        <field name="objectId" column="object_id" type="integer"/>
+        <field name="objectTitle" column="object_title" type="string" length="150"/>
+        <field name="action" column="action" type="string" length="16" enum-type="WSC\SuluSchaufenster\Entity\ProtokollAktion"/>
+        <field name="userId" column="user_id" type="integer" nullable="true"/>
+        <field name="userName" column="user_name" type="string" length="180"/>
+        <field name="reason" column="reason" type="text" nullable="true"/>
+        <field name="createdAt" column="created_at" type="datetime_immutable"/>
+    </entity>
+
+</doctrine-mapping>

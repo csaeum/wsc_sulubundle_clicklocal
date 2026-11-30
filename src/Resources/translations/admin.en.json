@@ -94,5 +94,21 @@
     "wsc_schaufenster.slide.people_consent": "The people shown agreed",
     "wsc_schaufenster.admin_slides": "Community slides",
     "wsc_schaufenster.slide.community_info": "Community slides run without review and without limits (X, Y). Members do not see them. The picture may come from any media folder.",
-    "wsc_schaufenster.slide.community_monitors_info": "The slide runs on these monitors. Community slides have no limit per monitor."
+    "wsc_schaufenster.slide.community_monitors_info": "The slide runs on these monitors. Community slides have no limit per monitor.",
+    "wsc_schaufenster.slides_pruefen": "Review slides",
+    "wsc_schaufenster.protokoll": "Log",
+    "wsc_schaufenster.pruefung.organisation": "Member",
+    "wsc_schaufenster.pruefung.updated": "Last changed",
+    "wsc_schaufenster.pruefung.decision": "Decision",
+    "wsc_schaufenster.pruefung.decision_info": "The member gets a mail with the result. A reason is required for reject and block.",
+    "wsc_schaufenster.pruefung.approve": "Approve",
+    "wsc_schaufenster.pruefung.reject": "Reject (slide in review)",
+    "wsc_schaufenster.pruefung.block": "Block (running or in review)",
+    "wsc_schaufenster.pruefung.reason": "Reason",
+    "wsc_schaufenster.pruefung.valid": "Period",
+    "wsc_schaufenster.protokoll.created": "Time",
+    "wsc_schaufenster.protokoll.object": "Slide",
+    "wsc_schaufenster.protokoll.action": "Decision",
+    "wsc_schaufenster.protokoll.user": "By",
+    "wsc_schaufenster.protokoll.reason": "Reason"
 }
