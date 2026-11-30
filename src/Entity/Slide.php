@@ -48,6 +48,8 @@ class Slide
 
     private bool $peopleConsent = false;
 
+    private ?\DateTimeImmutable $termsConfirmedAt = null;
+
     private \DateTimeImmutable $createdAt;
 
     private \DateTimeImmutable $updatedAt;
@@ -136,6 +138,14 @@ class Slide
         return $this->peopleConsent;
     }
 
+    /**
+     * When the owner last confirmed the rights (and the consent of the people shown). Null for slides of the community.
+     */
+    public function getTermsConfirmedAt(): ?\DateTimeImmutable
+    {
+        return $this->termsConfirmedAt;
+    }
+
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
@@ -176,6 +186,9 @@ class Slide
         $this->peopleShown = $peopleShown;
         $this->peopleConsent = $peopleShown && $peopleConsent;
         $this->updatedAt = new \DateTimeImmutable();
+        if (!$this->isCommunity()) {
+            $this->termsConfirmedAt = $this->updatedAt;
+        }
 
         if ($review && $contentChanged && SlideStatus::Freigegeben === $this->status) {
             $this->status = SlideStatus::ZurPruefung;

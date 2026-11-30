@@ -94,9 +94,12 @@ class MemberSlides
             'draft' => SlideStatus::Entwurf === $slide->getStatus(),
             'validFrom' => $slide->getValidFrom()?->format(\DATE_ATOM),
             'validTo' => $slide->getValidTo()?->format(\DATE_ATOM),
-            'rightsConfirmed' => $slide->isRightsConfirmed(),
+            // Shown unticked on purpose: every save, also a new picture, is a new confirmation (issue #41). The stored
+            // answer and its time stay on the slide.
+            'rightsConfirmed' => false,
             'peopleShown' => $slide->isPeopleShown(),
-            'peopleConsent' => $slide->isPeopleConsent(),
+            'peopleConsent' => false,
+            'termsConfirmedAt' => $slide->getTermsConfirmedAt()?->format(\DATE_ATOM),
             'status' => $slide->getStatus()->value,
             'statusLabel' => self::STATUS_LABELS[$slide->getStatus()->value],
             'rejectionReason' => $slide->getRejectionReason(),

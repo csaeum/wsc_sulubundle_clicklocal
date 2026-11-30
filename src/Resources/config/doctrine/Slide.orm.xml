@@ -28,6 +28,7 @@
         <field name="rightsConfirmed" column="rights_confirmed" type="boolean"/>
         <field name="peopleShown" column="people_shown" type="boolean"/>
         <field name="peopleConsent" column="people_consent" type="boolean"/>
+        <field name="termsConfirmedAt" column="terms_confirmed_at" type="datetime_immutable" nullable="true"/>
         <field name="createdAt" column="created_at" type="datetime_immutable"/>
         <field name="updatedAt" column="updated_at" type="datetime_immutable"/>
     </entity>

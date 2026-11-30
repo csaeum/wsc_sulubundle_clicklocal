@@ -301,3 +301,10 @@ Im Formular „Meine Slides“ (Bearbeiten) gibt es das Vorschau-Feld von Sulu. 
 **Grenzen:** Die Vorschau gibt es nur für gespeicherte Slides (beim Anlegen erst als Entwurf speichern). Sie zeigt ein Standbild, keine Überblendung und keinen Ablauf der Playlist. Das Admin-Konto ohne Mitglied bekommt keine Vorschau.
 
 **Geprüft (DDEV, 2026-11-30):** Schnittstelle `/admin/preview/start|render|update` als Mitglied: Hochformat-Monitor, Titel und Bildwechsel per Update, Hinweise bei 400 × 300 für zwei Monitore, fremdes Bild wird abgelehnt, fremde Slide gibt 403. **Nicht geprüft:** die Darstellung des Vorschau-Feldes im Browser als eingeloggtes Mitglied (kein zweiter Browser verfügbar, der Admin-Browser blieb eingeloggt).
+
+## 18. Upload-Bedingungen (Issue #41)
+
+- **Bestätigung:** Im Slide-Formular bestätigt das Mitglied die Rechte am Bild und, falls Personen zu sehen sind, deren Einwilligung. Ohne Bestätigung speichert der Server nicht (Admin-Slides sind ausgenommen).
+- **Zeitpunkt:** `termsConfirmedAt` an der Slide (Migration `Version20261130100000`) wird bei jedem Speichern durch das Mitglied neu gesetzt. Vorhandene bestätigte Slides bekommen ihren letzten Änderungszeitpunkt.
+- **Erneut bestätigen:** Das Formular zeigt die Bestätigungen beim Öffnen immer **ungesetzt**. Damit ist jedes Speichern, auch ein Bildwechsel, eine neue Bestätigung. Nachteil: Auch eine reine Änderung des Zeitraums verlangt das Häkchen erneut. Die gespeicherte Antwort und ihr Zeitpunkt bleiben an der Slide.
+- **Text der Nutzungsbedingungen:** liegt nicht im Bundle. Das Projekt legt eine normale Seite an und lässt den Text juristisch prüfen. **Offen:** Der Link vom Formular auf diese Seite fehlt noch.
