@@ -289,3 +289,15 @@ wsc_schaufenster_website:
 **Heartbeat (#39):** Jeder Aufruf der Seite setzt „Zuletzt gesehen“ des Monitors (höchstens alle 30 Sekunden ein Schreibzugriff). Es steht in der Monitor-Liste und im Monitor-Formular. Ein Monitor meldet sich also mindestens einmal pro Neuladen, also spätestens alle 30 Minuten.
 
 **Im DDEV geprüft (2026-11-29):** Testmonitor mit drei Slides eines Mitglieds (zwei Full-HD-Bilder, ein 4000 × 3000-Bild): `/monitor/<kennung>` zeigt sie nacheinander in der Reihenfolge der Plätze mit Überblenden, Bilder je 38 bis 53 KB, die Seite lädt nach 60 Sekunden neu, „Zuletzt gesehen“ wird gesetzt, unbekannte Kennung gibt 404, Header stimmen. Die Subdomain-Variante im Container mit `Host`-Header (200, gleiche Seite), `www` und die Startseite bleiben unberührt. **Nicht geprüft:** ein echter Raspberry Pi 3 (Speicher, Entpackzeit, Dauerbetrieb), Verhalten bei echtem Netzausfall, eine echte Subdomain bei All-Inkl, viele Slides.
+
+## 17. Vorschau der Slide im Formular (Issue #40)
+
+Im Formular „Meine Slides“ (Bearbeiten) gibt es das Vorschau-Feld von Sulu. Es zeigt die Slide mit **derselben Twig-Seite wie die Slideshow** (`slideshow.html.twig`, Block `content`), im Seitenverhältnis des ersten gewählten Monitors (Hochformat oder Querformat, Auflösung steht in der Überschrift) und mit der verkleinerten Kopie, die der Monitor wirklich lädt. Die Vorschau folgt den Eingaben im Formular, auch ungespeicherten (Titel, Bild, Monitore).
+
+**Hinweise** stehen als roter Balken unten: Bild zu klein oder zu groß, falsches Format (je gewähltem Monitor), kein Monitor gewählt, kein Bild, Bild nicht aus dem eigenen Medien-Ordner. Es sind dieselben Regeln, die beim Speichern gelten.
+
+**Sicherheit:** Sulus Vorschau-Schnittstelle prüft nur, dass jemand eingeloggt ist. Der `SlidePreviewProvider` prüft deshalb selbst das Recht „Meine Slides“ und dass die Slide dem eingeloggten Mitglied gehört (sonst 403). Das Mitglied kommt aus dem Login und wird aus den Formulardaten nie übernommen. Ein Bild aus einem fremden Ordner wird nicht angezeigt.
+
+**Grenzen:** Die Vorschau gibt es nur für gespeicherte Slides (beim Anlegen erst als Entwurf speichern). Sie zeigt ein Standbild, keine Überblendung und keinen Ablauf der Playlist. Das Admin-Konto ohne Mitglied bekommt keine Vorschau.
+
+**Geprüft (DDEV, 2026-11-30):** Schnittstelle `/admin/preview/start|render|update` als Mitglied: Hochformat-Monitor, Titel und Bildwechsel per Update, Hinweise bei 400 × 300 für zwei Monitore, fremdes Bild wird abgelehnt, fremde Slide gibt 403. **Nicht geprüft:** die Darstellung des Vorschau-Feldes im Browser als eingeloggtes Mitglied (kein zweiter Browser verfügbar, der Admin-Browser blieb eingeloggt).

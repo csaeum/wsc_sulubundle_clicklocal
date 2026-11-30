@@ -13,16 +13,33 @@
         html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
         .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .4s linear; }
         .slide.on { opacity: 1; }
+        .frame { position: absolute; top: 50%; left: 50%; max-width: 92%; max-height: 80%; transform: translate(-50%, -50%); background: #111; outline: 2px solid #444; }
+        .frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        .hints { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 16px; list-style: none; background: #7c2d12; color: #fff; font: 14px/1.4 sans-serif; }
+        .caption { position: absolute; top: 8px; left: 0; right: 0; text-align: center; color: #bbb; font: 13px/1.4 sans-serif; }
         .fallback { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #fff; font: 600 4vw/1.2 sans-serif; text-align: center; }
     </style>
 </head>
 <body data-slides="{{ slides|json_encode|e('html_attr') }}" data-interval="{{ intervalSeconds }}" data-reload="{{ reloadAfterSeconds }}">
-{% if slides is empty %}
+{# Sulu's preview panel cuts out the block "content" (between the two markers) and later puts in only a new version of it #}
+{% if preview|default(false) %}<!-- CONTENT-REPLACER -->{% endif %}{% block content %}
+{% if preview|default(false) %}
+    {# Preview in the slide form: the picture in the proportions of the monitor, no show, no reload #}
+    <div class="caption">{{ name }} ({{ frame.width }} × {{ frame.height }}): {{ title }}</div>
+    {% if slides is not empty %}
+        <div class="frame" style="aspect-ratio: {{ frame.width }} / {{ frame.height }}; {% if frame.height > frame.width %}height: 80%;{% else %}width: 92%;{% endif %}"><img src="{{ slides[0].url }}" alt="{{ slides[0].title }}"></div>
+    {% endif %}
+    {% if hints|default([]) is not empty %}
+        <ul class="hints" role="alert">{% for hint in hints %}<li>{{ hint }}</li>{% endfor %}</ul>
+    {% endif %}
+{% elseif slides is empty %}
     <div class="fallback">{{ name }}</div>
 {% else %}
     <img class="slide" id="a" alt="">
     <img class="slide" id="b" alt="">
 {% endif %}
+{% endblock %}{% if preview|default(false) %}<!-- CONTENT-REPLACER -->{% endif %}
+{% if not preview|default(false) %}
 <script>
 (function () {
     var body = document.body;
@@ -93,5 +110,6 @@
     show();
 }());
 </script>
+{% endif %}
 </body>
 </html>
