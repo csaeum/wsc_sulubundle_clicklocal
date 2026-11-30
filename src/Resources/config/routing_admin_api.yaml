@@ -180,3 +180,29 @@ wsc_schaufenster.delete_admin_slide:
     methods: DELETE
     requirements: { id: '\d+' }
     defaults: { _format: json }
+
+wsc_schaufenster.get_slides_pruefen:
+    path: /schaufenster/slides-pruefen.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\SlidePruefungController::cgetAction
+    methods: GET
+    defaults: { _format: json }
+
+wsc_schaufenster.get_slide_pruefung:
+    path: /schaufenster/slides-pruefen/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\SlidePruefungController::getAction
+    methods: GET
+    requirements: { id: '\d+' }
+    defaults: { _format: json }
+
+wsc_schaufenster.put_slide_pruefung:
+    path: /schaufenster/slides-pruefen/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\SlidePruefungController::putAction
+    methods: PUT
+    requirements: { id: '\d+' }
+    defaults: { _format: json }
+
+wsc_schaufenster.get_protokoll:
+    path: /schaufenster/protokoll.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\ProtokollController::cgetAction
+    methods: GET
+    defaults: { _format: json }

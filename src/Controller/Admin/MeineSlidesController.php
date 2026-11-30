@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace WSC\SuluSchaufenster\Controller\Admin;
 
 use FOS\RestBundle\View\ViewHandlerInterface;
+use Psr\Log\LoggerInterface;
 use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Rest\ListBuilder\PaginatedRepresentation;
 use Sulu\Component\Security\Authentication\UserInterface;
@@ -24,9 +25,12 @@ use Symfony\Component\HttpFoundation\Response;
 use WSC\SuluSchaufenster\Admin\MeineSlidesAdmin;
 use WSC\SuluSchaufenster\Dto\SlidePayload;
 use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluSchaufenster\Entity\Slide;
+use WSC\SuluSchaufenster\Entity\SlideStatus;
 use WSC\SuluSchaufenster\Service\MemberAccountResolver;
 use WSC\SuluSchaufenster\Service\MemberSlides;
 use WSC\SuluSchaufenster\Service\QuotaExceededException;
+use WSC\SuluSchaufenster\Service\ReviewNotifier;
 
 /**
  * Admin API of "Meine Slides". The member is always the one of the logged-in user, a request never names one.
@@ -39,6 +43,8 @@ final class MeineSlidesController extends AbstractRestController implements Secu
         private readonly Security $security,
         private readonly MemberAccountResolver $memberResolver,
         private readonly MemberSlides $slides,
+        private readonly ReviewNotifier $notifier,
+        private readonly LoggerInterface $logger,
     ) {
         parent::__construct($viewHandler);
     }
@@ -86,6 +92,7 @@ final class MeineSlidesController extends AbstractRestController implements Secu
         } catch (\InvalidArgumentException|QuotaExceededException $e) {
             return $this->error($e->getMessage());
         }
+        $this->tellAdmins($mitglied, $slide);
 
         return $this->handleView($this->view($this->slides->detail($mitglied, $slide)));
     }
@@ -106,6 +113,7 @@ final class MeineSlidesController extends AbstractRestController implements Secu
         } catch (\InvalidArgumentException|QuotaExceededException $e) {
             return $this->error($e->getMessage());
         }
+        $this->tellAdmins($mitglied, $slide);
 
         return $this->handleView($this->view($this->slides->detail($mitglied, $slide)));
     }
@@ -128,6 +136,22 @@ final class MeineSlidesController extends AbstractRestController implements Secu
     public function getLocale(Request $request): ?string
     {
         return null;
+    }
+
+    /**
+     * A slide that waits for a review tells the admins. A mail that cannot be sent never fails the save.
+     */
+    private function tellAdmins(Mitglied $mitglied, Slide $slide): void
+    {
+        if (SlideStatus::ZurPruefung !== $slide->getStatus()) {
+            return;
+        }
+
+        try {
+            $this->notifier->notifySlides($mitglied);
+        } catch (\Throwable $e) {
+            $this->logger->error('Review notification for a slide failed: ' . $e->getMessage(), ['member' => $mitglied->getId()]);
+        }
     }
 
     private function ownMitglied(): ?Mitglied

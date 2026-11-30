@@ -23,6 +23,7 @@ use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Twig\Environment;
 use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
+use WSC\SuluSchaufenster\Admin\SlidePruefungAdmin;
 use WSC\SuluSchaufenster\Entity\Mitglied;
 
 /**
@@ -93,16 +94,54 @@ class ReviewNotifier
     }
 
     /**
+     * Tells the admins that a member who needs a review has handed in or changed a slide. The admins are the users
+     * whose role may review slides. One mail per member and hour, however many slides are handed in.
+     *
+     * @return int number of addresses the mail went to, 0 when nothing was sent
+     */
+    public function notifySlides(Mitglied $mitglied): int
+    {
+        $sender = $this->invitation->senderAddress();
+        $recipients = $this->recipients(SlidePruefungAdmin::SECURITY_CONTEXT);
+        if ('' === $sender || [] === $recipients) {
+            return 0;
+        }
+
+        $sent = 0;
+        $this->cache->get('wsc_schaufenster_slide_review_' . $mitglied->getId(), function (ItemInterface $item) use ($mitglied, $sender, $recipients, &$sent): int {
+            $item->expiresAfter(self::THROTTLE_SECONDS);
+
+            $name = $mitglied->getAccount()->getName();
+            $this->mailer->send(
+                (new Email())
+                    ->from($sender)
+                    ->to(...$recipients)
+                    ->subject('Zu prüfen: Slide von ' . $name)
+                    ->text($this->twig->render('@WSCSuluSchaufenster/mail/slide_review.txt.twig', [
+                        'organisation' => $name,
+                        'link' => $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL) . '#/slides-pruefen',
+                    ])),
+            );
+
+            $sent = \count($recipients);
+
+            return $sent;
+        });
+
+        return $sent;
+    }
+
+    /**
      * @return list<string>
      */
-    private function recipients(): array
+    private function recipients(string $context = MitgliedAdmin::SECURITY_CONTEXT): array
     {
         $addresses = $this->connection->fetchFirstColumn(
             'SELECT DISTINCT u.email FROM se_users u'
             . ' JOIN se_user_roles ur ON ur.idUsers = u.id'
             . ' JOIN se_permissions p ON p.idRoles = ur.idRoles'
             . ' WHERE p.context = ? AND (p.permissions & ?) > 0 AND u.enabled = 1 AND u.email IS NOT NULL AND u.email <> \'\'',
-            [MitgliedAdmin::SECURITY_CONTEXT, $this->permissions[PermissionTypes::VIEW]],
+            [$context, $this->permissions[PermissionTypes::VIEW]],
             [ParameterType::STRING, ParameterType::INTEGER],
         );
         if ('' !== $this->notifyAddress) {

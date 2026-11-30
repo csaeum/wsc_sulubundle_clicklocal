@@ -81,4 +81,26 @@ final class ReviewNotifierTest extends TestCase
         self::assertSame(0, $this->notifier($mailer, ['a@example.org'], sender: '')->notify($this->member()));
         self::assertSame(0, $this->notifier($mailer, [])->notify($this->member()));
     }
+
+    public function testSlideNoticeGoesToTheAdminsAndOnlyOncePerHour(): void
+    {
+        $mailer = $this->createMock(MailerInterface::class);
+        $mailer->expects(self::once())->method('send')->willReturnCallback(static function (Email $mail): void {
+            self::assertStringContainsString('Slide von Blumen Rosa', (string) $mail->getSubject());
+        });
+        $notifier = $this->notifier($mailer, ['a@example.org'], extra: 'team@example.org');
+
+        self::assertSame(2, $notifier->notifySlides($this->member()));
+        self::assertSame(0, $notifier->notifySlides($this->member()));
+    }
+
+    public function testSlideNoticeIsIndependentOfThePageNotice(): void
+    {
+        $mailer = $this->createMock(MailerInterface::class);
+        $mailer->expects(self::exactly(2))->method('send');
+        $notifier = $this->notifier($mailer, ['a@example.org']);
+
+        self::assertSame(1, $notifier->notify($this->member()));
+        self::assertSame(1, $notifier->notifySlides($this->member()));
+    }
 }

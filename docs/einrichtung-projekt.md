@@ -321,3 +321,17 @@ Slides der Gemeinschaft (Weihnachtsmarkt, Sponsoren, Eigenwerbung) gehören kein
 - **Tests:** `CommunitySlidesTest` (Kontingent ignoriert Admin-Slides, Mitglieder-Slide nicht gefunden, immer freigegeben, Bildprüfung).
 
 **Geprüft (DDEV, 2026-11-30):** Schnittstelle (anlegen, lesen, ändern, Monitor fehlt, Bild zu klein), Liste und Formular im Admin-Browser, Slide erscheint auf der Monitor-Seite. Testdaten danach gelöscht. **Nicht geprüft:** Anlegen und Speichern über das Formular im Browser (nur Laden), Löschen über die Liste, Verhalten für eine Rolle ohne Recht „Meine Slides“ im Browser.
+
+## 20. Slides prüfen und Protokoll (Issues #22, #23, #43, Teil von #24)
+
+- **Rechte (neu, bestehende Rollen bekommen sie nicht von selbst):** „Schaufenster → Slides prüfen“ (`wsc.schaufenster.slides_pruefen`, Ansehen und Bearbeiten) und „Schaufenster → Protokoll“ (`wsc.schaufenster.protokoll`, nur Ansehen). Bei der Admin-Rolle von Hand setzen. Wer „Slides prüfen“ hat, bekommt auch die Mail bei neuen Slides.
+- **Menü „Slides prüfen“:** Liste der Slides aller Mitglieder (ohne Entwürfe und ohne Admin-Slides), die in Prüfung zuerst. Das Formular zeigt Mitglied, Stand, Titel, Bild (Vorschau), Monitore und eine Entscheidung mit Begründung:
+  - **Freigeben:** bei Slides in Prüfung und bei abgelehnten oder gesperrten (Sperre aufheben).
+  - **Ablehnen:** nur bei Slides in Prüfung, Begründung Pflicht.
+  - **Sperren:** bei laufenden Slides und bei Slides in Prüfung, Begründung Pflicht. Technisch ist die Slide danach „abgelehnt“, das Mitglied kann sie ändern und erneut abgeben (sie geht dann wieder in die Prüfung, nie von selbst auf freigegeben).
+- **Mail an das Mitglied** mit dem Ergebnis (und der Begründung) an alle Logins des Mitglieds. Eine Mail, die nicht rausgeht, macht die Entscheidung nicht rückgängig, sie wird nur geloggt.
+- **Mail an die Admins:** wenn ein Mitglied mit Prüfpflicht eine Slide abgibt oder ändert (Status „zur Prüfung“). Empfänger sind alle aktiven Benutzer, deren Rolle „Slides prüfen“ ansehen darf, plus die optionale Sammeladresse (`notify_address`). Höchstens eine Mail pro Mitglied und Stunde. Eine Zähler-Anzeige im Admin („X Slides warten“) gibt es noch nicht, die Liste zeigt die offenen oben.
+- **Protokoll (Migration `Version20261130180000`):** Jede Freigabe, Ablehnung und Sperre wird mit Slide (Titel als Kopie), Entscheidung, Benutzer, Zeitpunkt und Begründung festgehalten. Das Protokoll überlebt das Löschen einer Slide, wird aber mit dem Mitglied gelöscht (Fremdschlüssel mit `ON DELETE CASCADE`, im DDEV mit „Mitglied löschen“ geprüft). Es gibt keine Bearbeitung und kein Löschen im Admin.
+- **Nicht dabei:** Prüfung für Mitglieder-**Seiten** (#38), Zähler im Admin, Zeitsteuerung (#25).
+
+**Geprüft (DDEV, 2026-11-30):** Liste, Formular und Protokoll im Admin-Browser, Entscheidungen per API (ohne Begründung abgelehnt, Ablehnen einer laufenden Slide abgelehnt, Entwurf nicht gefunden, nichts protokolliert bei Fehlern), Ergebnis-Mails im Mailpit, Löschen des Mitglieds entfernt Slides und Protokoll. **Nicht geprüft:** die Mail an die Admins beim Abgeben einer Slide als eingeloggtes Mitglied (nur im Test), Entscheiden über das Formular im Browser (Speichern-Knopf).
