@@ -18,6 +18,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
+use WSC\SuluSchaufenster\Admin\AdminSlidesAdmin;
 use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
 use WSC\SuluSchaufenster\Admin\MeineSlidesAdmin;
 use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
@@ -99,6 +100,16 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                         'views' => [
                             'list' => MeineSlidesAdmin::LIST_VIEW,
                             'detail' => MeineSlidesAdmin::EDIT_FORM_VIEW,
+                        ],
+                    ],
+                    AdminSlidesAdmin::RESOURCE_KEY => [
+                        'routes' => [
+                            'list' => 'wsc_schaufenster.get_admin_slides',
+                            'detail' => 'wsc_schaufenster.get_admin_slide',
+                        ],
+                        'views' => [
+                            'list' => AdminSlidesAdmin::LIST_VIEW,
+                            'detail' => AdminSlidesAdmin::EDIT_FORM_VIEW,
                         ],
                     ],
                     MeineSlidesAdmin::MONITORS_RESOURCE_KEY => [

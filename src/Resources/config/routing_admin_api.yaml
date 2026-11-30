@@ -147,3 +147,36 @@ wsc_schaufenster.get_meine_monitore:
     controller: WSC\SuluSchaufenster\Controller\Admin\MeineMonitoreController::cgetAction
     methods: GET
     defaults: { _format: json }
+
+wsc_schaufenster.get_admin_slides:
+    path: /schaufenster/admin-slides.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\AdminSlidesController::cgetAction
+    methods: GET
+    defaults: { _format: json }
+
+wsc_schaufenster.get_admin_slide:
+    path: /schaufenster/admin-slides/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\AdminSlidesController::getAction
+    methods: GET
+    requirements: { id: '\d+' }
+    defaults: { _format: json }
+
+wsc_schaufenster.post_admin_slide:
+    path: /schaufenster/admin-slides.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\AdminSlidesController::postAction
+    methods: POST
+    defaults: { _format: json }
+
+wsc_schaufenster.put_admin_slide:
+    path: /schaufenster/admin-slides/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\AdminSlidesController::putAction
+    methods: PUT
+    requirements: { id: '\d+' }
+    defaults: { _format: json }
+
+wsc_schaufenster.delete_admin_slide:
+    path: /schaufenster/admin-slides/{id}.{_format}
+    controller: WSC\SuluSchaufenster\Controller\Admin\AdminSlidesController::deleteAction
+    methods: DELETE
+    requirements: { id: '\d+' }
+    defaults: { _format: json }

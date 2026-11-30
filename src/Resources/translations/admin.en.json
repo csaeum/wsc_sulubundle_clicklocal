@@ -91,5 +91,8 @@
     "wsc_schaufenster.slide.terms_info": "Without this confirmation the slide cannot be saved.",
     "wsc_schaufenster.slide.rights": "I have the right to show this picture",
     "wsc_schaufenster.slide.people_shown": "People can be seen in the picture",
-    "wsc_schaufenster.slide.people_consent": "The people shown agreed"
+    "wsc_schaufenster.slide.people_consent": "The people shown agreed",
+    "wsc_schaufenster.admin_slides": "Community slides",
+    "wsc_schaufenster.slide.community_info": "Community slides run without review and without limits (X, Y). Members do not see them. The picture may come from any media folder.",
+    "wsc_schaufenster.slide.community_monitors_info": "The slide runs on these monitors. Community slides have no limit per monitor."
 }

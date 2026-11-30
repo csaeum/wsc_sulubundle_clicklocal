@@ -17,21 +17,26 @@ use Doctrine\ORM\EntityManagerInterface;
 use FOS\RestBundle\View\ViewHandlerInterface;
 use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Rest\ListBuilder\PaginatedRepresentation;
+use Sulu\Component\Security\Authorization\PermissionTypes;
+use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use WSC\SuluSchaufenster\Admin\AdminSlidesAdmin;
 use WSC\SuluSchaufenster\Admin\MeineSlidesAdmin;
 use WSC\SuluSchaufenster\Entity\Monitor;
 
 /**
  * The active monitors for the selection in the member's slide form: read only, with the picture size a slide needs.
- * The right is the one of "Meine Slides", so members do not get the admin view of the monitors.
+ * The right is the one of "Meine Slides" (members do not get the admin view of the monitors) or the one of
+ * "Admin-Slides", which uses the same selection field.
  */
 final class MeineMonitoreController extends AbstractRestController implements SecuredControllerInterface
 {
     public function __construct(
         ViewHandlerInterface $viewHandler,
         private readonly EntityManagerInterface $entityManager,
+        private readonly SecurityCheckerInterface $securityChecker,
     ) {
         parent::__construct($viewHandler);
     }
@@ -63,7 +68,9 @@ final class MeineMonitoreController extends AbstractRestController implements Se
 
     public function getSecurityContext(): string
     {
-        return MeineSlidesAdmin::SECURITY_CONTEXT;
+        return $this->securityChecker->hasPermission(AdminSlidesAdmin::SECURITY_CONTEXT, PermissionTypes::VIEW)
+            ? AdminSlidesAdmin::SECURITY_CONTEXT
+            : MeineSlidesAdmin::SECURITY_CONTEXT;
     }
 
     public function getLocale(Request $request): ?string
