@@ -66,6 +66,18 @@ final class SlideTest extends TestCase
         $slide = (new Slide(null, 3))->apply('Weihnachtsmarkt', 3, true, null, null, false, false, false);
 
         self::assertTrue($slide->isCommunity());
+        self::assertNull($slide->getTermsConfirmedAt(), 'a community slide has nothing to confirm');
+    }
+
+    public function testConfirmationTimeIsStoredAndRenewedOnEveryApply(): void
+    {
+        $slide = new Slide(new Mitglied($this->createStub(AccountInterface::class)), 7);
+        $slide->apply('Sommerfest', 7, true, null, null, true, false, false);
+        $first = $slide->getTermsConfirmedAt();
+        self::assertNotNull($first);
+
+        $slide->apply('Sommerfest', 8, true, null, null, true, false, false);
+        self::assertGreaterThanOrEqual($first, $slide->getTermsConfirmedAt());
     }
 
     public function testEndBeforeStartIsRejected(): void
