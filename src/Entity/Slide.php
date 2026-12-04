@@ -42,6 +42,8 @@ class Slide
 
     private ?\DateTimeImmutable $validTo = null;
 
+    private ?\DateTimeImmutable $expiredNotifiedAt = null;
+
     private bool $rightsConfirmed = false;
 
     private bool $peopleShown = false;
@@ -123,6 +125,28 @@ class Slide
         return $this->validTo;
     }
 
+    public function getExpiredNotifiedAt(): ?\DateTimeImmutable
+    {
+        return $this->expiredNotifiedAt;
+    }
+
+    public function markExpiredNotified(\DateTimeImmutable $at): static
+    {
+        $this->expiredNotifiedAt = $at;
+
+        return $this;
+    }
+
+    public function isExpired(\DateTimeImmutable $now): bool
+    {
+        return null !== $this->validTo && $now > $this->validTo;
+    }
+
+    public function isPlanned(\DateTimeImmutable $now): bool
+    {
+        return null !== $this->validFrom && $now < $this->validFrom;
+    }
+
     public function isRightsConfirmed(): bool
     {
         return $this->rightsConfirmed;
@@ -181,6 +205,10 @@ class Slide
         $this->mediaId = $mediaId;
         $this->active = $active;
         $this->validFrom = $validFrom;
+        if ($validTo != $this->validTo) {
+            // A new end date is a new chance for the notice that the slide has expired
+            $this->expiredNotifiedAt = null;
+        }
         $this->validTo = $validTo;
         $this->rightsConfirmed = $rightsConfirmed;
         $this->peopleShown = $peopleShown;

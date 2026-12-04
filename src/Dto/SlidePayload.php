@@ -102,7 +102,8 @@ final readonly class SlidePayload
             throw new \InvalidArgumentException(\sprintf('%s: bitte ein gültiges Datum angeben.', $label));
         }
         try {
-            return new \DateTimeImmutable($value);
+            // The browser sends its own offset. Stored and compared is the time of the server, so the zone is unified here
+            return (new \DateTimeImmutable($value))->setTimezone(new \DateTimeZone(\date_default_timezone_get()));
         } catch (\Exception) {
             throw new \InvalidArgumentException(\sprintf('%s: bitte ein gültiges Datum angeben.', $label));
         }

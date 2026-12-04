@@ -154,6 +154,33 @@ final class SlideTest extends TestCase
         self::assertFalse($slide->isRunning(new \DateTimeImmutable('2026-12-10')));
     }
 
+    public function testExpiredAndPlannedFollowTheTimeFrame(): void
+    {
+        $slide = $this->memberSlide();
+        $slide->apply('Sommerfest', 7, true, new \DateTimeImmutable('2026-12-01'), new \DateTimeImmutable('2026-12-24'), true, false, false);
+
+        self::assertTrue($slide->isPlanned(new \DateTimeImmutable('2026-11-30')));
+        self::assertFalse($slide->isExpired(new \DateTimeImmutable('2026-11-30')));
+        self::assertFalse($slide->isPlanned(new \DateTimeImmutable('2026-12-10')));
+        self::assertTrue($slide->isExpired(new \DateTimeImmutable('2026-12-25')));
+
+        $slide->apply('Sommerfest', 7, true, null, null, true, false, false);
+        self::assertFalse($slide->isExpired(new \DateTimeImmutable('2030-01-01')));
+    }
+
+    public function testANewEndDateRearmsTheExpiryNotice(): void
+    {
+        $slide = $this->memberSlide();
+        $slide->apply('Sommerfest', 7, true, null, new \DateTimeImmutable('2026-12-24'), true, false, false);
+        $slide->markExpiredNotified(new \DateTimeImmutable('2026-12-25'));
+
+        $slide->apply('Sommerfest neu', 7, true, null, new \DateTimeImmutable('2026-12-24'), true, false, false);
+        self::assertNotNull($slide->getExpiredNotifiedAt(), 'same end date: nothing to announce again');
+
+        $slide->apply('Sommerfest neu', 7, true, null, new \DateTimeImmutable('2027-01-10'), true, false, false);
+        self::assertNull($slide->getExpiredNotifiedAt());
+    }
+
     public function testSlideMonitorKeepsOrder(): void
     {
         $monitor = (new Monitor())->apply('Rathaus', 'rathaus', 5, Ausrichtung::Quer, 1920, 1080, null, true);

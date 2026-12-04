@@ -101,7 +101,7 @@ class MemberSlides
             'peopleConsent' => false,
             'termsConfirmedAt' => $slide->getTermsConfirmedAt()?->format(\DATE_ATOM),
             'status' => $slide->getStatus()->value,
-            'statusLabel' => self::STATUS_LABELS[$slide->getStatus()->value],
+            'statusLabel' => $this->statusText($slide),
             'rejectionReason' => $slide->getRejectionReason(),
             'quotaInfo' => $this->quotaInfo($mitglied),
         ];
@@ -293,12 +293,33 @@ class MemberSlides
         return [
             'id' => $slide->getId(),
             'title' => $slide->getTitle(),
-            'statusLabel' => self::STATUS_LABELS[$slide->getStatus()->value],
+            'statusLabel' => $this->statusText($slide),
             'active' => $slide->isActive(),
             'monitorNames' => \implode(', ', $names),
             'validFrom' => $slide->getValidFrom()?->format(\DATE_ATOM),
             'validTo' => $slide->getValidTo()?->format(\DATE_ATOM),
             'created' => $slide->getCreatedAt()->format(\DATE_ATOM),
         ];
+    }
+
+    /**
+     * The status for the member. An approved slide says when it is not running because of its time frame.
+     */
+    private function statusText(Slide $slide): string
+    {
+        $label = self::STATUS_LABELS[$slide->getStatus()->value];
+        if (SlideStatus::Freigegeben !== $slide->getStatus()) {
+            return $label;
+        }
+
+        $now = new \DateTimeImmutable();
+        if ($slide->isExpired($now)) {
+            return $label . ', abgelaufen';
+        }
+        if ($slide->isPlanned($now)) {
+            return $label . ', startet am ' . $slide->getValidFrom()?->format('d.m.Y H:i');
+        }
+
+        return $label;
     }
 }
