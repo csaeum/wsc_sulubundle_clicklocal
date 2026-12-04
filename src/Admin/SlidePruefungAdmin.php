@@ -21,6 +21,8 @@ use Sulu\Bundle\AdminBundle\Admin\View\ViewBuilderFactoryInterface;
 use Sulu\Bundle\AdminBundle\Admin\View\ViewCollection;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
+use WSC\SuluSchaufenster\Service\OpenReviews;
 
 /**
  * "Slides prüfen": the admin's review of the slides of all members (issues #22, #23): list with the ones in review
@@ -39,6 +41,8 @@ final class SlidePruefungAdmin extends Admin
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
         private readonly SecurityCheckerInterface $securityChecker,
+        private readonly OpenReviews $openReviews,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -52,6 +56,11 @@ final class SlidePruefungAdmin extends Admin
         $item->setPosition(38);
         $item->setIcon('su-check');
         $item->setView(self::LIST_VIEW);
+        // The label is shown as it is when no translation exists: the number of open items goes behind the name
+        $open = $this->openReviews->slides();
+        if ($open > 0) {
+            $item->setLabel($this->translator->trans('wsc_schaufenster.slides_pruefen', [], 'admin') . ' (' . $open . ')');
+        }
         $navigationItemCollection->add($item);
     }
 
