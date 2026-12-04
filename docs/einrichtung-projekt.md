@@ -348,3 +348,15 @@ Gilt für Mitglieder mit gesetztem Haken „Prüfung erforderlich“. Dass diese
 - **Recht von Hand vergeben:** Wie die anderen neuen Rechte bekommt es keine bestehende Rolle automatisch.
 
 **Geprüft (DDEV, 2026-11-30):** Liste, Detail, Ablehnen ohne Begründung (400), Ablehnen, Veröffentlichen (Entwurf wird live, Eintrag verschwindet aus der Liste), zweites Veröffentlichen abgelehnt, Mitglied ohne Prüfpflicht nicht gefunden, Mails in Mailpit, Protokolleinträge. **Nicht im Browser geprüft:** Klick im Formular „Seiten prüfen“ und die Ansicht als Mitglied mit Prüfpflicht.
+
+## 22. Zeitsteuerung der Slides (Issue #25)
+
+**Entscheidung: Abfrage zur Laufzeit, kein Cron für das Ein- und Ausschalten.** Die Playlist fragt bei jedem Abruf nach „Läuft ab“ und „Läuft bis“ (Felder „Gültig von/bis“ am Slide, Datum und Uhrzeit). Eine Slide beginnt und endet damit auf die Minute genau, ohne dass ein Job laufen muss. Das Sulu-Automation-Bundle wird dafür nicht gebraucht (auf dem Shared Hosting gäbe es dafür ohnehin nur einen Cron). Ein Ausfall des Crons kann so keine Slide zu lange laufen lassen.
+
+- **Zeitzone:** Die Eingabe des Browsers wird in die **PHP-Zeitzone des Servers** umgerechnet, gespeichert und verglichen wird in dieser. Sie muss deshalb auf **Europe/Berlin** stehen (`date.timezone` bzw. im KAS die PHP-Einstellung). DDEV steht darauf.
+- **Anzeige für das Mitglied:** In der Liste und im Formular steht bei einer freigegebenen Slide „Freigegeben, abgelaufen“ bzw. „Freigegeben, startet am …“.
+- **Hinweis bei Ablauf (Migration `Version20261204100000`):** Der Befehl `schaufenster:slides:ablauf-melden` schickt dem Mitglied **einmal** eine Mail, wenn eine freigegebene, eingeschaltete Slide abgelaufen ist (nur aktive Mitglieder). Mit `--trockenlauf` listet er nur. Ein neues Enddatum macht den Hinweis wieder möglich. Schlägt eine Mail fehl, wird geloggt und beim nächsten Lauf erneut versucht. Bei Slides, die schon vor dem Release abgelaufen waren, setzt die Migration den Hinweis als erledigt.
+- **Cron im KAS:** z. B. stündlich `php bin/adminconsole schaufenster:slides:ablauf-melden` (Pfad und PHP-Aufruf wie bei `schaufenster:anfragen:aufraeumen`). Ohne Cron läuft alles, nur die Hinweis-Mail bleibt aus.
+- **Nicht gebaut:** Wiederholung (z. B. jeden Samstag). Das Issue führt sie als offen, sie braucht eine eigene Entscheidung (Wochentage und Uhrzeiten je Slide, andere Abfrage).
+
+**Geprüft (DDEV, 2026-12-04):** Migration, Trockenlauf, Versand (eine Mail, Slide markiert), zweiter Lauf meldet nichts, Mail in Mailpit. Per Unit-Test: Zeitzonen-Umrechnung, abgelaufen/geplant, erneute Meldung nach neuem Enddatum, Mailfehler, Mitglied ohne Adresse, fehlender Absender. **Nicht geprüft:** Anzeige des Status-Texts im Browser als Mitglied, Cron auf All-Inkl.

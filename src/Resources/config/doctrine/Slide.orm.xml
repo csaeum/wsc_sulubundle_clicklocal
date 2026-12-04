@@ -25,6 +25,7 @@
         <field name="active" column="active" type="boolean"/>
         <field name="validFrom" column="valid_from" type="datetime_immutable" nullable="true"/>
         <field name="validTo" column="valid_to" type="datetime_immutable" nullable="true"/>
+        <field name="expiredNotifiedAt" column="expired_notified_at" type="datetime_immutable" nullable="true"/>
         <field name="rightsConfirmed" column="rights_confirmed" type="boolean"/>
         <field name="peopleShown" column="people_shown" type="boolean"/>
         <field name="peopleConsent" column="people_consent" type="boolean"/>

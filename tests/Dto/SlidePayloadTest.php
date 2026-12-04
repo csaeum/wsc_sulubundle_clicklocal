@@ -46,6 +46,17 @@ final class SlidePayloadTest extends TestCase
         self::assertNull($payload->validTo);
     }
 
+    public function testDatesAreMovedToTheServerTimeZone(): void
+    {
+        $payload = SlidePayload::fromArray(['validTo' => '2026-12-24T18:00:00+09:00'] + $this->valid());
+
+        // 18:00 in Tokyo is 10:00 in Berlin: stored and compared is the wall clock of the server
+        $validTo = $payload->validTo;
+        self::assertNotNull($validTo);
+        self::assertSame(\date_default_timezone_get(), $validTo->getTimezone()->getName());
+        self::assertSame((new \DateTimeImmutable('2026-12-24T18:00:00+09:00'))->getTimestamp(), $validTo->getTimestamp());
+    }
+
     /**
      * @dataProvider invalid
      *
