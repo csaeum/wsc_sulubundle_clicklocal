@@ -40,12 +40,24 @@ class ReviewPending
      */
     public function among(array $memberIds): array
     {
+        return \array_keys($this->changes($memberIds));
+    }
+
+    /**
+     * Like among(), with the time of the last change of the draft.
+     *
+     * @param list<int> $memberIds
+     *
+     * @return array<int, \DateTimeImmutable> member id => last change of the draft
+     */
+    public function changes(array $memberIds): array
+    {
         if ([] === $memberIds) {
             return [];
         }
 
-        $ids = $this->connection->fetchFirstColumn(
-            'SELECT m.id FROM wsc_schaufenster_mitglieder m'
+        $rows = $this->connection->fetchAllKeyValue(
+            'SELECT m.id, d.changed FROM wsc_schaufenster_mitglieder m'
             . ' JOIN pa_page_dimension_contents d ON d.pageUuid = m.page_uuid COLLATE utf8mb4_unicode_ci AND d.stage = \'draft\' AND d.locale = ? AND d.version = 0'
             . ' LEFT JOIN pa_page_dimension_contents l ON l.pageUuid = m.page_uuid COLLATE utf8mb4_unicode_ci AND l.stage = \'live\' AND l.locale = ? AND l.version = 0'
             . ' WHERE m.id IN (?) AND m.status = \'aktiv\' AND m.review_required = 1'
@@ -54,6 +66,11 @@ class ReviewPending
             [ParameterType::STRING, ParameterType::STRING, ArrayParameterType::INTEGER],
         );
 
-        return \array_map('intval', $ids);
+        $changes = [];
+        foreach ($rows as $id => $changed) {
+            $changes[(int) $id] = new \DateTimeImmutable((string) $changed);
+        }
+
+        return $changes;
     }
 }

@@ -22,15 +22,25 @@ final class ReviewPendingTest extends TestCase
     public function testReturnsTheIdsAsIntegers(): void
     {
         $connection = $this->createStub(Connection::class);
-        $connection->method('fetchFirstColumn')->willReturn(['3', 7]);
+        $connection->method('fetchAllKeyValue')->willReturn(['3' => '2026-11-30 10:00:00', 7 => '2026-11-29 08:30:00']);
 
         self::assertSame([3, 7], (new ReviewPending($connection, 'de'))->among([1, 3, 7]));
+    }
+
+    public function testChangesCarryTheTimeOfTheLastChange(): void
+    {
+        $connection = $this->createStub(Connection::class);
+        $connection->method('fetchAllKeyValue')->willReturn(['3' => '2026-11-30 10:00:00']);
+
+        $changes = (new ReviewPending($connection, 'de'))->changes([3]);
+
+        self::assertSame('2026-11-30 10:00', $changes[3]->format('Y-m-d H:i'));
     }
 
     public function testNoQueryWithoutMembers(): void
     {
         $connection = $this->createMock(Connection::class);
-        $connection->expects(self::never())->method('fetchFirstColumn');
+        $connection->expects(self::never())->method('fetchAllKeyValue');
 
         self::assertSame([], (new ReviewPending($connection, 'de'))->among([]));
     }

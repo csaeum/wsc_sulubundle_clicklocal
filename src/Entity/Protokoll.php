@@ -22,6 +22,8 @@ class Protokoll
 {
     public const TYPE_SLIDE = 'slide';
 
+    public const TYPE_PAGE = 'seite';
+
     // Set by Doctrine through reflection, never in code
     // @phpstan-ignore property.unusedType
     private ?int $id = null;

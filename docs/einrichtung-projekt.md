@@ -332,6 +332,19 @@ Slides der Gemeinschaft (Weihnachtsmarkt, Sponsoren, Eigenwerbung) gehören kein
 - **Mail an das Mitglied** mit dem Ergebnis (und der Begründung) an alle Logins des Mitglieds. Eine Mail, die nicht rausgeht, macht die Entscheidung nicht rückgängig, sie wird nur geloggt.
 - **Mail an die Admins:** wenn ein Mitglied mit Prüfpflicht eine Slide abgibt oder ändert (Status „zur Prüfung“). Empfänger sind alle aktiven Benutzer, deren Rolle „Slides prüfen“ ansehen darf, plus die optionale Sammeladresse (`notify_address`). Höchstens eine Mail pro Mitglied und Stunde. Eine Zähler-Anzeige im Admin („X Slides warten“) gibt es noch nicht, die Liste zeigt die offenen oben.
 - **Protokoll (Migration `Version20261130180000`):** Jede Freigabe, Ablehnung und Sperre wird mit Slide (Titel als Kopie), Entscheidung, Benutzer, Zeitpunkt und Begründung festgehalten. Das Protokoll überlebt das Löschen einer Slide, wird aber mit dem Mitglied gelöscht (Fremdschlüssel mit `ON DELETE CASCADE`, im DDEV mit „Mitglied löschen“ geprüft). Es gibt keine Bearbeitung und kein Löschen im Admin.
-- **Nicht dabei:** Prüfung für Mitglieder-**Seiten** (#38), Zähler im Admin, Zeitsteuerung (#25).
+- **Nicht dabei:** Zähler im Admin, Zeitsteuerung (#25).
 
 **Geprüft (DDEV, 2026-11-30):** Liste, Formular und Protokoll im Admin-Browser, Entscheidungen per API (ohne Begründung abgelehnt, Ablehnen einer laufenden Slide abgelehnt, Entwurf nicht gefunden, nichts protokolliert bei Fehlern), Ergebnis-Mails im Mailpit, Löschen des Mitglieds entfernt Slides und Protokoll. **Nicht geprüft:** die Mail an die Admins beim Abgeben einer Slide als eingeloggtes Mitglied (nur im Test), Entscheiden über das Formular im Browser (Speichern-Knopf).
+
+## 21. Seiten prüfen (Issue #38)
+
+Gilt für Mitglieder mit gesetztem Haken „Prüfung erforderlich“. Dass diese nur Entwürfe speichern können, regelt seit Milestone 3 der Entzug des Rechts „live“ auf der eigenen Seite (siehe Abschnitt 9). **Machbarkeit geklärt:** Sulu blendet ohne „live“ den Knopf „Veröffentlichen“ aus, der Server lehnt das Veröffentlichen zusätzlich ab, und der Entzug gilt je Seite, nicht für die ganze Rolle.
+
+- **Neuer Menüpunkt „Seiten prüfen“** (Recht `wsc.schaufenster.seiten_pruefen`, Ansehen und Bearbeiten): Liste der Mitglieder, deren Entwurf von der Live-Seite abweicht, offene zuerst. Das Formular zeigt Mitglied, Status und die Adresse des Entwurfs im Seiten-Editor.
+- **Entscheidung:** „Veröffentlichen“ führt Sulus Übergang „publish“ aus. „Ablehnen“ verlangt eine Begründung, der Entwurf bleibt erhalten (die Arbeit des Mitglieds geht nicht verloren). Er steht in der Liste als „Abgelehnt, wartet auf Änderung“, bis das Mitglied erneut speichert, dann ist er wieder „Zu prüfen“.
+- **Mitglied informiert:** Mail mit Ergebnis und Begründung an die Benutzer des Mitglieds. Schlägt der Versand fehl, wird nur geloggt.
+- **Protokoll:** Jede Entscheidung steht im Protokoll (Objekt „Seite“), ohne neue Migration.
+- **Mail an die Admins** bei neuem Entwurf gab es schon (Abschnitt 9, höchstens eine pro Mitglied und Stunde). Der Zähler im Admin gehört zu #24.
+- **Recht von Hand vergeben:** Wie die anderen neuen Rechte bekommt es keine bestehende Rolle automatisch.
+
+**Geprüft (DDEV, 2026-11-30):** Liste, Detail, Ablehnen ohne Begründung (400), Ablehnen, Veröffentlichen (Entwurf wird live, Eintrag verschwindet aus der Liste), zweites Veröffentlichen abgelehnt, Mitglied ohne Prüfpflicht nicht gefunden, Mails in Mailpit, Protokolleinträge. **Nicht im Browser geprüft:** Klick im Formular „Seiten prüfen“ und die Ansicht als Mitglied mit Prüfpflicht.

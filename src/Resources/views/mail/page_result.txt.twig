@@ -1,0 +1,15 @@
+Hallo,
+
+{% if action == 'freigegeben' %}Die Änderungen an Ihrer Seite ({{ organisation }}) wurden geprüft und veröffentlicht. Sie sind jetzt auf der Website zu sehen.
+{% else %}Die Änderungen an Ihrer Seite ({{ organisation }}) wurden geprüft und noch nicht veröffentlicht. Auf der Website bleibt die bisherige Fassung stehen. Ihr Entwurf ist nicht verloren.
+{% endif %}
+
+{% if reason %}
+Begründung:
+{{ reason }}
+
+{% endif %}
+{% if action != 'freigegeben' %}Sie können den Entwurf ändern und erneut speichern, die Admins prüfen ihn dann noch einmal:
+{% else %}Ihre Seite ansehen:
+{% endif %}
+{{ link }}

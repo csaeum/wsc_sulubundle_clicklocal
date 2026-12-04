@@ -107,8 +107,14 @@
     "wsc_schaufenster.pruefung.reason": "Reason",
     "wsc_schaufenster.pruefung.valid": "Period",
     "wsc_schaufenster.protokoll.created": "Time",
-    "wsc_schaufenster.protokoll.object": "Slide",
+    "wsc_schaufenster.protokoll.object": "Object",
     "wsc_schaufenster.protokoll.action": "Decision",
     "wsc_schaufenster.protokoll.user": "By",
-    "wsc_schaufenster.protokoll.reason": "Reason"
+    "wsc_schaufenster.protokoll.reason": "Reason",
+    "wsc_schaufenster.seiten_pruefen": "Review pages",
+    "wsc_schaufenster.seiten_pruefen.page_link": "View draft",
+    "wsc_schaufenster.seiten_pruefen.page_link_info": "Open this address in the browser: the draft is in the page editor, the preview shows it.",
+    "wsc_schaufenster.seiten_pruefen.decision_info": "The member gets a mail with the result. A reason is required when rejecting, the draft is kept.",
+    "wsc_schaufenster.seiten_pruefen.publish": "Publish",
+    "wsc_schaufenster.seiten_pruefen.reject": "Reject (draft is kept, member changes it)"
 }
