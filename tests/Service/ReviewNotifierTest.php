@@ -41,7 +41,7 @@ final class ReviewNotifierTest extends TestCase
         $twig = $this->createStub(Environment::class);
         $twig->method('render')->willReturn('Text');
 
-        return new ReviewNotifier($connection, $mailer, $invitation, $router, $twig, new ArrayAdapter(), ['view' => 64], 'website', 'de', $extra);
+        return new ReviewNotifier($connection, $mailer, $invitation, $router, $twig, new ArrayAdapter(), new \Psr\Log\NullLogger(), ['view' => 64], 'website', 'de', $extra);
     }
 
     private function member(): Mitglied

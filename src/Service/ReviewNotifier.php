@@ -15,6 +15,7 @@ namespace WSC\SuluSchaufenster\Service;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
+use Psr\Log\LoggerInterface;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
@@ -46,6 +47,7 @@ class ReviewNotifier
         private readonly UrlGeneratorInterface $router,
         private readonly Environment $twig,
         private readonly CacheInterface $cache,
+        private readonly LoggerInterface $logger,
         private readonly array $permissions,
         private readonly string $webspaceKey,
         private readonly string $locale,
@@ -148,9 +150,16 @@ class ReviewNotifier
             $addresses[] = $this->notifyAddress;
         }
 
-        return \array_values(\array_unique(\array_filter(
-            \array_map('strval', $addresses),
-            static fn (string $address): bool => false !== \filter_var($address, \FILTER_VALIDATE_EMAIL),
-        )));
+        $valid = [];
+        foreach (\array_unique(\array_map('strval', $addresses)) as $address) {
+            if (false === \filter_var($address, \FILTER_VALIDATE_EMAIL)) {
+                $this->logger->warning('Review notification skipped an invalid address: ' . $address);
+
+                continue;
+            }
+            $valid[] = $address;
+        }
+
+        return $valid;
     }
 }

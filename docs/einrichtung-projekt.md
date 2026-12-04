@@ -360,3 +360,11 @@ Gilt für Mitglieder mit gesetztem Haken „Prüfung erforderlich“. Dass diese
 - **Nicht gebaut:** Wiederholung (z. B. jeden Samstag). Das Issue führt sie als offen, sie braucht eine eigene Entscheidung (Wochentage und Uhrzeiten je Slide, andere Abfrage).
 
 **Geprüft (DDEV, 2026-12-04):** Migration, Trockenlauf, Versand (eine Mail, Slide markiert), zweiter Lauf meldet nichts, Mail in Mailpit. Per Unit-Test: Zeitzonen-Umrechnung, abgelaufen/geplant, erneute Meldung nach neuem Enddatum, Mailfehler, Mitglied ohne Adresse, fehlender Absender. **Nicht geprüft:** Anzeige des Status-Texts im Browser als Mitglied, Cron auf All-Inkl.
+
+## 23. Zähler im Admin und Benachrichtigung (Issue #24)
+
+- **Zähler:** Die Menüpunkte „Slides prüfen“ und „Seiten prüfen“ zeigen die Zahl offener Fälle, z. B. „Slides prüfen (3)“. Gezählt werden Slides im Status `zur_pruefung` (Admin-Slides nicht) und aktive Mitglieder mit Prüfpflicht und offenem Seiten-Entwurf. Ist nichts offen, steht nur der Name. Die Zahl wird beim Laden des Admins gelesen, nach neuen Meldungen also erst nach einem Neuladen der Seite (kein Live-Update, dafür bräuchte es ein eigenes JS im Admin).
+- **Mail:** Schon vorhanden (Abschnitte 20 und 21): an alle aktiven Benutzer, deren Rolle „Slides prüfen“ bzw. „Mitglieder“ sehen darf, plus die optionale Sammeladresse (`wsc_sulu_schaufenster.notify_address`). Eine Mail je Mitglied und Stunde fasst mehrere Änderungen zusammen. Admins ohne gültige Adresse werden übersprungen und mit Warnung geloggt.
+- **Nicht gebaut:** eine gemeinsame Sammel-Mail über mehrere Mitglieder (die Drosselung gilt je Mitglied).
+
+**Geprüft (DDEV, 2026-12-04):** Zählabfragen gegen die Test-DB (Slides: 1 bei einer Testslide; Seiten: 0 ohne offenen Entwurf), Unit-Tests der Zählung. **Nicht geprüft:** Anzeige im Menü im Browser (die Admin-Sitzung war abgelaufen, das Passwort kenne ich nicht), Zähler „Seiten“ mit einem echten offenen Entwurf.

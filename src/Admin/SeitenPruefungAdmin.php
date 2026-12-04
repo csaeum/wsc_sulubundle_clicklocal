@@ -21,6 +21,8 @@ use Sulu\Bundle\AdminBundle\Admin\View\ViewBuilderFactoryInterface;
 use Sulu\Bundle\AdminBundle\Admin\View\ViewCollection;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
+use WSC\SuluSchaufenster\Service\OpenReviews;
 
 /**
  * "Seiten prüfen": the admin's review of member pages with a draft (issue #38): list with the open drafts first,
@@ -39,6 +41,8 @@ final class SeitenPruefungAdmin extends Admin
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
         private readonly SecurityCheckerInterface $securityChecker,
+        private readonly OpenReviews $openReviews,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -52,6 +56,11 @@ final class SeitenPruefungAdmin extends Admin
         $item->setPosition(39);
         $item->setIcon('su-check');
         $item->setView(self::LIST_VIEW);
+        // The label is shown as it is when no translation exists: the number of open items goes behind the name
+        $open = $this->openReviews->pages();
+        if ($open > 0) {
+            $item->setLabel($this->translator->trans('wsc_schaufenster.seiten_pruefen', [], 'admin') . ' (' . $open . ')');
+        }
         $navigationItemCollection->add($item);
     }
 
