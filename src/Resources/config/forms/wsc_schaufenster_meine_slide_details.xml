@@ -87,6 +87,12 @@
                 <info_text>wsc_schaufenster.slide.terms_info</info_text>
             </meta>
             <properties>
+                <property name="termsUrl" type="text_line" colspan="12" disabledCondition="true" visibleCondition="termsUrl">
+                    <meta>
+                        <title>wsc_schaufenster.slide.terms_url</title>
+                        <info_text>wsc_schaufenster.slide.terms_url_info</info_text>
+                    </meta>
+                </property>
                 <property name="rightsConfirmed" type="checkbox" colspan="12" mandatory="true">
                     <meta>
                         <title>wsc_schaufenster.slide.rights</title>

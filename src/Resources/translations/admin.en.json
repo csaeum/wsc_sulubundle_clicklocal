@@ -89,6 +89,8 @@
     "wsc_schaufenster.slide.rejection_reason": "Reason for the rejection",
     "wsc_schaufenster.slide.terms": "Rights to the picture",
     "wsc_schaufenster.slide.terms_info": "Without this confirmation the slide cannot be saved.",
+    "wsc_schaufenster.slide.terms_url": "Terms of use",
+    "wsc_schaufenster.slide.terms_url_info": "Please read before confirming: copy the address into your browser and open it.",
     "wsc_schaufenster.slide.rights": "I have the right to show this picture",
     "wsc_schaufenster.slide.people_shown": "People can be seen in the picture",
     "wsc_schaufenster.slide.people_consent": "The people shown agreed",

@@ -307,7 +307,8 @@ Im Formular „Meine Slides“ (Bearbeiten) gibt es das Vorschau-Feld von Sulu. 
 - **Bestätigung:** Im Slide-Formular bestätigt das Mitglied die Rechte am Bild und, falls Personen zu sehen sind, deren Einwilligung. Ohne Bestätigung speichert der Server nicht (Admin-Slides sind ausgenommen).
 - **Zeitpunkt:** `termsConfirmedAt` an der Slide (Migration `Version20261130100000`) wird bei jedem Speichern durch das Mitglied neu gesetzt. Vorhandene bestätigte Slides bekommen ihren letzten Änderungszeitpunkt.
 - **Erneut bestätigen:** Das Formular zeigt die Bestätigungen beim Öffnen immer **ungesetzt**. Damit ist jedes Speichern, auch ein Bildwechsel, eine neue Bestätigung. Nachteil: Auch eine reine Änderung des Zeitraums verlangt das Häkchen erneut. Die gespeicherte Antwort und ihr Zeitpunkt bleiben an der Slide.
-- **Text der Nutzungsbedingungen:** liegt nicht im Bundle. Das Projekt legt eine normale Seite an und lässt den Text juristisch prüfen. **Offen:** Der Link vom Formular auf diese Seite fehlt noch.
+- **Text der Nutzungsbedingungen:** liegt nicht im Bundle. Das Projekt legt eine normale Seite an (Beispieltext als Entwurf: `docs/nutzungsbedingungen-slides-entwurf.md` im Projekt) und lässt den Text juristisch prüfen.
+- **Adresse im Formular:** Der Parameter `wsc_sulu_schaufenster.terms_url` (im Projekt die Umgebungsvariable `WSC_SCHAUFENSTER_TERMS_URL`) nimmt die **vollständige Adresse** der Seite auf, z. B. `https://example.org/nutzungsbedingungen-slides`. Ist sie gesetzt, zeigt das Slide-Formular des Mitglieds über den Bestätigungen ein Feld „Nutzungsbedingungen“ mit dieser Adresse. **Grenze:** Das Sulu-Formular kann nur Text zeigen, keinen anklickbaren Link (dafür bräuchte das Bundle ein eigenes Admin-JS). Das Mitglied kopiert die Adresse in den Browser. Leer = kein Hinweis.
 
 ## 19. Admin-Slides (Issue #42)
 
