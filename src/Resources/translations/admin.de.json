@@ -89,6 +89,8 @@
     "wsc_schaufenster.slide.rejection_reason": "Grund der Ablehnung",
     "wsc_schaufenster.slide.terms": "Rechte am Bild",
     "wsc_schaufenster.slide.terms_info": "Ohne diese Bestätigung kann die Slide nicht gespeichert werden.",
+    "wsc_schaufenster.slide.terms_url": "Nutzungsbedingungen",
+    "wsc_schaufenster.slide.terms_url_info": "Bitte vor dem Bestätigen lesen: Die Adresse in den Browser kopieren und öffnen.",
     "wsc_schaufenster.slide.rights": "Ich habe die Rechte, dieses Bild zu zeigen",
     "wsc_schaufenster.slide.people_shown": "Auf dem Bild sind Personen zu sehen",
     "wsc_schaufenster.slide.people_consent": "Die abgebildeten Personen haben zugestimmt",

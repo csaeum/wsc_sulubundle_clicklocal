@@ -138,6 +138,15 @@ final class MemberSlidesTest extends TestCase
         self::assertFalse($service->delete($other, 1));
     }
 
+    public function testDetailCarriesTheAddressOfTheTermsWhenSet(): void
+    {
+        $owner = $this->member();
+        $slide = (new Slide($owner, 7))->apply('Sommerfest', 7, true, null, null, true, false, false);
+
+        self::assertSame('https://example.org/bedingungen', $this->service(termsUrl: 'https://example.org/bedingungen')->detail($owner, $slide)['termsUrl']);
+        self::assertNull($this->service()->detail($owner, $slide)['termsUrl']);
+    }
+
     private function member(): Mitglied
     {
         $mitglied = new Mitglied(new Account());
@@ -158,7 +167,7 @@ final class MemberSlidesTest extends TestCase
     /**
      * @param array<string, mixed>|null $media
      */
-    private function service(?Einstellungen $general = null, int $uploads = 0, int $onMonitor = 0, ?array $media = [], ?Slide $existing = null): MemberSlides
+    private function service(?Einstellungen $general = null, int $uploads = 0, int $onMonitor = 0, ?array $media = [], ?Slide $existing = null, string $termsUrl = ''): MemberSlides
     {
         $monitor = (new Monitor())->apply('Rathaus', 'rathaus', 5, Ausrichtung::Quer, 1920, 1080, null, true);
 
@@ -183,7 +192,7 @@ final class MemberSlidesTest extends TestCase
         $reader->method('describe')->willReturnCallback(fn (): ?array => null === $media ? null : $this->media);
         $reader->method('memberCollectionId')->willReturn(40);
 
-        return new MemberSlides($entityManager, $settings, new SlideQuota($settings, $counter), $counter, new SlideImageCheck(5), $reader);
+        return new MemberSlides($entityManager, $settings, new SlideQuota($settings, $counter), $counter, new SlideImageCheck(5), $reader, $termsUrl);
     }
 
     private function settingsEntityManager(?Einstellungen $general): EntityManagerInterface

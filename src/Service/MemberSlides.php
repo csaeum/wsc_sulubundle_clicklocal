@@ -47,6 +47,7 @@ class MemberSlides
         private readonly SlideCounter $counter,
         private readonly SlideImageCheck $imageCheck,
         private readonly SlideMediaReader $media,
+        private readonly string $termsUrl = '',
     ) {
     }
 
@@ -104,6 +105,8 @@ class MemberSlides
             'statusLabel' => $this->statusText($slide),
             'rejectionReason' => $slide->getRejectionReason(),
             'quotaInfo' => $this->quotaInfo($mitglied),
+            // Address of the page with the terms, shown above the confirmations (the admin form can show text, not a link)
+            'termsUrl' => '' === $this->termsUrl ? null : $this->termsUrl,
         ];
     }
 
