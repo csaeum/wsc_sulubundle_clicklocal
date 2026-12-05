@@ -28,14 +28,22 @@ use WSC\SuluSchaufenster\Admin\SlidePruefungAdmin;
 use WSC\SuluSchaufenster\Entity\Mitglied;
 
 /**
- * Tells the admins that a member who needs a review has saved a draft of the own page. The admins are all
- * enabled users whose role may see the members (the same right that opens the member list), so a new admin
- * needs no extra setting and no fixed address is stored. One mail per member and hour, however often the draft
- * is saved, and an extra address from the settings (parameter notify_address) gets a copy.
+ * Tells the admins that a member who needs a review has saved a draft of the own page or has handed in a slide.
+ * The admins are all enabled users whose role may see the members (pages) or review slides, so a new admin needs
+ * no extra setting and no fixed address is stored. An extra address from the settings (parameter notify_address)
+ * gets a copy.
+ *
+ * No mail storm: per kind (pages, slides) at most one mail every 15 minutes. What comes in during that time is
+ * remembered by name and goes out in one summary mail, sent by the command schaufenster:pruefungen:melden
+ * (cron job at the host). Without the cron job the summary stays out, the numbers in the admin menu still show it.
  */
 class ReviewNotifier
 {
-    private const THROTTLE_SECONDS = 3600;
+    private const WINDOW_SECONDS = 900;
+
+    private const KIND_PAGES = 'pages';
+
+    private const KIND_SLIDES = 'slides';
 
     /**
      * @param array<string, int> $permissions the bit values of Sulu's permission types
@@ -56,81 +64,129 @@ class ReviewNotifier
     }
 
     /**
-     * @return int number of addresses the mail went to, 0 when nothing was sent
+     * A member has saved a draft of the own page.
+     *
+     * @return int number of addresses the mail went to, 0 when nothing was sent now
      */
     public function notify(Mitglied $mitglied): int
     {
-        $sender = $this->invitation->senderAddress();
-        if ('' === $sender || null === $mitglied->getPageUuid()) {
+        if (null === $mitglied->getPageUuid()) {
             return 0;
         }
+        $name = $mitglied->getAccount()->getName();
+        $link = $this->adminLink() . '#/webspaces/' . $this->webspaceKey . '/pages/' . $this->locale . '/' . $mitglied->getPageUuid();
 
-        $recipients = $this->recipients();
-        if ([] === $recipients) {
-            return 0;
-        }
-
-        // The cache callback runs only for the first save in the hour, later saves find the stored value
-        $sent = 0;
-        $this->cache->get('wsc_schaufenster_review_' . $mitglied->getId(), function (ItemInterface $item) use ($mitglied, $sender, $recipients, &$sent): int {
-            $item->expiresAfter(self::THROTTLE_SECONDS);
-
-            $name = $mitglied->getAccount()->getName();
-            $link = $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL)
-                . '#/webspaces/' . $this->webspaceKey . '/pages/' . $this->locale . '/' . $mitglied->getPageUuid();
-
-            $this->mailer->send(
-                (new Email())
-                    ->from($sender)
-                    ->to(...$recipients)
-                    ->subject('Zu prüfen: Seite von ' . $name)
-                    ->text($this->twig->render('@WSCSuluSchaufenster/mail/review.txt.twig', ['organisation' => $name, 'link' => $link])),
-            );
-
-            $sent = \count($recipients);
-
-            return $sent;
-        });
-
-        return $sent;
+        return $this->announce(self::KIND_PAGES, MitgliedAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Seite von ' . $name, '@WSCSuluSchaufenster/mail/review.txt.twig', ['organisation' => $name, 'link' => $link]);
     }
 
     /**
-     * Tells the admins that a member who needs a review has handed in or changed a slide. The admins are the users
-     * whose role may review slides. One mail per member and hour, however many slides are handed in.
+     * A member has handed in or changed a slide.
      *
-     * @return int number of addresses the mail went to, 0 when nothing was sent
+     * @return int number of addresses the mail went to, 0 when nothing was sent now
      */
     public function notifySlides(Mitglied $mitglied): int
     {
+        $name = $mitglied->getAccount()->getName();
+
+        return $this->announce(self::KIND_SLIDES, SlidePruefungAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Slide von ' . $name, '@WSCSuluSchaufenster/mail/slide_review.txt.twig', [
+            'organisation' => $name,
+            'link' => $this->adminLink() . '#/slides-pruefen',
+        ]);
+    }
+
+    /**
+     * Sends the summary of what came in while a mail was held back. Called by the command, nothing is sent while
+     * the 15 minutes after the last mail run.
+     *
+     * @return array{pages: int, slides: int} number of members in the summary mail of each kind, 0 = none sent
+     */
+    public function sendSummaries(): array
+    {
+        return [
+            self::KIND_PAGES => $this->summary(self::KIND_PAGES, MitgliedAdmin::SECURITY_CONTEXT, 'Seiten', '#/seiten-pruefen'),
+            self::KIND_SLIDES => $this->summary(self::KIND_SLIDES, SlidePruefungAdmin::SECURITY_CONTEXT, 'Slides', '#/slides-pruefen'),
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $vars
+     */
+    private function announce(string $kind, string $context, string $name, string $subject, string $template, array $vars): int
+    {
         $sender = $this->invitation->senderAddress();
-        $recipients = $this->recipients(SlidePruefungAdmin::SECURITY_CONTEXT);
+        $recipients = $this->recipients($context);
         if ('' === $sender || [] === $recipients) {
             return 0;
         }
 
         $sent = 0;
-        $this->cache->get('wsc_schaufenster_slide_review_' . $mitglied->getId(), function (ItemInterface $item) use ($mitglied, $sender, $recipients, &$sent): int {
-            $item->expiresAfter(self::THROTTLE_SECONDS);
+        $this->cache->get('wsc_schaufenster_review_' . $kind, function (ItemInterface $item) use ($sender, $recipients, $subject, $template, $vars, &$sent): bool {
+            $item->expiresAfter(self::WINDOW_SECONDS);
+            $this->mailer->send((new Email())->from($sender)->to(...$recipients)->subject($subject)->text($this->twig->render($template, $vars)));
+            $sent = \count($recipients);
 
-            $name = $mitglied->getAccount()->getName();
+            return true;
+        });
+
+        if (0 === $sent) {
+            $this->hold($kind, $name);
+        }
+
+        return $sent;
+    }
+
+    private function summary(string $kind, string $context, string $what, string $anchor): int
+    {
+        $names = $this->held($kind);
+        $sender = $this->invitation->senderAddress();
+        $recipients = $this->recipients($context);
+        if ([] === $names || '' === $sender || [] === $recipients) {
+            return 0;
+        }
+
+        $sent = 0;
+        $this->cache->get('wsc_schaufenster_review_' . $kind, function (ItemInterface $item) use ($kind, $names, $sender, $recipients, $what, $anchor, &$sent): bool {
+            $item->expiresAfter(self::WINDOW_SECONDS);
             $this->mailer->send(
                 (new Email())
                     ->from($sender)
                     ->to(...$recipients)
-                    ->subject('Zu prüfen: Slide von ' . $name)
-                    ->text($this->twig->render('@WSCSuluSchaufenster/mail/slide_review.txt.twig', [
-                        'organisation' => $name,
-                        'link' => $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL) . '#/slides-pruefen',
-                    ])),
+                    ->subject('Zu prüfen: ' . $what . ' von ' . \count($names) . ' Mitgliedern')
+                    ->text($this->twig->render('@WSCSuluSchaufenster/mail/review_summary.txt.twig', ['what' => $what, 'names' => $names, 'link' => $this->adminLink() . $anchor])),
             );
+            $this->cache->delete('wsc_schaufenster_review_held_' . $kind);
+            $sent = \count($names);
 
-            $sent = \count($recipients);
-
-            return $sent;
+            return true;
         });
 
         return $sent;
+    }
+
+    private function hold(string $kind, string $name): void
+    {
+        $names = $this->held($kind);
+        if (!\in_array($name, $names, true)) {
+            $names[] = $name;
+            $this->cache->delete('wsc_schaufenster_review_held_' . $kind);
+            $this->cache->get('wsc_schaufenster_review_held_' . $kind, static fn (): array => $names);
+        }
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function held(string $kind): array
+    {
+        /** @var list<string> $names */
+        $names = $this->cache->get('wsc_schaufenster_review_held_' . $kind, static fn (): array => []);
+
+        return $names;
+    }
+
+    private function adminLink(): string
+    {
+        return $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL);
     }
 
     /**
