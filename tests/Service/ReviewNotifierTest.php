@@ -30,7 +30,7 @@ final class ReviewNotifierTest extends TestCase
     /**
      * @param list<string> $admins
      */
-    private function notifier(MailerInterface $mailer, array $admins, string $sender = 'info@example.org', string $extra = ''): ReviewNotifier
+    private function notifier(MailerInterface $mailer, array $admins, string $sender = 'info@example.org', string $extra = '', ?ArrayAdapter $cache = null, ?Environment $twig = null): ReviewNotifier
     {
         $connection = $this->createStub(Connection::class);
         $connection->method('fetchFirstColumn')->willReturn($admins);
@@ -38,16 +38,18 @@ final class ReviewNotifierTest extends TestCase
         $invitation->method('senderAddress')->willReturn($sender);
         $router = $this->createStub(UrlGeneratorInterface::class);
         $router->method('generate')->willReturn('https://example.org/admin');
-        $twig = $this->createStub(Environment::class);
-        $twig->method('render')->willReturn('Text');
+        if (null === $twig) {
+            $twig = $this->createStub(Environment::class);
+            $twig->method('render')->willReturn('Text');
+        }
 
-        return new ReviewNotifier($connection, $mailer, $invitation, $router, $twig, new ArrayAdapter(), new \Psr\Log\NullLogger(), ['view' => 64], 'website', 'de', $extra);
+        return new ReviewNotifier($connection, $mailer, $invitation, $router, $twig, $cache ?? new ArrayAdapter(), new \Psr\Log\NullLogger(), ['view' => 64], 'website', 'de', $extra);
     }
 
-    private function member(): Mitglied
+    private function member(string $name = 'Blumen Rosa'): Mitglied
     {
         $account = new Account();
-        $account->setName('Blumen Rosa');
+        $account->setName($name);
 
         return (new Mitglied($account))->setPageUuid('uuid-1');
     }
@@ -63,7 +65,7 @@ final class ReviewNotifierTest extends TestCase
         self::assertSame(3, $this->notifier($mailer, ['a@example.org', 'b@example.org', 'kaputt'], extra: 'team@example.org')->notify($this->member()));
     }
 
-    public function testSecondSaveInTheSameHourSendsNothing(): void
+    public function testSecondSaveInTheWindowSendsNothing(): void
     {
         $mailer = $this->createMock(MailerInterface::class);
         $mailer->expects(self::once())->method('send');
@@ -82,7 +84,7 @@ final class ReviewNotifierTest extends TestCase
         self::assertSame(0, $this->notifier($mailer, [])->notify($this->member()));
     }
 
-    public function testSlideNoticeGoesToTheAdminsAndOnlyOncePerHour(): void
+    public function testSlideNoticeGoesToTheAdminsAndOnlyOncePerWindow(): void
     {
         $mailer = $this->createMock(MailerInterface::class);
         $mailer->expects(self::once())->method('send')->willReturnCallback(static function (Email $mail): void {
@@ -102,5 +104,57 @@ final class ReviewNotifierTest extends TestCase
 
         self::assertSame(1, $notifier->notify($this->member()));
         self::assertSame(1, $notifier->notifySlides($this->member()));
+    }
+
+    public function testHeldNoticesGoOutInOneSummaryAfterTheWindow(): void
+    {
+        $subjects = [];
+        $mailer = $this->createStub(MailerInterface::class);
+        $mailer->method('send')->willReturnCallback(static function (Email $mail) use (&$subjects): void {
+            $subjects[] = (string) $mail->getSubject();
+        });
+        $cache = new ArrayAdapter();
+        $notifier = $this->notifier($mailer, ['a@example.org'], cache: $cache);
+
+        $notifier->notifySlides($this->member());
+        $notifier->notifySlides($this->member('Bäckerei Brot'));
+        $notifier->notifySlides($this->member('Café Kaffee'));
+        self::assertCount(1, $subjects, 'only the first one is mailed at once');
+
+        self::assertSame(['pages' => 0, 'slides' => 0], $notifier->sendSummaries(), 'nothing while the window runs');
+    }
+
+    public function testSummaryListsTheHeldMembers(): void
+    {
+        $mails = [];
+        $mailer = $this->createStub(MailerInterface::class);
+        $mailer->method('send')->willReturnCallback(static function (Email $mail) use (&$mails): void {
+            $mails[] = $mail;
+        });
+        $twig = $this->createStub(Environment::class);
+        $rendered = [];
+        $twig->method('render')->willReturnCallback(static function (string $template, array $vars) use (&$rendered): string {
+            $rendered[] = [$template, $vars];
+
+            return 'Text';
+        });
+        $cache = new ArrayAdapter();
+        $notifier = $this->notifier($mailer, ['a@example.org'], cache: $cache, twig: $twig);
+
+        $notifier->notifySlides($this->member());
+        $notifier->notifySlides($this->member('Bäckerei Brot'));
+        $notifier->notifySlides($this->member('Bäckerei Brot'));
+        $notifier->notifySlides($this->member('Café Kaffee'));
+        $cache->delete('wsc_schaufenster_review_slides');
+
+        self::assertSame(['pages' => 0, 'slides' => 2], $notifier->sendSummaries());
+        self::assertCount(2, $mails);
+        self::assertStringContainsString('2 Mitgliedern', (string) $mails[1]->getSubject());
+        $last = \end($rendered);
+        self::assertIsArray($last);
+        self::assertSame(['Bäckerei Brot', 'Café Kaffee'], $last[1]['names']);
+
+        $cache->delete('wsc_schaufenster_review_slides');
+        self::assertSame(['pages' => 0, 'slides' => 0], $notifier->sendSummaries(), 'the summary goes out once');
     }
 }
