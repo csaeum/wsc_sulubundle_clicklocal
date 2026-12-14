@@ -1,0 +1,72 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd">
+    <key>wsc_schaufenster_monitor_details</key>
+
+    <properties>
+        <property name="name" type="text_line" mandatory="true" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.monitor.name</title>
+            </meta>
+        </property>
+
+        <property name="identifier" type="text_line" mandatory="true" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.monitor.identifier</title>
+                <info_text>wsc_schaufenster.monitor.identifier_info</info_text>
+            </meta>
+        </property>
+
+        <property name="orientation" type="single_select" mandatory="true" colspan="4">
+            <meta>
+                <title>wsc_schaufenster.monitor.orientation</title>
+            </meta>
+            <params>
+                <param name="default_value" value="quer"/>
+                <param name="values" type="collection">
+                    <param name="quer"><meta><title>wsc_schaufenster.monitor.orientation_quer</title></meta></param>
+                    <param name="hoch"><meta><title>wsc_schaufenster.monitor.orientation_hoch</title></meta></param>
+                </param>
+            </params>
+        </property>
+
+        <property name="width" type="number" mandatory="true" colspan="4">
+            <meta>
+                <title>wsc_schaufenster.monitor.width</title>
+                <info_text>wsc_schaufenster.monitor.resolution_info</info_text>
+            </meta>
+        </property>
+
+        <property name="height" type="number" mandatory="true" colspan="4">
+            <meta>
+                <title>wsc_schaufenster.monitor.height</title>
+            </meta>
+        </property>
+
+        <property name="intervalSeconds" type="number" mandatory="true" colspan="4">
+            <meta>
+                <title>wsc_schaufenster.monitor.interval</title>
+                <info_text>wsc_schaufenster.monitor.interval_info</info_text>
+            </meta>
+        </property>
+
+        <property name="maxSlidesPerMember" type="number" colspan="4">
+            <meta>
+                <title>wsc_schaufenster.monitor.max_slides_per_member</title>
+                <info_text>wsc_schaufenster.monitor.max_slides_per_member_info</info_text>
+            </meta>
+        </property>
+
+        <property name="active" type="checkbox" colspan="4">
+            <meta>
+                <title>wsc_schaufenster.monitor.active</title>
+                <info_text>wsc_schaufenster.monitor.active_info</info_text>
+            </meta>
+            <params>
+                <param name="type" value="toggler"/>
+                <param name="default_value" value="true"/>
+            </params>
+        </property>
+    </properties>
+</form>

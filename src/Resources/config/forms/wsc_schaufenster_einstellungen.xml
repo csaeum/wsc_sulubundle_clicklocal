@@ -1,0 +1,59 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd">
+    <key>wsc_schaufenster_einstellungen</key>
+
+    <properties>
+        <section name="slides" colspan="12">
+            <meta>
+                <title>wsc_schaufenster.einstellungen.slides</title>
+                <info_text>wsc_schaufenster.einstellungen.slides_info</info_text>
+            </meta>
+            <properties>
+                <property name="maxSlides" type="number" colspan="6">
+                    <meta>
+                        <title>wsc_schaufenster.max_slides</title>
+                        <info_text>wsc_schaufenster.einstellungen.max_slides_info</info_text>
+                    </meta>
+                </property>
+                <property name="maxSlidesPerMonitor" type="number" colspan="6">
+                    <meta>
+                        <title>wsc_schaufenster.max_slides_per_monitor</title>
+                        <info_text>wsc_schaufenster.einstellungen.max_slides_per_monitor_info</info_text>
+                    </meta>
+                </property>
+                <property name="slideReviewRequired" type="checkbox" colspan="12">
+                    <meta>
+                        <title>wsc_schaufenster.einstellungen.slide_review</title>
+                        <info_text>wsc_schaufenster.einstellungen.slide_review_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="type" value="toggler"/>
+                        <param name="default_value" value="false"/>
+                    </params>
+                </property>
+            </properties>
+        </section>
+
+        <section name="formulare" colspan="12">
+            <meta>
+                <title>wsc_schaufenster.einstellungen.formulare</title>
+            </meta>
+            <properties>
+                <property name="entryRetentionDays" type="number" colspan="6">
+                    <meta>
+                        <title>wsc_schaufenster.einstellungen.retention</title>
+                        <info_text>wsc_schaufenster.einstellungen.retention_info</info_text>
+                    </meta>
+                </property>
+                <property name="formMinSeconds" type="number" colspan="6">
+                    <meta>
+                        <title>wsc_schaufenster.einstellungen.min_seconds</title>
+                        <info_text>wsc_schaufenster.einstellungen.min_seconds_info</info_text>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

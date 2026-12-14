@@ -1,0 +1,11 @@
+{# Invitation of a new member: plain text on purpose, so it is not blocked as HTML mail #}
+Guten Tag {{ user.contact.firstName|default('') }} {{ user.contact.lastName|default('') }},
+
+für "{{ organisation }}" wurde ein Zugang zur Verwaltung Ihrer Seite angelegt.
+
+Mit diesem Link legen Sie Ihr Passwort fest und melden sich an:
+{{ link }}
+
+Ihr Benutzername ist diese E-Mail-Adresse. Der Link ist begrenzt gültig. Ist er abgelaufen, können Sie auf der Anmeldeseite über "Passwort vergessen" einen neuen anfordern.
+
+Wenn Sie diese Nachricht nicht erwartet haben, können Sie sie ignorieren.

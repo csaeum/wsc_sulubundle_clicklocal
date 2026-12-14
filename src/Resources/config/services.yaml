@@ -1,0 +1,176 @@
+parameters:
+    # Key of the root category whose children are the industries a member may choose from
+    wsc_sulu_schaufenster.category_root_key: 'branchen'
+    # Provisioning of a new member: where the pages and the media folders go (set per installation)
+    wsc_sulu_schaufenster.webspace_key: 'website'
+    wsc_sulu_schaufenster.members_parent_page_uuid: ''
+    # Language of the member pages in the reduced admin
+    wsc_sulu_schaufenster.page_locale: 'de'
+    wsc_sulu_schaufenster.members_url_prefix: '/mitglieder'
+    wsc_sulu_schaufenster.member_page_template: 'schaufenster_mitglied_a'
+    wsc_sulu_schaufenster.members_collection_key: 'mitgliederdaten'
+    # How long the invitation link works (ISO 8601 interval)
+    wsc_sulu_schaufenster.invitation_validity: 'P14D'
+    # Sender of the invitation mail, empty = the sender Sulu uses for "forgot password" (set per installation)
+    wsc_sulu_schaufenster.notify_address: ''
+    wsc_sulu_schaufenster.mail_sender: ''
+    # Installation defaults, used when the general settings in the admin (Settings → Schaufenster) leave a value empty.
+    # Entries of the member contact forms are deleted by the command schaufenster:anfragen:aufraeumen after this many days (0 = never)
+    wsc_sulu_schaufenster.entry_retention_days: 0
+    # A form submitted sooner than this many seconds after it was built is refused as spam (0 = off)
+    wsc_sulu_schaufenster.form_min_seconds: 3
+    # Biggest file for a slide picture, in megabytes (0 = no limit)
+    wsc_sulu_schaufenster.slide_max_file_size_mb: 5
+    # Full address of the page with the terms of use for slide pictures, shown in the slide form of a member (empty = no hint)
+    wsc_sulu_schaufenster.terms_url: ''
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    _instanceof:
+        WSC\SuluSchaufenster\Service\MemberDataRemoverInterface:
+            tags: ['wsc_sulu_schaufenster.member_data_remover']
+
+    WSC\SuluSchaufenster\:
+        resource: '../../*'
+        exclude: '../../{DependencyInjection,Dto,Entity,Migrations,Playlist/Playlist.php,Playlist/PlaylistItem.php,Resources,WSCSuluSchaufensterBundle.php}'
+
+    WSC\SuluSchaufenster\Controller\:
+        resource: '../../Controller'
+        public: true
+        tags: ['controller.service_arguments']
+
+    WSC\SuluSchaufenster\Form\FormTimeCheck:
+        arguments:
+            $secret: '%kernel.secret%'
+
+    WSC\SuluSchaufenster\Service\GeneralSettings:
+        arguments:
+            $defaultRetentionDays: '%wsc_sulu_schaufenster.entry_retention_days%'
+            $defaultMinSeconds: '%wsc_sulu_schaufenster.form_min_seconds%'
+
+    WSC\SuluSchaufenster\Service\SlideshowPage:
+        arguments:
+            $mediaManager: '@sulu_media.media_manager'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+
+    WSC\SuluSchaufenster\Service\SlidePreview:
+        arguments:
+            $mediaManager: '@sulu_media.media_manager'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+
+    WSC\SuluSchaufenster\Preview\SlidePreviewProvider:
+        tags:
+            - { name: 'sulu_preview.object_provider', provider-key: 'wsc_schaufenster_meine_slides' }
+
+    WSC\SuluSchaufenster\Service\SlideImageCheck:
+        arguments:
+            $maxFileSizeMegabytes: '%wsc_sulu_schaufenster.slide_max_file_size_mb%'
+
+    WSC\SuluSchaufenster\Service\MemberCollectionResolver:
+        arguments:
+            $permissions: '%sulu_security.permissions%'
+
+    WSC\SuluSchaufenster\Service\OrganisationProfile:
+        arguments:
+            $categoryRootKey: '%wsc_sulu_schaufenster.category_root_key%'
+
+    WSC\SuluSchaufenster\EventListener\MemberCategoryScopeListener:
+        arguments:
+            $rootKey: '%wsc_sulu_schaufenster.category_root_key%'
+
+    WSC\SuluSchaufenster\Service\MitgliedProvisioner:
+        arguments:
+            $collectionManager: '@sulu_media.collection_manager'
+            $accessControlManager: '@sulu_security.access_control_manager'
+            $userManager: '@sulu_security.user_manager'
+            $permissions: '%sulu_security.permissions%'
+            $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
+            $parentPageUuid: '%wsc_sulu_schaufenster.members_parent_page_uuid%'
+            $pageTemplate: '%wsc_sulu_schaufenster.member_page_template%'
+            $collectionKey: '%wsc_sulu_schaufenster.members_collection_key%'
+
+    WSC\SuluSchaufenster\Service\MemberInvitation:
+        arguments:
+            $tokenGenerator: '@sulu_security.token_generator'
+            $secret: '%kernel.secret%'
+            $sender: '%sulu_security.reset_password.mail.sender%'
+            $validity: '%wsc_sulu_schaufenster.invitation_validity%'
+            $fallbackSender: '%wsc_sulu_schaufenster.mail_sender%'
+
+    WSC\SuluSchaufenster\Admin\MeineSeiteAdmin:
+        arguments:
+            $contentViewBuilderFactory: '@sulu_content.content_view_builder_factory'
+            $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+
+    WSC\SuluSchaufenster\EventListener\MemberPageGuardListener:
+        arguments:
+            $pages: '@sulu_page.page_repository'
+            $contentManager: '@sulu_content.content_manager'
+
+    WSC\SuluSchaufenster\Service\MemberImporter:
+        arguments:
+            $userManager: '@sulu_security.user_manager'
+            $categoryRootKey: '%wsc_sulu_schaufenster.category_root_key%'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+
+    WSC\SuluSchaufenster\Service\MemberContactForm:
+        arguments:
+            $formManager: '@sulu_form.manager.form'
+
+    WSC\SuluSchaufenster\Service\MemberTeardown:
+        arguments:
+            $pages: '@sulu_page.page_repository'
+            $mediaManager: '@sulu_media.media_manager'
+            $collectionManager: '@sulu_media.collection_manager'
+            $permissions: '%sulu_security.permissions%'
+            $removers: !tagged_iterator wsc_sulu_schaufenster.member_data_remover
+            $trashManager: '@?sulu_trash.trash_manager'
+
+    WSC\SuluSchaufenster\Service\MemberPageTitleSync:
+        arguments:
+            $pages: '@sulu_page.page_repository'
+            $contentManager: '@sulu_content.content_manager'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+
+    WSC\SuluSchaufenster\Service\MemberPageUrl:
+        arguments:
+            $routeRepository: '@sulu_route.route_repository'
+            $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
+            $urlPrefix: '%wsc_sulu_schaufenster.members_url_prefix%'
+
+    WSC\SuluSchaufenster\Service\MemberPageAccess:
+        arguments:
+            $accessControlManager: '@sulu_security.access_control_manager'
+            $permissions: '%sulu_security.permissions%'
+
+    WSC\SuluSchaufenster\Service\MemberPause:
+        arguments:
+            $pages: '@sulu_page.page_repository'
+            $contentManager: '@sulu_content.content_manager'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+
+    WSC\SuluSchaufenster\Service\MemberSlides:
+        arguments:
+            $termsUrl: '%wsc_sulu_schaufenster.terms_url%'
+
+    WSC\SuluSchaufenster\Service\ReviewNotifier:
+        arguments:
+            $cache: '@cache.app'
+            $permissions: '%sulu_security.permissions%'
+            $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+            $notifyAddress: '%wsc_sulu_schaufenster.notify_address%'
+
+    WSC\SuluSchaufenster\Service\PageReview:
+        arguments:
+            $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
+            $locale: '%wsc_sulu_schaufenster.page_locale%'
+
+    WSC\SuluSchaufenster\Service\ReviewPending:
+        arguments:
+            $locale: '%wsc_sulu_schaufenster.page_locale%'

@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd">
+    <key>wsc_schaufenster_seiten_pruefung_details</key>
+
+    <properties>
+        <property name="organisation" type="text_line" colspan="6" disabledCondition="true">
+            <meta>
+                <title>wsc_schaufenster.pruefung.organisation</title>
+            </meta>
+        </property>
+
+        <property name="statusLabel" type="text_line" colspan="6" disabledCondition="true">
+            <meta>
+                <title>wsc_schaufenster.slide.status</title>
+            </meta>
+        </property>
+
+        <property name="pageLink" type="text_line" colspan="12" disabledCondition="true">
+            <meta>
+                <title>wsc_schaufenster.seiten_pruefen.page_link</title>
+                <info_text>wsc_schaufenster.seiten_pruefen.page_link_info</info_text>
+            </meta>
+        </property>
+
+        <section name="decisionSection" colspan="12">
+            <meta>
+                <title>wsc_schaufenster.pruefung.decision</title>
+                <info_text>wsc_schaufenster.seiten_pruefen.decision_info</info_text>
+            </meta>
+            <properties>
+                <property name="decision" type="single_select" colspan="12">
+                    <meta>
+                        <title>wsc_schaufenster.pruefung.decision</title>
+                    </meta>
+                    <params>
+                        <param name="values" type="collection">
+                            <param name="veroeffentlichen"><meta><title>wsc_schaufenster.seiten_pruefen.publish</title></meta></param>
+                            <param name="ablehnen"><meta><title>wsc_schaufenster.seiten_pruefen.reject</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="reason" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_schaufenster.pruefung.reason</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

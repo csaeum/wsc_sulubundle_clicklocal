@@ -1,0 +1,16 @@
+Hallo,
+
+{% if action == 'freigegeben' %}Ihre Slide „{{ title }}“ ({{ organisation }}) wurde geprüft und freigegeben. Sie läuft jetzt auf den gewählten Monitoren.
+{% elseif action == 'abgelehnt' %}Ihre Slide „{{ title }}“ ({{ organisation }}) wurde nach der Prüfung abgelehnt und läuft nicht auf den Monitoren.
+{% else %}Ihre Slide „{{ title }}“ ({{ organisation }}) wurde gesperrt und läuft nicht mehr auf den Monitoren.
+{% endif %}
+
+{% if reason %}
+Begründung:
+{{ reason }}
+
+{% endif %}
+{% if action != 'freigegeben' %}Sie können die Slide ändern und erneut zur Prüfung geben:
+{% else %}Ihre Slide ansehen:
+{% endif %}
+{{ link }}

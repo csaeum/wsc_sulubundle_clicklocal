@@ -1,0 +1,70 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd">
+    <key>wsc_schaufenster_mitglied_details</key>
+
+    <properties>
+        <property name="account" type="single_account_selection" mandatory="true" disabledCondition="id != null">
+            <meta>
+                <title>wsc_schaufenster.organisation</title>
+                <info_text>wsc_schaufenster.organisation_info</info_text>
+            </meta>
+        </property>
+
+        <section name="contact" visibleCondition="id == null" colspan="12">
+            <meta>
+                <title>wsc_schaufenster.contact_person</title>
+                <info_text>wsc_schaufenster.contact_person_info</info_text>
+            </meta>
+            <properties>
+                <property name="contactFirstName" type="text_line" colspan="6">
+                    <meta><title>wsc_schaufenster.contact_first_name</title></meta>
+                </property>
+                <property name="contactLastName" type="text_line" colspan="6">
+                    <meta><title>wsc_schaufenster.contact_last_name</title></meta>
+                </property>
+                <property name="contactEmail" type="email" colspan="12">
+                    <meta><title>wsc_schaufenster.contact_email</title></meta>
+                </property>
+            </properties>
+        </section>
+
+        <property name="status" type="single_select" mandatory="true" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.status</title>
+            </meta>
+            <params>
+                <param name="default_value" value="aktiv"/>
+                <param name="values" type="collection">
+                    <param name="aktiv"><meta><title>wsc_schaufenster.status_aktiv</title></meta></param>
+                    <param name="pausiert"><meta><title>wsc_schaufenster.status_pausiert</title></meta></param>
+                </param>
+            </params>
+        </property>
+
+        <property name="reviewRequired" type="checkbox" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.review_required</title>
+                <info_text>wsc_schaufenster.review_required_info</info_text>
+            </meta>
+            <params>
+                <param name="type" value="toggler"/>
+            </params>
+        </property>
+
+        <property name="maxSlides" type="number" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.max_slides</title>
+                <info_text>wsc_schaufenster.max_slides_info</info_text>
+            </meta>
+        </property>
+
+        <property name="maxSlidesPerMonitor" type="number" colspan="6">
+            <meta>
+                <title>wsc_schaufenster.max_slides_per_monitor</title>
+                <info_text>wsc_schaufenster.max_slides_per_monitor_info</info_text>
+            </meta>
+        </property>
+    </properties>
+</form>

@@ -1,0 +1,115 @@
+{# Full-screen slideshow of a monitor. Plain HTML and a small script, no framework: the screen is a Raspberry Pi 3 with a browser.
+   - two picture elements, the next picture is loaded while the current one is shown
+   - only a fade of the opacity (cheap for the graphics chip), no other effects
+   - after one run the page is loaded again, but only when the server answers: with no network the show goes on #}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ name }}</title>
+    <style>
+        html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .4s linear; }
+        .slide.on { opacity: 1; }
+        .frame { position: absolute; top: 50%; left: 50%; max-width: 92%; max-height: 80%; transform: translate(-50%, -50%); background: #111; outline: 2px solid #444; }
+        .frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        .hints { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 16px; list-style: none; background: #7c2d12; color: #fff; font: 14px/1.4 sans-serif; }
+        .caption { position: absolute; top: 8px; left: 0; right: 0; text-align: center; color: #bbb; font: 13px/1.4 sans-serif; }
+        .fallback { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #fff; font: 600 4vw/1.2 sans-serif; text-align: center; }
+    </style>
+</head>
+<body data-slides="{{ slides|json_encode|e('html_attr') }}" data-interval="{{ intervalSeconds }}" data-reload="{{ reloadAfterSeconds }}">
+{# Sulu's preview panel cuts out the block "content" (between the two markers) and later puts in only a new version of it #}
+{% if preview|default(false) %}<!-- CONTENT-REPLACER -->{% endif %}{% block content %}
+{% if preview|default(false) %}
+    {# Preview in the slide form: the picture in the proportions of the monitor, no show, no reload #}
+    <div class="caption">{{ name }} ({{ frame.width }} × {{ frame.height }}): {{ title }}</div>
+    {% if slides is not empty %}
+        <div class="frame" style="aspect-ratio: {{ frame.width }} / {{ frame.height }}; {% if frame.height > frame.width %}height: 80%;{% else %}width: 92%;{% endif %}"><img src="{{ slides[0].url }}" alt="{{ slides[0].title }}"></div>
+    {% endif %}
+    {% if hints|default([]) is not empty %}
+        <ul class="hints" role="alert">{% for hint in hints %}<li>{{ hint }}</li>{% endfor %}</ul>
+    {% endif %}
+{% elseif slides is empty %}
+    <div class="fallback">{{ name }}</div>
+{% else %}
+    <img class="slide" id="a" alt="">
+    <img class="slide" id="b" alt="">
+{% endif %}
+{% endblock %}{% if preview|default(false) %}<!-- CONTENT-REPLACER -->{% endif %}
+{% if not preview|default(false) %}
+<script>
+(function () {
+    var body = document.body;
+    var slides = JSON.parse(body.getAttribute('data-slides') || '[]');
+    var interval = parseInt(body.getAttribute('data-interval'), 10) * 1000;
+    var reloadAfter = parseInt(body.getAttribute('data-reload'), 10) * 1000;
+    var started = Date.now();
+
+    // Load the page again, but only when the server answers; otherwise try again in 30 seconds and keep showing
+    function reloadWhenOnline() {
+        fetch(location.href, {method: 'HEAD', cache: 'no-store'}).then(function (r) {
+            if (r.ok) { location.reload(); } else { started = Date.now() - reloadAfter + 30000; }
+        }).catch(function () { started = Date.now() - reloadAfter + 30000; });
+    }
+
+    if (slides.length === 0) {
+        setTimeout(reloadWhenOnline, reloadAfter);
+        return;
+    }
+
+    var views = [document.getElementById('a'), document.getElementById('b')];
+    var current = 0;   // index in slides
+    var front = 0;     // which element is shown
+    var failures = 0;
+
+    function load(element, index) {
+        element.onerror = function () { element.setAttribute('data-failed', '1'); };
+        element.removeAttribute('data-failed');
+        element.alt = slides[index].title;
+        element.src = slides[index].url;
+    }
+
+    function next() {
+        return (current + 1) % slides.length;
+    }
+
+    function show() {
+        var shown = views[front];
+        if (shown.getAttribute('data-failed') === '1' && slides.length > 1) {
+            // This picture did not load: skip it at once, give up after one round of failures
+            failures += 1;
+            if (failures > slides.length) { setTimeout(reloadWhenOnline, 30000); return; }
+        } else {
+            failures = 0;
+        }
+        shown.className = 'slide on';
+        views[1 - front].className = 'slide';
+        // Prepare the next picture in the hidden element
+        var upcoming = next();
+        load(views[1 - front], upcoming);
+        setTimeout(advance, shown.getAttribute('data-failed') === '1' ? 0 : interval);
+    }
+
+    function advance() {
+        if (Date.now() - started >= reloadAfter) { reloadWhenOnline(); }
+        current = next();
+        front = 1 - front;
+        show();
+    }
+
+    load(views[front], current);
+    if (slides.length === 1) {
+        // One picture only: show it and wait for the next load of the page
+        views[front].className = 'slide on';
+        setTimeout(reloadWhenOnline, reloadAfter);
+        return;
+    }
+    show();
+}());
+</script>
+{% endif %}
+</body>
+</html>
