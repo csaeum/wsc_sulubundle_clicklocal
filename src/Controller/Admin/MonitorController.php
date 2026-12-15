@@ -24,9 +24,11 @@ use Sulu\Component\Rest\RestHelperInterface;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use WSC\SuluSchaufenster\Admin\MonitorAdmin;
 use WSC\SuluSchaufenster\Dto\MonitorPayload;
 use WSC\SuluSchaufenster\Entity\Monitor;
+use WSC\SuluSchaufenster\Service\MonitorStatus;
 
 /**
  * Admin API of the monitor list and form. Only for users with the security context of MonitorAdmin.
@@ -39,6 +41,8 @@ final class MonitorController extends AbstractRestController implements SecuredC
         private readonly RestHelperInterface $restHelper,
         private readonly FieldDescriptorFactoryInterface $fieldDescriptorFactory,
         private readonly DoctrineListBuilderFactoryInterface $listBuilderFactory,
+        private readonly MonitorStatus $status,
+        private readonly TranslatorInterface $translator,
     ) {
         parent::__construct($viewHandler);
     }
@@ -50,7 +54,7 @@ final class MonitorController extends AbstractRestController implements SecuredC
         $this->restHelper->initializeListBuilder($listBuilder, $fieldDescriptors ?? []);
 
         return $this->handleView($this->view(new PaginatedRepresentation(
-            $this->withOrientationValue($listBuilder->execute()),
+            $this->withStatus($this->withOrientationValue($listBuilder->execute())),
             Monitor::RESOURCE_KEY,
             (int) $listBuilder->getCurrentPage(),
             (int) $listBuilder->getLimit(),
@@ -153,6 +157,41 @@ final class MonitorController extends AbstractRestController implements SecuredC
     }
 
     /**
+     * Adds the text of the column "Status": online, offline since X, never seen or paused. It is worked out from the
+     * monitors themselves, because the columns "active" and "last seen" may be hidden in the list.
+     *
+     * @param array<int, array<string, mixed>> $rows
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function withStatus(array $rows): array
+    {
+        $ids = \array_values(\array_filter(\array_map(static fn (array $row): mixed => $row['id'] ?? null, $rows)));
+        $monitors = [];
+        foreach ($this->entityManager->getRepository(Monitor::class)->findBy(['id' => $ids]) as $monitor) {
+            $monitors[$monitor->getId()] = $monitor;
+        }
+
+        $now = new \DateTimeImmutable();
+        foreach ($rows as &$row) {
+            $monitor = $monitors[$row['id'] ?? 0] ?? null;
+            $row['status'] = null === $monitor ? '' : $this->statusText($monitor, $now);
+        }
+
+        return $rows;
+    }
+
+    private function statusText(Monitor $monitor, \DateTimeImmutable $now): string
+    {
+        $status = $this->status->of($monitor->getLastSeenAt(), $monitor->isActive(), $now);
+        if (MonitorStatus::OFFLINE === $status['state']) {
+            return $this->translator->trans('wsc_schaufenster.monitor.status_offline', ['%time%' => $this->status->duration((int) $status['offlineSeconds'])], 'admin');
+        }
+
+        return $this->translator->trans('wsc_schaufenster.monitor.status_' . $status['state'], [], 'admin');
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function toArray(Monitor $monitor): array
@@ -168,6 +207,7 @@ final class MonitorController extends AbstractRestController implements SecuredC
             'maxSlidesPerMember' => $monitor->getMaxSlidesPerMember(),
             'active' => $monitor->isActive(),
             'lastSeenAt' => $monitor->getLastSeenAt()?->format(\DATE_ATOM),
+            'status' => $this->statusText($monitor, new \DateTimeImmutable()),
             'recommendedSize' => $monitor->recommendedSize(),
             'minimumSize' => $monitor->minimumSize(),
         ];

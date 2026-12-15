@@ -5,6 +5,7 @@
 
 ## Aktueller Stand — 2026-12-15
 
+**Monitor-Status (#39):** Spalte „Status“ in der Monitor-Liste (`Service/MonitorStatus`: online, offline seit X nach 35 Min. ohne Abruf, noch nie gemeldet, pausiert), im Projekt-Admin geprüft. Nach dem Einbinden neben `bin/console` auch `bin/adminconsole cache:clear` ausführen, sonst zeigt die Spalte Übersetzungsschlüssel.
 **Umzug (2026-12-14):** Das Repo liegt jetzt auf der neuen Forgejo-Instanz (`Sulu-Bundles/wsc_sulubundle_schaufenster`) mit frischer
 Historie. Am 2026-12-15 wurde die alte Historie samt 19 Tags (`v2026-11-1` bis `v2026-11-20`) per Merge (`--allow-unrelated-histories`) wieder angeschlossen, alte PRs und Issues bleiben auf der alten Instanz. Push-Mirror nach GitHub und Dependabot alerts richtet Christian ein. Dieses Repo hatte keine eigenen
 Issues: Die Issues (#9, #10, #11, #20, #24, #25, #34, #39 bis #42 und weitere) gehören zum Projekt-Repo `Komplett-Projekte/SuluProjekt_Schaufenster`
