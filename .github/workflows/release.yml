@@ -3,10 +3,19 @@ name: Release-Checks
 
 # Second check stage: runs on GitHub only for release tags (vYYYY-MM-X) to save
 # Actions minutes. Everyday CI runs on Forgejo (.forgejo/workflows/ci.yml).
+# The push mirror transfers code and tags only, no releases: the job release builds the
+# package with git archive and creates the GitHub release.
 
 "on":
   push:
-    tags: ["v*"]
+    tags: ['v[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9]*']
+  # Manual run: creates the GitHub release for an existing tag
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag (vYYYY-MM-X)'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -34,4 +43,46 @@ jobs:
 
       - name: Analyze
         uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370  # v4.39.1
+
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the tag format
+        run: |
+          echo "${TAG}" | grep -E '^v[0-9]{4}-(0[1-9]|1[0-2])-[1-9][0-9]*$' \
+            || { echo "Tag ${TAG} does not match vYYYY-MM-X"; exit 1; }
+
+      - name: Checkout with full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
+          fetch-depth: 0
+
+      - name: Build the package and the release notes
+        run: |
+          ZIP="${GITHUB_REPOSITORY##*/}-${TAG}.zip"
+          git archive --format=zip --prefix="${GITHUB_REPOSITORY##*/}/" -o "${ZIP}" "${TAG}"
+          unzip -l "${ZIP}"
+          NOTES="Composer package (git archive of the tag). Installation and version constraints: see README.md."
+          if [ -f CHANGELOG.md ]; then
+            SECTION=$(awk -v t="${TAG}" '/^## /{p=index($0,t)>0} p' CHANGELOG.md)
+            [ -n "${SECTION}" ] && NOTES="${SECTION}"
+          fi
+          printf '%s\n' "${NOTES}" > "${RUNNER_TEMP}/notes.md"
+          echo "ZIP=${ZIP}" >> "${GITHUB_ENV}"
+
+      - name: Create or update the GitHub release and attach the package (idempotent)
+        run: |
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release edit "${TAG}" --title "${TAG}" --notes-file "${RUNNER_TEMP}/notes.md"
+            gh release upload "${TAG}" "${ZIP}" --clobber
+          else
+            gh release create "${TAG}" "${ZIP}" --title "${TAG}" --notes-file "${RUNNER_TEMP}/notes.md" --verify-tag
+          fi
 # release.yml - WSC Sulu Schaufenster Bundle - END
