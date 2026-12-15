@@ -190,6 +190,17 @@ class ReviewNotifier
     }
 
     /**
+     * The addresses of the admins who may see the area of the given security context (plus the extra address from
+     * the configuration), for mails of other services.
+     *
+     * @return list<string>
+     */
+    public function adminAddresses(string $context): array
+    {
+        return $this->recipients($context);
+    }
+
+    /**
      * @return list<string>
      */
     private function recipients(string $context = MitgliedAdmin::SECURITY_CONTEXT): array
