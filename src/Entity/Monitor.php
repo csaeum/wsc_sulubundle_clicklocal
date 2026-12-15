@@ -48,6 +48,8 @@ class Monitor
 
     private ?\DateTimeImmutable $lastSeenAt = null;
 
+    private ?\DateTimeImmutable $outageNotifiedAt = null;
+
     private \DateTimeImmutable $createdAt;
 
     private \DateTimeImmutable $updatedAt;
@@ -110,6 +112,14 @@ class Monitor
         return $this->lastSeenAt;
     }
 
+    /**
+     * When the admins were told that this monitor is offline. Null = not told (or the monitor is back).
+     */
+    public function getOutageNotifiedAt(): ?\DateTimeImmutable
+    {
+        return $this->outageNotifiedAt;
+    }
+
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
@@ -138,6 +148,15 @@ class Monitor
     public function seen(\DateTimeImmutable $at): static
     {
         $this->lastSeenAt = $at;
+        // A monitor that asks for its page is back: the next outage is announced again
+        $this->outageNotifiedAt = null;
+
+        return $this;
+    }
+
+    public function markOutageNotified(\DateTimeImmutable $at): static
+    {
+        $this->outageNotifiedAt = $at;
 
         return $this;
     }

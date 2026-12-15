@@ -21,6 +21,7 @@
         <field name="maxSlidesPerMember" column="max_slides_per_member" type="integer" nullable="true"/>
         <field name="active" column="active" type="boolean"/>
         <field name="lastSeenAt" column="last_seen_at" type="datetime_immutable" nullable="true"/>
+        <field name="outageNotifiedAt" column="outage_notified_at" type="datetime_immutable" nullable="true"/>
         <field name="createdAt" column="created_at" type="datetime_immutable"/>
         <field name="updatedAt" column="updated_at" type="datetime_immutable"/>
     </entity>

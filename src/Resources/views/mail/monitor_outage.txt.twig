@@ -1,0 +1,12 @@
+Hallo,
+
+diese Monitore haben sich seit mehr als 35 Minuten nicht mehr gemeldet und gelten als offline:
+
+{% for monitor in monitors %}
+- {{ monitor.name }}: offline seit {{ monitor.duration }} (zuletzt gesehen am {{ monitor.since }} Uhr)
+{% endfor %}
+
+Mögliche Gründe: Monitor ausgeschaltet, kein Netz, Browser abgestürzt. Die Meldung kommt pro Ausfall nur einmal; sobald sich ein Monitor wieder meldet, wird ein neuer Ausfall wieder gemeldet.
+
+Monitore im Admin:
+{{ link }}

@@ -29,6 +29,18 @@ final class MonitorTest extends TestCase
         self::assertNull($monitor->getMaxSlidesPerMember());
     }
 
+    public function testTheOutageNoticeIsClearedWhenTheMonitorIsSeenAgain(): void
+    {
+        $monitor = new Monitor();
+        self::assertNull($monitor->getOutageNotifiedAt());
+
+        $monitor->markOutageNotified(new \DateTimeImmutable('2026-12-15 12:00:00'));
+        self::assertNotNull($monitor->getOutageNotifiedAt());
+
+        $monitor->seen(new \DateTimeImmutable('2026-12-15 13:00:00'));
+        self::assertNull($monitor->getOutageNotifiedAt());
+    }
+
     public function testImageRequirementsFollowFromTheResolution(): void
     {
         $monitor = (new Monitor())->apply('Rathaus', 'rathaus', 8, Ausrichtung::Hoch, 1080, 1920, 3, true);
