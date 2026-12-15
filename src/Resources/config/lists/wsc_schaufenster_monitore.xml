@@ -40,6 +40,12 @@
             <transformer type="bool"/>
         </property>
 
+        <!-- Text worked out in MonitorController: online, offline since X, never seen, paused -->
+        <property name="status" visibility="always" searchability="no" sortable="false" translation="wsc_schaufenster.monitor.status">
+            <field-name>lastSeenAt</field-name>
+            <entity-name>WSC\SuluSchaufenster\Entity\Monitor</entity-name>
+        </property>
+
         <property name="lastSeenAt" visibility="yes" searchability="no" translation="wsc_schaufenster.monitor.last_seen">
             <field-name>lastSeenAt</field-name>
             <entity-name>WSC\SuluSchaufenster\Entity\Monitor</entity-name>
