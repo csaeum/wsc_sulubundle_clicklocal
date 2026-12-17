@@ -33,7 +33,7 @@ class SlideshowPage
     }
 
     /**
-     * @return array{name: string, slides: list<array{url: string, title: string}>, intervalSeconds: int, reloadAfterSeconds: int}
+     * @return array{name: string, slides: list<array{id: int|null, url: string, title: string}>, intervalSeconds: int, reloadAfterSeconds: int}
      */
     public function build(Monitor $monitor, ?\DateTimeImmutable $now = null): array
     {
@@ -48,7 +48,7 @@ class SlideshowPage
         foreach ($playlist->items() as $item) {
             $url = $urls[$item->mediaId][$format] ?? null;
             if (\is_string($url) && '' !== $url) {
-                $slides[] = ['url' => $url, 'title' => $item->title];
+                $slides[] = ['id' => $item->slideId, 'url' => $url, 'title' => $item->title];
             }
         }
 
