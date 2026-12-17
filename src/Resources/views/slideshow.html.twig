@@ -1,7 +1,8 @@
 {# Full-screen slideshow of a monitor. Plain HTML and a small script, no framework: the screen is a Raspberry Pi 3 with a browser.
    - two picture elements, the next picture is loaded while the current one is shown
    - only a fade of the opacity (cheap for the graphics chip), no other effects
-   - after one run the page is loaded again, but only when the server answers: with no network the show goes on #}
+   - after one run (at most 30 minutes) the page is loaded again, but only when the server answers: with no network the show goes on
+   - a run that is longer than the pause between two loads goes on where it stopped (id of the next slide in the local storage) #}
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -47,6 +48,26 @@
     var interval = parseInt(body.getAttribute('data-interval'), 10) * 1000;
     var reloadAfter = parseInt(body.getAttribute('data-reload'), 10) * 1000;
     var started = Date.now();
+    var storageKey = 'wsc-schaufenster-resume:' + location.host + location.pathname;
+
+    // The place to go on after a load. The storage can be blocked or empty: then the show starts with the first slide
+    function remember(index) {
+        try {
+            localStorage.setItem(storageKey, JSON.stringify({id: slides[index].id, index: index}));
+        } catch (e) { /* no storage: the show starts at the first slide after the load */ }
+    }
+
+    function resumeIndex() {
+        try {
+            var saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+            if (!saved) { return 0; }
+            for (var i = 0; i < slides.length; i++) {
+                if (slides[i].id !== null && slides[i].id === saved.id) { return i; }
+            }
+            // The slide is gone (deleted, blocked, expired): the one that took its place is at about the same index
+            return typeof saved.index === 'number' && saved.index >= 0 ? saved.index % slides.length : 0;
+        } catch (e) { return 0; }
+    }
 
     // Load the page again, but only when the server answers; otherwise try again in 30 seconds and keep showing
     function reloadWhenOnline() {
@@ -61,7 +82,7 @@
     }
 
     var views = [document.getElementById('a'), document.getElementById('b')];
-    var current = 0;   // index in slides
+    var current = resumeIndex();   // index in slides
     var front = 0;     // which element is shown
     var failures = 0;
 
@@ -94,9 +115,13 @@
     }
 
     function advance() {
-        if (Date.now() - started >= reloadAfter) { reloadWhenOnline(); }
         current = next();
         front = 1 - front;
+        if (Date.now() - started >= reloadAfter) {
+            // The slide of this step is shown at once, the page comes again with the one after it
+            remember(next());
+            reloadWhenOnline();
+        }
         show();
     }
 

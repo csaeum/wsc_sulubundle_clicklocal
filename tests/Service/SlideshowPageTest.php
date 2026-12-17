@@ -38,7 +38,7 @@ final class SlideshowPageTest extends TestCase
         $data = $page->build($monitor);
 
         self::assertSame('Rathaus', $data['name']);
-        self::assertSame([['url' => '/u/1.jpg', 'title' => 'Erste'], ['url' => '/u/2.jpg', 'title' => 'Zweite']], $data['slides']);
+        self::assertSame([['id' => 11, 'url' => '/u/1.jpg', 'title' => 'Erste'], ['id' => 12, 'url' => '/u/2.jpg', 'title' => 'Zweite']], $data['slides']);
         self::assertSame(8, $data['intervalSeconds']);
         self::assertSame(Playlist::MIN_RELOAD_SECONDS, $data['reloadAfterSeconds'], '2 × 8 s is shorter than the shortest reload time');
     }
@@ -90,6 +90,8 @@ final class SlideshowPageTest extends TestCase
             $slide = (new Slide(new Mitglied(new Account()), $mediaId))
                 ->apply($title, $mediaId, true, null, null, true, false, false)
                 ->approve(null, new \DateTimeImmutable('2020-01-01'));
+            // The database gives the ids: 11, 12, ... in the order of the places
+            (new \ReflectionProperty(Slide::class, 'id'))->setValue($slide, 11 + $position);
             $links[] = new SlideMonitor($slide, $monitor, $position);
         }
 
