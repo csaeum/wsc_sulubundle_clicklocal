@@ -13,6 +13,15 @@ Was nach dem Einbinden des Bundles in einer neuen Installation einmalig zu tun i
 | `wsc_sulu_schaufenster.member_page_template` | Template der neuen Mitglieder-Seiten | nein |
 | `wsc_sulu_schaufenster.invitation_validity` | Gültigkeit des Einladungslinks (Standard `P14D`) | nein |
 
+**Elternseite der Mitglieder und ihre UUID ermitteln** (nötig auf jeder neuen Installation, auch auf einer Stage, sonst scheitert „Mitglied anlegen“):
+
+1. Im Admin unter **Webspaces → Website** eine Seite `Mitglieder` anlegen, Vorlage **Mitglieder-Übersicht** (`schaufenster_mitglieder_uebersicht`), und **veröffentlichen** (nicht nur als Entwurf speichern).
+2. Die UUID steht in der Adresszeile des Browsers: Öffnest du die Seite zum Bearbeiten, ist es der letzte Teil der Adresse (`…/#/webspaces/website/pages/de/<uuid>`). Klickst du die Seite nur im Seitenbaum an, steht sie hinter `?active=`. Die UUID hat das Muster `01a28dcb-5f0a-7995-b96f-68e78fd5120e` und ist kein Geheimnis.
+3. Im Projekt trägst du sie als Umgebungsvariable ein, im Schaufenster-Projekt in der `.env.local` auf dem Server (lokal im DDEV ebenso): `WSC_SCHAUFENSTER_MEMBERS_PARENT_PAGE="<uuid>"`. Dazu gehört `WSC_SCHAUFENSTER_MAIL_SENDER="<absender>"`, die Absenderadresse der Einladungs-Mail. Sie muss beim Hoster als Absender erlaubt sein (bei All-Inkl das Sende-Postfach).
+4. Danach beide Caches leeren: `bin/console cache:clear` und `bin/adminconsole cache:clear` (auf dem Server mit `php84`).
+
+Die UUID gehört zu **einer** Installation. Wird die Seite gelöscht oder liegt die Datenbank neu, ändert sie sich und die Variable muss angepasst werden.
+
 ## 2. Rechte der Admin-Rolle
 
 Neue Sicherheitskontexte vergibt Sulu nicht automatisch. Ohne diesen Schritt fehlt der Menüpunkt „Mitglieder“:
