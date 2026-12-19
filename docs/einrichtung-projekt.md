@@ -401,3 +401,8 @@ Gilt für Mitglieder mit gesetztem Haken „Prüfung erforderlich“. Dass diese
 ## Admin-Menü „ClickLocal“
 
 Alle Verwaltungspunkte des Bundles stehen im Admin unter dem Hauptpunkt **ClickLocal**: Mitglieder, Monitore, Admin-Slides, Slides prüfen, Seiten prüfen, Protokoll und Einstellungen. Der Hauptpunkt erscheint nur, wenn der Benutzer mindestens eines dieser Rechte hat, ein Mitglied sieht ihn nicht. Die Rechte selbst haben sich nicht geändert. „Einstellungen“ steht nicht mehr unter dem Sulu-Bereich „Einstellungen“. Die Punkte hängen über `Admin\ClickLocalNavigation::add()` am Hauptpunkt, neue Punkte des Bundles gehören ebenfalls dorthin. Nach dem Einspielen `bin/adminconsole cache:clear` ausführen.
+
+## Pin-Titel der Karte und Branchen nur auf der untersten Ebene
+
+- **Pin-Titel (Projekt-Issue #95):** Das Sulu-Feld „Standort“ speichert im Titel den Text der Adresssuche, die Karte zeigt ihn im Pin. Beim Speichern der eigenen Seite setzt `MemberPageGuardListener` den Titel des Standorts auf den Namen des Mitglieds, bei einer Umbenennung in „Meine Organisation“ folgt `MemberPageTitleSync`. Ein von Hand gesetzter Titel eines Admins bleibt dort erhalten (Regel in `Service/LocationTitle`). Vorhandene Seiten werden beim nächsten Speichern korrigiert, nicht automatisch.
+- **Branchen (Projekt-Issue #96):** Mitglieder wählen nur Kategorien ohne Unterkategorien. Eine Gruppe wird beim Speichern von „Meine Organisation“ mit einer Meldung abgelehnt, der CSV-Import kennt nur noch die unterste Ebene.

@@ -211,7 +211,7 @@ class MemberImporter
         $rows = $this->entityManager->getConnection()->fetchAllAssociative(
             'SELECT c.id, t.translation FROM ca_categories c JOIN ca_categories r ON r.category_key = ?'
             .' JOIN ca_category_translations t ON t.idCategories = c.id'
-            .' WHERE c.lft > r.lft AND c.rgt < r.rgt AND t.locale = ?',
+            .' WHERE c.lft > r.lft AND c.rgt < r.rgt AND c.rgt = c.lft + 1 AND t.locale = ?',
             [$this->categoryRootKey, $this->locale],
         );
 
