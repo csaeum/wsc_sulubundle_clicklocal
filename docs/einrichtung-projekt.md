@@ -32,9 +32,12 @@ Neue Sicherheitskontexte vergibt Sulu nicht automatisch. Ohne diesen Schritt feh
 
 **Meine Organisation** und **Meine Seite** bekommt nur die Mitglieder-Rolle. Der Provisioner setzt sie beim Anlegen eines Mitglieds selbst.
 
+**Hinweis für Admins:** „Meine Organisation“, „Meine Seite“, „Meine Slides“ und „Meine Anfragen“ gehören zum Mitglied des angemeldeten Benutzers. Ein Admin ohne Mitglied bekommt dort „Keine Berechtigung“ (403, „Zu diesem Benutzer gehört keine aktive Organisation“), auch wenn die Admin-Rolle das Recht hat. Das ist kein Rechtefehler. Organisationen legen Admins unter **Kontakte → Organisationen** an (Projekt-Issues #89 und #90).
+
 ## 3. Mitglied anlegen und Einladung
 
-- **Mitglieder → Neu:** Organisation (vorher unter Kontakte angelegt) und Kontaktperson wählen. Beim Speichern entstehen Seite, Ordner, Rolle, Benutzer und die Einladungs-Mail.
+- **Vorher:** Die Organisation legt der Admin unter **Kontakte → Organisationen → Hinzufügen** an, nicht über „Meine Organisation“ (das ist nur für Mitglieder).
+- **Mitglieder → Neu:** Diese Organisation und die Kontaktperson angeben. Beim Speichern entstehen Seite, Ordner, Rolle, Benutzer und die Einladungs-Mail.
 - **Einladung erneut senden:** im Formular des Mitglieds, Knopf in der Werkzeugleiste. Sie geht an alle Benutzer des Mitglieds, die sich noch nie angemeldet haben, mit einem neuen Link (der alte wird ungültig). Wer sich schon angemeldet hat und das Passwort vergisst, nutzt „Passwort vergessen“.
 - Schlägt nur die Mail fehl, bleibt das Mitglied bestehen und die Meldung sagt das. Dann „Einladung erneut senden“.
 
