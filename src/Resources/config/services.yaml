@@ -43,6 +43,12 @@ services:
         public: true
         tags: ['controller.service_arguments']
 
+    WSC\SuluSchaufenster\Controller\Website\CronController:
+        public: true
+        tags: ['controller.service_arguments']
+        arguments:
+            $cronToken: '%env(default::CRON_TOKEN)%'
+
     WSC\SuluSchaufenster\Form\FormTimeCheck:
         arguments:
             $secret: '%kernel.secret%'

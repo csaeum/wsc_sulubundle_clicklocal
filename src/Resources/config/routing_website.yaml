@@ -8,3 +8,11 @@ wsc_schaufenster.slideshow:
     methods: GET
     requirements:
         identifier: '[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
+
+# Cron by URL for hosts that cannot run commands: runs the jobs of the bundle (needs CRON_TOKEN, else 404)
+wsc_schaufenster.cron:
+    path: /cron/schaufenster/{token}
+    controller: WSC\SuluSchaufenster\Controller\Website\CronController::run
+    methods: GET
+    requirements:
+        token: '[A-Za-z0-9_-]+'
