@@ -33,12 +33,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      # PHP is not supported by CodeQL and is covered by the Forgejo stage.
-      # The workflow files and the JavaScript of the slideshow are analysed.
+      # PHP is not supported by CodeQL and is covered by the Forgejo stage. Only the workflow files are
+      # analysed: the bundle has no JavaScript files (the slideshow script sits in a Twig template, which
+      # CodeQL does not read), and listing javascript-typescript makes the run fail with "no source code seen".
+      # The Twig script is covered by the Semgrep scan on the Forgejo stage.
       - name: Initialize CodeQL
         uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370  # v4.39.1
         with:
-          languages: actions, javascript-typescript
+          languages: actions
           build-mode: none
 
       - name: Analyze
