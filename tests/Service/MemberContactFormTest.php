@@ -17,6 +17,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\ContactBundle\Entity\Account;
 use Sulu\Bundle\FormBundle\Entity\Form;
+use Sulu\Bundle\FormBundle\Entity\FormTranslation;
 use Sulu\Bundle\FormBundle\Manager\FormManager;
 use Sulu\Bundle\SecurityBundle\Entity\User;
 use WSC\SuluSchaufenster\Entity\Mitglied;
@@ -89,6 +90,54 @@ final class MemberContactFormTest extends TestCase
 
         (new MemberContactForm($entityManager, $this->createStub(FormManager::class), $this->createStub(MemberUsers::class), $this->createStub(MemberInvitation::class)))
             ->sync(new Mitglied(new Account()));
+    }
+
+    public function testCaptchaFieldIsOnlyInTheDefinitionWhenSwitchedOn(): void
+    {
+        $withCaptcha = $this->serviceWithCaptcha()->definition('Bäckerei Muster', 'info@baeckerei.example', 'schaufenster@verein.example');
+
+        self::assertSame(['text', 'email', 'textarea', 'checkbox', 'altcha'], \array_column($withCaptcha['fields'], 'type'));
+    }
+
+    public function testEnsureCaptchaAddsTheFieldOnceForEveryLanguage(): void
+    {
+        $form = new Form();
+        $form->setDefaultLocale('de');
+        foreach (['de', 'en'] as $locale) {
+            $translation = new FormTranslation();
+            $translation->setLocale($locale);
+            $translation->setForm($form);
+            $form->addTranslation($translation);
+        }
+        $service = $this->serviceWithCaptcha();
+
+        self::assertTrue($service->needsCaptcha($form));
+        self::assertTrue($service->ensureCaptcha($form));
+        self::assertFalse($service->needsCaptcha($form));
+        self::assertFalse($service->ensureCaptcha($form));
+        $fields = $form->getFieldsByType('altcha');
+        self::assertCount(1, $fields);
+        self::assertNotNull($fields[0]->getTranslation('de'));
+        self::assertNotNull($fields[0]->getTranslation('en'));
+    }
+
+    public function testEnsureCaptchaDoesNothingWhenSwitchedOff(): void
+    {
+        $form = new Form();
+
+        self::assertFalse($this->service()->ensureCaptcha($form));
+        self::assertCount(0, $form->getFields());
+    }
+
+    private function serviceWithCaptcha(): MemberContactForm
+    {
+        return new MemberContactForm(
+            $this->createStub(EntityManagerInterface::class),
+            $this->createStub(FormManager::class),
+            $this->createStub(MemberUsers::class),
+            $this->createStub(MemberInvitation::class),
+            true,
+        );
     }
 
     private function service(?MemberUsers $users = null): MemberContactForm

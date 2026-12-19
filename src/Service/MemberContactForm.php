@@ -15,6 +15,7 @@ namespace WSC\SuluSchaufenster\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Sulu\Bundle\FormBundle\Entity\Form;
+use Sulu\Bundle\FormBundle\Entity\FormField;
 use Sulu\Bundle\FormBundle\Manager\FormManager;
 use WSC\SuluSchaufenster\Entity\Mitglied;
 
@@ -28,11 +29,17 @@ use WSC\SuluSchaufenster\Entity\Mitglied;
  */
 class MemberContactForm
 {
+    /**
+     * Field type of the bundle wsc/sulu-form-altcha-bundle.
+     */
+    public const CAPTCHA_TYPE = 'altcha';
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly FormManager $formManager,
         private readonly MemberUsers $users,
         private readonly MemberInvitation $invitation,
+        private readonly bool $captcha = false,
     ) {
     }
 
@@ -62,8 +69,48 @@ class MemberContactForm
                 ['type' => 'email', 'title' => 'Ihre E-Mail-Adresse', 'required' => true, 'width' => 'full'],
                 ['type' => 'textarea', 'title' => 'Ihre Nachricht', 'required' => true, 'width' => 'full'],
                 ['type' => 'checkbox', 'title' => 'Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und an das Unternehmen weitergegeben werden.', 'required' => true, 'width' => 'full'],
+                ...($this->captcha ? [['type' => self::CAPTCHA_TYPE, 'title' => 'Spam-Schutz', 'required' => true, 'width' => 'full']] : []),
             ],
         ];
+    }
+
+    /**
+     * True when the captcha is switched on and the form has no Altcha field yet.
+     */
+    public function needsCaptcha(Form $form): bool
+    {
+        return $this->captcha && [] === $form->getFieldsByType(self::CAPTCHA_TYPE);
+    }
+
+    /**
+     * Adds the Altcha field to a form that has none, for every language of the form (the form bundle only shows
+     * fields that have a translation for the current language). Does nothing when the captcha is switched off.
+     *
+     * @return bool true when the form was changed (the caller flushes)
+     */
+    public function ensureCaptcha(Form $form): bool
+    {
+        if (!$this->needsCaptcha($form)) {
+            return false;
+        }
+
+        $field = new FormField();
+        $field->setKey(self::CAPTCHA_TYPE);
+        $field->setType(self::CAPTCHA_TYPE);
+        $field->setOrder($form->getFields()->count() + 1);
+        $field->setWidth('full');
+        $field->setRequired(true);
+        $field->setDefaultLocale($form->getDefaultLocale());
+        $field->setForm($form);
+        foreach ($form->getTranslations() as $translation) {
+            $fieldTranslation = $field->getTranslation($translation->getLocale(), true);
+            $fieldTranslation->setTitle('Spam-Schutz');
+            $fieldTranslation->setField($field);
+            $field->addTranslation($fieldTranslation);
+        }
+        $form->addField($field);
+
+        return true;
     }
 
     /**

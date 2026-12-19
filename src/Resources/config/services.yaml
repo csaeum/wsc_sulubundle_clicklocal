@@ -19,6 +19,8 @@ parameters:
     wsc_sulu_schaufenster.entry_retention_days: 0
     # A form submitted sooner than this many seconds after it was built is refused as spam (0 = off)
     wsc_sulu_schaufenster.form_min_seconds: 3
+    # true: the contact form of a member gets the Altcha field (needs the bundle wsc/sulu-form-altcha-bundle in the project)
+    wsc_sulu_schaufenster.form_captcha: false
     # Biggest file for a slide picture, in megabytes (0 = no limit)
     wsc_sulu_schaufenster.slide_max_file_size_mb: 5
     # Full address of the page with the terms of use for slide pictures, shown in the slide form of a member (empty = no hint)
@@ -145,6 +147,7 @@ services:
     WSC\SuluSchaufenster\Service\MemberContactForm:
         arguments:
             $formManager: '@sulu_form.manager.form'
+            $captcha: '%wsc_sulu_schaufenster.form_captcha%'
 
     WSC\SuluSchaufenster\Service\MemberTeardown:
         arguments:
