@@ -49,10 +49,10 @@ final class MonitorAdmin extends Admin
         }
 
         $item = new NavigationItem('wsc_schaufenster.monitore');
-        $item->setPosition(36);
+        $item->setPosition(20);
         $item->setIcon('su-desktop');
         $item->setView(self::LIST_VIEW);
-        $navigationItemCollection->add($item);
+        ClickLocalNavigation::add($navigationItemCollection, $item);
     }
 
     public function configureViews(ViewCollection $viewCollection): void

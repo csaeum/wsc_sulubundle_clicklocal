@@ -46,10 +46,10 @@ final class ProtokollAdmin extends Admin
         }
 
         $item = new NavigationItem('wsc_schaufenster.protokoll');
-        $item->setPosition(39);
+        $item->setPosition(60);
         $item->setIcon('su-clock');
         $item->setView(self::LIST_VIEW);
-        $navigationItemCollection->add($item);
+        ClickLocalNavigation::add($navigationItemCollection, $item);
     }
 
     public function configureViews(ViewCollection $viewCollection): void

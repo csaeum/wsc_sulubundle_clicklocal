@@ -50,10 +50,10 @@ final class MitgliedAdmin extends Admin
         }
 
         $item = new NavigationItem('wsc_schaufenster.mitglieder');
-        $item->setPosition(35);
+        $item->setPosition(10);
         $item->setIcon('su-user');
         $item->setView(self::LIST_VIEW);
-        $navigationItemCollection->add($item);
+        ClickLocalNavigation::add($navigationItemCollection, $item);
     }
 
     public function configureViews(ViewCollection $viewCollection): void
