@@ -51,10 +51,10 @@ final class AdminSlidesAdmin extends Admin
         }
 
         $item = new NavigationItem('wsc_schaufenster.admin_slides');
-        $item->setPosition(37);
+        $item->setPosition(30);
         $item->setIcon('su-image');
         $item->setView(self::LIST_VIEW);
-        $navigationItemCollection->add($item);
+        ClickLocalNavigation::add($navigationItemCollection, $item);
     }
 
     public function configureViews(ViewCollection $viewCollection): void

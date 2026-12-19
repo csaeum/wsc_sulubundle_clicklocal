@@ -53,7 +53,7 @@ final class SeitenPruefungAdmin extends Admin
         }
 
         $item = new NavigationItem('wsc_schaufenster.seiten_pruefen');
-        $item->setPosition(39);
+        $item->setPosition(50);
         $item->setIcon('su-check');
         $item->setView(self::LIST_VIEW);
         // The label is shown as it is when no translation exists: the number of open items goes behind the name
@@ -61,7 +61,7 @@ final class SeitenPruefungAdmin extends Admin
         if ($open > 0) {
             $item->setLabel($this->translator->trans('wsc_schaufenster.seiten_pruefen', [], 'admin') . ' (' . $open . ')');
         }
-        $navigationItemCollection->add($item);
+        ClickLocalNavigation::add($navigationItemCollection, $item);
     }
 
     public function configureViews(ViewCollection $viewCollection): void

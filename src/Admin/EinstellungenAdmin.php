@@ -46,9 +46,9 @@ final class EinstellungenAdmin extends Admin
         }
 
         $item = new NavigationItem('wsc_schaufenster.einstellungen');
-        $item->setPosition(60);
+        $item->setPosition(70);
         $item->setView(self::VIEW);
-        $navigationItemCollection->get(Admin::SETTINGS_NAVIGATION_ITEM)->addChild($item);
+        ClickLocalNavigation::add($navigationItemCollection, $item);
     }
 
     public function configureViews(ViewCollection $viewCollection): void
