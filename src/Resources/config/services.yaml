@@ -49,6 +49,23 @@ services:
         arguments:
             $cronToken: '%env(default::CRON_TOKEN)%'
 
+    # Links to the admin in mails also work in the website kernel (cron by URL), see AdminAwareUrlGenerator
+    WSC\SuluSchaufenster\Service\AdminAwareUrlGenerator:
+        arguments:
+            $router: '@router'
+
+    WSC\SuluSchaufenster\Service\SlideReview:
+        arguments:
+            $router: '@WSC\SuluSchaufenster\Service\AdminAwareUrlGenerator'
+
+    WSC\SuluSchaufenster\Service\SlideExpiry:
+        arguments:
+            $router: '@WSC\SuluSchaufenster\Service\AdminAwareUrlGenerator'
+
+    WSC\SuluSchaufenster\Service\MonitorOutage:
+        arguments:
+            $router: '@WSC\SuluSchaufenster\Service\AdminAwareUrlGenerator'
+
     WSC\SuluSchaufenster\Form\FormTimeCheck:
         arguments:
             $secret: '%kernel.secret%'
@@ -101,6 +118,7 @@ services:
 
     WSC\SuluSchaufenster\Service\MemberInvitation:
         arguments:
+            $router: '@WSC\SuluSchaufenster\Service\AdminAwareUrlGenerator'
             $tokenGenerator: '@sulu_security.token_generator'
             $secret: '%kernel.secret%'
             $sender: '%sulu_security.reset_password.mail.sender%'
@@ -167,6 +185,7 @@ services:
 
     WSC\SuluSchaufenster\Service\ReviewNotifier:
         arguments:
+            $router: '@WSC\SuluSchaufenster\Service\AdminAwareUrlGenerator'
             $cache: '@cache.app'
             $permissions: '%sulu_security.permissions%'
             $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
@@ -175,6 +194,7 @@ services:
 
     WSC\SuluSchaufenster\Service\PageReview:
         arguments:
+            $router: '@WSC\SuluSchaufenster\Service\AdminAwareUrlGenerator'
             $webspaceKey: '%wsc_sulu_schaufenster.webspace_key%'
             $locale: '%wsc_sulu_schaufenster.page_locale%'
 
