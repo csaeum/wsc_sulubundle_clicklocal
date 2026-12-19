@@ -83,6 +83,7 @@
                 <property name="categories" type="category_selection" colspan="6">
                     <meta>
                         <title>wsc_schaufenster.org.categories</title>
+                        <info_text>wsc_schaufenster.org.categories_info</info_text>
                     </meta>
                     <params>
                         <param name="request_parameters" type="collection">

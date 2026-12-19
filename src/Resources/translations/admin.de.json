@@ -27,6 +27,7 @@
     "wsc_schaufenster.org.logo": "Logo",
     "wsc_schaufenster.org.logo_info": "Bitte ein Bild aus Ihrem eigenen Ordner wählen oder hochladen.",
     "wsc_schaufenster.org.categories": "Branche",
+    "wsc_schaufenster.org.categories_info": "Die Branche wird auch auf Ihre Seite übernommen (Filter in der Mitgliederliste). Ändern Sie sie nur hier.",
     "wsc_schaufenster.meine_seite": "Meine Seite",
     "wsc_schaufenster.contact_person": "Kontaktperson",
     "wsc_schaufenster.contact_person_info": "Diese Person bekommt den Zugang und per E-Mail eine Einladung, um das Passwort selbst zu setzen. Seite, Ordner und Rolle werden automatisch angelegt.",

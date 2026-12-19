@@ -73,6 +73,8 @@ bin/adminconsole schaufenster:mitglieder:einladungen-senden --apply
 - Ein technischer Fehler stoppt den Lauf bei der Zeile, die Meldung nennt sie. Was davor angelegt wurde, bleibt. Die Datei kann nach dem Korrigieren erneut laufen, bereits angelegte Zeilen werden dann als „gibt es schon“ gemeldet und übersprungen, sobald `--skip-errors` gesetzt ist.
 - **Einladungen gesammelt senden** erreicht alle Benutzer, die sich noch nie angemeldet haben, auch solche, die früher schon eine Mail bekamen. Jede Person bekommt einen neuen Link, der alte wird ungültig. Ein Merkmal „Einladung schon gesendet“ gibt es noch nicht.
 - Die Branchen landen sowohl bei der Organisation („Meine Organisation“) als auch im Reiter „Excerpt“ der Seite.
+- **Branche pflegen (#92):** Das Mitglied ändert die Branche nur bei „Meine Organisation“. Beim Speichern überträgt das Bundle sie in den Reiter „Auszug & Taxonomien“ der Seite (nur Kategorien unter der Wurzel `branchen`, andere Kategorien der Seite bleiben). Der Filter der Mitglieder-Übersicht liest die Seite. Admins, die im Reiter der Seite eine Branche ändern, werden beim nächsten Speichern des Mitglieds überschrieben.
+- **Hinweis „Formular wird benutzt von …“ (#93):** Die Formular-ID von „Meine Organisation“ enthält die Benutzer-ID (`mein-<id>`), damit Mitglieder einander nicht sehen. Bei „Meine Seite“ (Seiten-UUID je Mitglied) bleibt der Hinweis, wenn zum Beispiel ein Admin dieselbe Seite offen hat.
 
 ## 5. Mitglied löschen
 

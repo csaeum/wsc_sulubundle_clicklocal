@@ -33,7 +33,8 @@ use WSC\SuluSchaufenster\Service\OrganisationProfile;
 
 /**
  * Admin API of "Meine Organisation". The organisation is always the one of the logged-in user: the id in the
- * URL is a fixed placeholder and never read, so no request can name another account.
+ * URL is a placeholder ("mein" or "mein-<user id>", see the route requirement): it is only echoed back and never
+ * used to look anything up, so no request can name another account.
  */
 final class MeineOrganisationController extends AbstractRestController implements SecuredControllerInterface
 {
@@ -50,17 +51,17 @@ final class MeineOrganisationController extends AbstractRestController implement
         parent::__construct($viewHandler);
     }
 
-    public function getAction(): Response
+    public function getAction(string $id = 'mein'): Response
     {
         $mitglied = $this->ownMitglied();
         if (null === $mitglied) {
             return $this->noMember();
         }
 
-        return $this->handleView($this->view($this->profile->read($this->account($mitglied))));
+        return $this->handleView($this->view($this->profile->read($this->account($mitglied), $id)));
     }
 
-    public function putAction(Request $request): Response
+    public function putAction(Request $request, string $id = 'mein'): Response
     {
         $mitglied = $this->ownMitglied();
         if (null === $mitglied) {
@@ -85,7 +86,7 @@ final class MeineOrganisationController extends AbstractRestController implement
         $this->titleSync->sync($mitglied);
         $this->contactForm->sync($mitglied);
 
-        return $this->handleView($this->view($this->profile->read($account)));
+        return $this->handleView($this->view($this->profile->read($account, $id)));
     }
 
     public function getSecurityContext(): string

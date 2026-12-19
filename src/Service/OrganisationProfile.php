@@ -47,7 +47,7 @@ class OrganisationProfile
     /**
      * @return array<string, mixed>
      */
-    public function read(Account $account): array
+    public function read(Account $account, string $id = 'mein'): array
     {
         $address = $this->firstAddress($account);
         $logo = $account->getLogo();
@@ -56,7 +56,7 @@ class OrganisationProfile
         $url = $account->getUrls()->first();
 
         return [
-            'id' => 'mein',
+            'id' => $id,
             'name' => $account->getName(),
             'email' => $email instanceof Email ? $email->getEmail() : null,
             'phone' => $phone instanceof Phone ? $phone->getPhone() : null,

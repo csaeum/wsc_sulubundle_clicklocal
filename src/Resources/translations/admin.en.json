@@ -27,6 +27,7 @@
     "wsc_schaufenster.org.logo": "Logo",
     "wsc_schaufenster.org.logo_info": "Choose or upload an image in your own folder.",
     "wsc_schaufenster.org.categories": "Industry",
+    "wsc_schaufenster.org.categories_info": "The industry is also applied to your page (filter in the member list). Change it here only.",
     "wsc_schaufenster.meine_seite": "My page",
     "wsc_schaufenster.contact_person": "Contact person",
     "wsc_schaufenster.contact_person_info": "This person gets the login and an invitation by e-mail to set the password. Page, folder and role are created automatically.",
