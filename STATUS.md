@@ -3,8 +3,10 @@
 > Beschreibt immer nur den **aktuellen Moment**. Geschichte steht in Git und in den Issues.
 > Hintergrund: `Projekt.md`, Pipeline: `CICD-Actions.md`.
 
-## Aktueller Stand — 2026-12-15
+## Aktueller Stand — 2026-12-19
 
+**Umbenennung (beschlossen 2026-12-19, Projekt-Issue #87):** Das Bundle heißt künftig `wsc_sulubundle_clicklocal`, das Projekt ClickLocal. Der Zeitpunkt steht noch nicht fest. Bis dahin sagen neue Texte (Doku, Mails, Admin-Texte) ClickLocal, Code, Namespace `WSC\SuluSchaufenster`, Paketname, Tabellen `wsc_schaufenster_*`, Security-Kontexte und Befehle bleiben unverändert. Nicht einzeln umbenennen.
+**Stand auf der Stage (2026-12-19):** Release `v2026-12-4` registriert die Admin-Seiten „Einstellungen“ und „Meine Anfragen“ (vorher Spinner ohne Ende, Test `AdminResourcesTest` sichert das). Mitglied anlegen, Einladungsmail und Slides auf dem Monitor sind dort geprüft. Offen: Cron per URL für die Befehle (#86, KAS ruft nur URLs auf), Mail-Texte im Admin (#84), Unterordner der Mitglieder (#85). Die Parameter `members_parent_page_uuid` und `mail_sender` sind Pflicht, siehe `docs/einrichtung-projekt.md` Abschnitt 1.
 **Monitor-Status (#39):** Spalte „Status“ in der Monitor-Liste (`Service/MonitorStatus`: online, offline seit X nach 35 Min. ohne Abruf, noch nie gemeldet, pausiert), im Projekt-Admin geprüft. Nach dem Einbinden neben `bin/console` auch `bin/adminconsole cache:clear` ausführen, sonst zeigt die Spalte Übersetzungsschlüssel.
 **Mail bei Monitor-Ausfall (#39, Haken 3):** Branch `feature/monitor-ausfall-mail`, Befehl `schaufenster:monitore:ausfall-melden` (Cron alle 15 Minuten), neue Migration `Version20261215120000` (nur im DDEV ausgeführt, live nicht bestätigt). Siehe `docs/einrichtung-projekt.md` Abschnitt 24.
 **Lange Playlists (#75):** Die Slideshow merkt sich vor dem Neuladen die nächste Slide im `localStorage` und macht dort weiter, damit auch bei Durchläufen über 30 Minuten alle Slides laufen (`docs/einrichtung-projekt.md` Abschnitt 16). Im Projekt-DDEV mit 400 Slides (im Zeitraffer) und mit gesperrtem Speicher geprüft, nicht auf einem echten Raspberry Pi.
