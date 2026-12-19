@@ -21,6 +21,7 @@ use Sulu\Bundle\AdminBundle\Admin\View\ViewBuilderFactoryInterface;
 use Sulu\Bundle\AdminBundle\Admin\View\ViewCollection;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
  * The form "Meine Organisation" of the reduced member admin: the member edits the master data of the own
@@ -37,6 +38,7 @@ final class MeineOrganisationAdmin extends Admin
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
         private readonly SecurityCheckerInterface $securityChecker,
+        private readonly TokenStorageInterface $tokenStorage,
     ) {
     }
 
@@ -68,7 +70,7 @@ final class MeineOrganisationAdmin extends Admin
             $this->viewBuilderFactory->createResourceTabViewBuilder(self::VIEW, '/meine-organisation/:id')
                 ->setResourceKey(self::RESOURCE_KEY)
                 ->setTitleProperty('name')
-                ->setAttributeDefault('id', 'mein'),
+                ->setAttributeDefault('id', $this->resourceId()),
         );
         $viewCollection->add(
             $this->viewBuilderFactory->createFormViewBuilder(self::VIEW . '.details', '/details')
@@ -78,6 +80,22 @@ final class MeineOrganisationAdmin extends Admin
                 ->addToolbarActions($actions)
                 ->setParent(self::VIEW),
         );
+    }
+
+    /**
+     * Id of the one profile of the logged in user, "mein-<user id>".
+     *
+     * The id is only a placeholder for the form (the controller never reads it, every request is answered for the
+     * logged in member). Sulu's collaboration feature ("form in use by ...") groups users by resource key and id, so a
+     * shared id would show every member who else has "Meine Organisation" open. With the user id in it, each user
+     * is alone on the form.
+     */
+    public function resourceId(): string
+    {
+        $user = $this->tokenStorage->getToken()?->getUser();
+        $userId = \is_object($user) && \method_exists($user, 'getId') ? $user->getId() : null;
+
+        return \is_int($userId) ? 'mein-' . $userId : 'mein';
     }
 
     /**
