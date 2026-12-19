@@ -24,6 +24,7 @@ use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
+use WSC\SuluSchaufenster\Service\LocationTitle;
 use WSC\SuluSchaufenster\Service\MemberAccountResolver;
 
 /**
@@ -111,6 +112,10 @@ final class MemberPageGuardListener implements EventSubscriberInterface
             } else {
                 unset($data[$field]);
             }
+        }
+        // The pin on the member map shows the name, not the text of the address search (issue #95)
+        if (isset($data['location']) && \is_string($current['title'] ?? null)) {
+            $data['location'] = LocationTitle::apply($data['location'], $current['title'], null, true);
         }
         $request->request->replace($data);
     }

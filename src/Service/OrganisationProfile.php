@@ -118,9 +118,10 @@ class OrganisationProfile
             return [];
         }
 
+        // Only the lowest level may be chosen (a category without children). The groups above only sort the tree in the admin (issue #96)
         $allowed = $this->connection->fetchFirstColumn(
             'SELECT c.id FROM ca_categories c JOIN ca_categories r ON r.category_key = ?'
-            . ' WHERE c.lft > r.lft AND c.rgt < r.rgt AND c.id IN (?)',
+            . ' WHERE c.lft > r.lft AND c.rgt < r.rgt AND c.rgt = c.lft + 1 AND c.id IN (?)',
             [$this->categoryRootKey, $ids],
             [\Doctrine\DBAL\ParameterType::STRING, ArrayParameterType::INTEGER],
         );
@@ -128,7 +129,7 @@ class OrganisationProfile
 
         foreach ($ids as $id) {
             if (!\in_array($id, $allowed, true)) {
-                throw new \InvalidArgumentException('Branche: diese Auswahl ist nicht erlaubt.');
+                throw new \InvalidArgumentException('Branche: bitte nur eine Branche wählen, keine Gruppe (zum Beispiel „Gemeinde“ statt „Dienstleistungen & Öffentliches“).');
             }
         }
 

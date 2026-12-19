@@ -65,8 +65,15 @@ class MemberPageTitleSync
         $wanted = \array_values($mitglied->getAccount()->getCategories()->map(static fn ($category): int => $category->getId())->toArray());
         $categories = BranchenMerge::merge($this->pageCategoryIds($normalized['excerptCategories'] ?? []), $industryIds, $wanted);
 
+        $data = ['locale' => $this->locale, 'template' => $template, 'title' => $name, 'url' => $url, 'excerptCategories' => $categories];
+        // The pin on the member map shows the name (issue #95)
+        $oldName = \is_string($normalized['title'] ?? null) ? $normalized['title'] : null;
+        if (\is_array($normalized['location'] ?? null)) {
+            $data['location'] = LocationTitle::apply($normalized['location'], $name, $oldName);
+        }
+
         $this->messageBus->dispatch(new Envelope(
-            new ModifyPageMessage(['uuid' => $uuid], ['locale' => $this->locale, 'template' => $template, 'title' => $name, 'url' => $url, 'excerptCategories' => $categories]),
+            new ModifyPageMessage(['uuid' => $uuid], $data),
             [new EnableFlushStamp()],
         ));
         // A paused member has the page offline and a member who needs a review has no right to publish: only the draft changes then
