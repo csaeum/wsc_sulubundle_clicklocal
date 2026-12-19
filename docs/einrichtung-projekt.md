@@ -406,3 +406,12 @@ Alle Verwaltungspunkte des Bundles stehen im Admin unter dem Hauptpunkt **ClickL
 
 - **Pin-Titel (Projekt-Issue #95):** Das Sulu-Feld „Standort“ speichert im Titel den Text der Adresssuche, die Karte zeigt ihn im Pin. Beim Speichern der eigenen Seite setzt `MemberPageGuardListener` den Titel des Standorts auf den Namen des Mitglieds, bei einer Umbenennung in „Meine Organisation“ folgt `MemberPageTitleSync`. Ein von Hand gesetzter Titel eines Admins bleibt dort erhalten (Regel in `Service/LocationTitle`). Vorhandene Seiten werden beim nächsten Speichern korrigiert, nicht automatisch.
 - **Branchen (Projekt-Issue #96):** Mitglieder wählen nur Kategorien ohne Unterkategorien. Eine Gruppe wird beim Speichern von „Meine Organisation“ mit einer Meldung abgelehnt, der CSV-Import kennt nur noch die unterste Ebene.
+
+## Cron per URL (Issue #86)
+
+Bei Hostings, deren Cronjobs nur eine URL aufrufen können (All-Inkl KAS), gibt es statt der vier Cron-Befehle eine Adresse: `https://<domain>/cron/schaufenster/<CRON_TOKEN>`. Sie braucht dieselbe Variable `CRON_TOKEN` wie die Task-URL des Projekts (`/cron/task-run/<CRON_TOKEN>`), ohne die Variable und bei falschem Token antwortet sie mit 404.
+
+- **Ein Cronjob alle 15 Minuten reicht.** Jeder Job meldet nur einmal oder drosselt sich selbst, ein häufiger Aufruf schadet nicht. Es gibt dafür keine eigene Tabelle.
+- **Was läuft** (`Service/CronJobs`): Hinweis „Slide ist abgelaufen“ an die Mitglieder (wie `schaufenster:slides:ablauf-melden`), Sammel-Mail „Zu prüfen“ (`schaufenster:pruefungen:melden`), Mail bei Monitor-Ausfall (`schaufenster:monitore:ausfall-melden`) und das Löschen alter Formular-Einträge (`schaufenster:anfragen:aufraeumen --apply`, nur wenn unter Einstellungen eine Löschfrist steht, sonst wird nie gelöscht).
+- **Antwort:** `OK` (200) oder `ERROR` (500). Ein Fehler in einem Job stoppt die anderen nicht, die Einzelheiten stehen im Log (`Cron job … failed`). Die Antwort ist `no-store` und `noindex`.
+- **Einbinden:** Die Route steht in `routing_website.yaml` und kommt mit dem Import von `config/routes/wsc_schaufenster.yaml`, im Projekt ist nichts weiter zu tun. Die Befehle bleiben für Hostings mit echtem Cron und zum Testen von Hand.
