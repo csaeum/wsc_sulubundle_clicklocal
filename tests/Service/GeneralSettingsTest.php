@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,18 +11,18 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Service;
+namespace WSC\SuluClickLocal\Tests\Service;
 
 use Doctrine\DBAL\Exception\TableNotFoundException;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\ContactBundle\Entity\Account;
-use WSC\SuluSchaufenster\Dto\EinstellungenPayload;
-use WSC\SuluSchaufenster\Entity\Ausrichtung;
-use WSC\SuluSchaufenster\Entity\Einstellungen;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Service\GeneralSettings;
+use WSC\SuluClickLocal\Dto\EinstellungenPayload;
+use WSC\SuluClickLocal\Entity\Ausrichtung;
+use WSC\SuluClickLocal\Entity\Einstellungen;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Service\GeneralSettings;
 
 final class GeneralSettingsTest extends TestCase
 {

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,16 +11,16 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Controller\Admin;
+namespace WSC\SuluClickLocal\Controller\Admin;
 
 use FOS\RestBundle\View\ViewHandlerInterface;
 use Sulu\Component\Rest\AbstractRestController;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use WSC\SuluSchaufenster\Admin\EinstellungenAdmin;
-use WSC\SuluSchaufenster\Dto\EinstellungenPayload;
-use WSC\SuluSchaufenster\Service\GeneralSettings;
+use WSC\SuluClickLocal\Admin\EinstellungenAdmin;
+use WSC\SuluClickLocal\Dto\EinstellungenPayload;
+use WSC\SuluClickLocal\Service\GeneralSettings;
 
 /**
  * Admin API of the general settings. The id in the URL is a fixed placeholder and never read: there is one row.

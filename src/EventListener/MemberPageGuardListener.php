@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\EventListener;
+namespace WSC\SuluClickLocal\EventListener;
 
 use Sulu\Component\Security\Authentication\UserInterface;
 use Sulu\Content\Application\ContentManager\ContentManagerInterface;
@@ -24,8 +24,8 @@ use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
-use WSC\SuluSchaufenster\Service\LocationTitle;
-use WSC\SuluSchaufenster\Service\MemberAccountResolver;
+use WSC\SuluClickLocal\Service\LocationTitle;
+use WSC\SuluClickLocal\Service\MemberAccountResolver;
 
 /**
  * A member edits the content of the own page, nothing else. Sulu's page API would also let them change the address,

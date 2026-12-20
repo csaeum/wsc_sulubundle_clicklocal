@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,10 +11,10 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Service;
+namespace WSC\SuluClickLocal\Tests\Service;
 
 use PHPUnit\Framework\TestCase;
-use WSC\SuluSchaufenster\Service\LocationTitle;
+use WSC\SuluClickLocal\Service\LocationTitle;
 
 final class LocationTitleTest extends TestCase
 {

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,12 +11,12 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Controller\Website;
+namespace WSC\SuluClickLocal\Controller\Website;
 
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Twig\Environment;
-use WSC\SuluSchaufenster\Service\SlidePreview;
+use WSC\SuluClickLocal\Service\SlidePreview;
 
 /**
  * Renders the preview panel of the slide form with the template of the slideshow. Called by Sulu's preview kernel
@@ -41,7 +41,7 @@ final class SlidePreviewController
         );
 
         // Sulu asks twice: once for the whole page and once ("partial") for only the block that changes with the form
-        $template = '@WSCSuluSchaufenster/slideshow.html.twig';
+        $template = '@WSCSuluClickLocal/slideshow.html.twig';
         $html = true === $request->attributes->get('partial')
             ? $this->twig->load($template)->renderBlock('content', $data)
             : $this->twig->render($template, $data);

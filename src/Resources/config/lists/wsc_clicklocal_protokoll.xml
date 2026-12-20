@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>wsc_clicklocal_protokoll</key>
+
+    <properties>
+        <property name="id" visibility="no" searchability="no" translation="sulu_admin.id">
+            <field-name>id</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Protokoll</entity-name>
+        </property>
+
+        <property name="created" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.protokoll.created">
+            <field-name>createdAt</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Protokoll</entity-name>
+            <transformer type="datetime"/>
+        </property>
+
+        <property name="organisation" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.pruefung.organisation">
+            <field-name>objectTitle</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Protokoll</entity-name>
+        </property>
+
+        <property name="objectTitle" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.protokoll.object">
+            <field-name>objectTitle</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Protokoll</entity-name>
+        </property>
+
+        <property name="actionLabel" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.protokoll.action">
+            <field-name>action</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Protokoll</entity-name>
+        </property>
+
+        <property name="userName" visibility="yes" searchability="no" sortable="false" translation="wsc_clicklocal.protokoll.user">
+            <field-name>userName</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Protokoll</entity-name>
+        </property>
+
+        <property name="reason" visibility="yes" searchability="no" sortable="false" translation="wsc_clicklocal.protokoll.reason">
+            <field-name>reason</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Protokoll</entity-name>
+        </property>
+    </properties>
+</list>

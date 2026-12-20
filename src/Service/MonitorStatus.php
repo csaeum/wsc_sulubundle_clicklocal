@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,9 +11,9 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
-use WSC\SuluSchaufenster\Playlist\Playlist;
+use WSC\SuluClickLocal\Playlist\Playlist;
 
 /**
  * Tells from the "last seen" time whether a monitor is online. A monitor loads its page again after one run,

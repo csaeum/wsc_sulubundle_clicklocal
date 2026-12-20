@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,13 +11,13 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
-use WSC\SuluSchaufenster\Entity\Ausrichtung;
-use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Playlist\Playlist;
-use WSC\SuluSchaufenster\Playlist\PlaylistBuilder;
+use WSC\SuluClickLocal\Entity\Ausrichtung;
+use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Playlist\Playlist;
+use WSC\SuluClickLocal\Playlist\PlaylistBuilder;
 
 /**
  * What the slideshow page of a monitor needs: the pictures in the order of the playlist (always the scaled copy

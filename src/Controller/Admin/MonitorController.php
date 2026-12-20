@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Controller\Admin;
+namespace WSC\SuluClickLocal\Controller\Admin;
 
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
@@ -25,10 +25,10 @@ use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use WSC\SuluSchaufenster\Admin\MonitorAdmin;
-use WSC\SuluSchaufenster\Dto\MonitorPayload;
-use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Service\MonitorStatus;
+use WSC\SuluClickLocal\Admin\MonitorAdmin;
+use WSC\SuluClickLocal\Dto\MonitorPayload;
+use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Service\MonitorStatus;
 
 /**
  * Admin API of the monitor list and form. Only for users with the security context of MonitorAdmin.
@@ -185,10 +185,10 @@ final class MonitorController extends AbstractRestController implements SecuredC
     {
         $status = $this->status->of($monitor->getLastSeenAt(), $monitor->isActive(), $now);
         if (MonitorStatus::OFFLINE === $status['state']) {
-            return $this->translator->trans('wsc_schaufenster.monitor.status_offline', ['%time%' => $this->status->duration((int) $status['offlineSeconds'])], 'admin');
+            return $this->translator->trans('wsc_clicklocal.monitor.status_offline', ['%time%' => $this->status->duration((int) $status['offlineSeconds'])], 'admin');
         }
 
-        return $this->translator->trans('wsc_schaufenster.monitor.status_' . $status['state'], [], 'admin');
+        return $this->translator->trans('wsc_clicklocal.monitor.status_' . $status['state'], [], 'admin');
     }
 
     /**

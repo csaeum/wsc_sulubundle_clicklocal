@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\EventListener;
+namespace WSC\SuluClickLocal\Tests\EventListener;
 
 use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -23,9 +23,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\EventListener\MemberCategoryScopeListener;
-use WSC\SuluSchaufenster\Service\MemberAccountResolver;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\EventListener\MemberCategoryScopeListener;
+use WSC\SuluClickLocal\Service\MemberAccountResolver;
 
 final class MemberCategoryScopeListenerTest extends TestCase
 {

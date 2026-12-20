@@ -1,18 +1,18 @@
-# Routes of the website side (the monitors). Import in the project: config/routes/wsc_schaufenster.yaml
+# Routes of the website side (the monitors). Import in the project: config/routes/wsc_clicklocal.yaml
 # The root of a monitor's own sub domain (rathaus.example.org/) is answered by MonitorHostListener, not by a route.
 
 # Any host: https://example.org/monitor/rathaus (always works, also without sub domains)
-wsc_schaufenster.slideshow:
+wsc_clicklocal.slideshow:
     path: /monitor/{identifier}
-    controller: WSC\SuluSchaufenster\Controller\Website\SlideshowController::byPath
+    controller: WSC\SuluClickLocal\Controller\Website\SlideshowController::byPath
     methods: GET
     requirements:
         identifier: '[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
 
 # Cron by URL for hosts that cannot run commands: runs the jobs of the bundle (needs CRON_TOKEN, else 404)
-wsc_schaufenster.cron:
-    path: /cron/schaufenster/{token}
-    controller: WSC\SuluSchaufenster\Controller\Website\CronController::run
+wsc_clicklocal.cron:
+    path: /cron/clicklocal/{token}
+    controller: WSC\SuluClickLocal\Controller\Website\CronController::run
     methods: GET
     requirements:
         token: '[A-Za-z0-9_-]+'

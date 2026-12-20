@@ -48,7 +48,7 @@
     var interval = parseInt(body.getAttribute('data-interval'), 10) * 1000;
     var reloadAfter = parseInt(body.getAttribute('data-reload'), 10) * 1000;
     var started = Date.now();
-    var storageKey = 'wsc-schaufenster-resume:' + location.host + location.pathname;
+    var storageKey = 'wsc-clicklocal-resume:' + location.host + location.pathname;
 
     // The place to go on after a load. The storage can be blocked or empty: then the show starts with the first slide
     function remember(index) {

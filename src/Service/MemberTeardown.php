@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
@@ -33,7 +33,7 @@ use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Page\Domain\Exception\PageNotFoundException;
 use Sulu\Page\Domain\Model\Page;
 use Sulu\Page\Domain\Repository\PageRepositoryInterface;
-use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluClickLocal\Entity\Mitglied;
 
 /**
  * Deletes a member with everything that belongs to them: page, media folder with all files and thumbnails,
@@ -46,7 +46,7 @@ use WSC\SuluSchaufenster\Entity\Mitglied;
  */
 class MemberTeardown
 {
-    public const RESOURCE_KEY = 'wsc_schaufenster_mitglied_daten';
+    public const RESOURCE_KEY = 'wsc_clicklocal_mitglied_daten';
 
     /**
      * @param array<string, int> $permissions the bit values of Sulu's permission types (parameter sulu_security.permissions)

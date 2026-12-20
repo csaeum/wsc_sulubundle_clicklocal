@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -19,8 +19,8 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
-use WSC\SuluSchaufenster\Admin\MonitorAdmin;
-use WSC\SuluSchaufenster\Entity\Monitor;
+use WSC\SuluClickLocal\Admin\MonitorAdmin;
+use WSC\SuluClickLocal\Entity\Monitor;
 
 /**
  * Tells the admins by one mail when monitors have stopped asking for their page. A monitor is announced once per
@@ -92,7 +92,7 @@ class MonitorOutage
                     ->from($sender)
                     ->to(...$to)
                     ->subject(1 === \count($due) ? 'Monitor offline: ' . $due[0]->getName() : 'Monitore offline: ' . \count($due) . ' Monitore')
-                    ->text($this->twig->render('@WSCSuluSchaufenster/mail/monitor_outage.txt.twig', [
+                    ->text($this->twig->render('@WSCSuluClickLocal/mail/monitor_outage.txt.twig', [
                         'monitors' => $rows,
                         'link' => $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL) . '#/monitore',
                     ])),

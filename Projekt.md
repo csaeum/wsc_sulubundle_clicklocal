@@ -1,17 +1,17 @@
-# Projekt: WSC Sulu Schaufenster Bundle
+# Projekt: WSC Sulu ClickLocal Bundle
 
-**Repository:** `Sulu-Bundles/wsc_sulubundle_schaufenster` (Forgejo)
-**Composer-Paket:** `wsc/sulu-schaufenster-bundle`
-**Namespace:** `WSC\SuluSchaufenster`, Bundle-Klasse `WSCSuluSchaufensterBundle`
+**Repository:** `Sulu-Bundles/wsc_sulubundle_clicklocal` (Forgejo)
+**Composer-Paket:** `wsc/sulu-clicklocal-bundle`
+**Namespace:** `WSC\SuluClickLocal`, Bundle-Klasse `WSCSuluClickLocalBundle`
 **Autor:** Christian Säum – Christian.Saeum@Web-SEO-Consulting.eu
 **Lizenz:** AGPL-3.0-or-later (GNU Affero General Public License v3)
-**Gesamtprojekt:** `Komplett-Projekte/SuluProjekt_Schaufenster` (Anforderungen, Milestones und Issues stehen dort)
+**Gesamtprojekt:** `Komplett-Projekte/SuluProjekt_ClickLocal` (Anforderungen, Milestones und Issues stehen dort)
 
 ---
 
 ## Zweck
 
-Sulu-3-Bundle für Vereine, Werbegemeinschaften und Institutionen. Es liefert, was das Projekt „Schaufenster“ über das Theme hinaus braucht:
+Sulu-3-Bundle für Vereine, Werbegemeinschaften und Institutionen. Es liefert, was das Projekt „ClickLocal“ über das Theme hinaus braucht:
 
 - Entity `Mitglied` mit Admin-Ansicht, automatischem Anlegen von Seite, User, Rolle und Kontaktformular, Deaktivieren und Löschkaskade
 - Entities `Monitor`, `Slide`, `SlideMonitor` mit Admin-Ansicht, Kontingenten (X Uploads je Mitglied, Y veröffentlichte Slides je Mitglied und Monitor)
@@ -42,4 +42,4 @@ Das Bundle bringt **keine Seiten-Templates und kein Theme** mit. Die gehören de
 
 ## Arbeitsweise
 
-Aufgaben stehen als Issues im Projekt-Repo `Komplett-Projekte/SuluProjekt_Schaufenster` (Milestones 1 bis 8). Dieses Repo bekommt eigene Issues, sobald der Bau eines Bausteins beginnt. Verifiziert wird im DDEV (`docs/setup.md`).
+Aufgaben stehen als Issues im Projekt-Repo `Komplett-Projekte/SuluProjekt_ClickLocal` (Milestones 1 bis 8). Dieses Repo bekommt eigene Issues, sobald der Bau eines Bausteins beginnt. Verifiziert wird im DDEV (`docs/setup.md`).

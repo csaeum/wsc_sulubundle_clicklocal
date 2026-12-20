@@ -1,5 +1,5 @@
 {
-    "name": "wsc/sulu-schaufenster-bundle",
+    "name": "wsc/sulu-clicklocal-bundle",
     "description": "Members, monitors and slideshow with approval workflow for Sulu 3 websites of clubs, trade associations and institutions",
     "type": "symfony-bundle",
     "license": "AGPL-3.0-or-later",
@@ -30,12 +30,12 @@
     },
     "autoload": {
         "psr-4": {
-            "WSC\\SuluSchaufenster\\": "src/"
+            "WSC\\SuluClickLocal\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "WSC\\SuluSchaufenster\\Tests\\": "tests/"
+            "WSC\\SuluClickLocal\\Tests\\": "tests/"
         }
     },
     "config": {

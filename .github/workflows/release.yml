@@ -1,4 +1,4 @@
-# release.yml - WSC Sulu Schaufenster Bundle - START
+# release.yml - WSC Sulu ClickLocal Bundle - START
 name: Release-Checks
 
 # Second check stage: runs on GitHub only for release tags (vYYYY-MM-X) to save
@@ -87,4 +87,4 @@ jobs:
           else
             gh release create "${TAG}" "${ZIP}" --title "${TAG}" --notes-file "${RUNNER_TEMP}/notes.md" --verify-tag
           fi
-# release.yml - WSC Sulu Schaufenster Bundle - END
+# release.yml - WSC Sulu ClickLocal Bundle - END

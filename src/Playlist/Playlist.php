@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,10 +11,10 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Playlist;
+namespace WSC\SuluClickLocal\Playlist;
 
-use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Entity\SlideMonitor;
+use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Entity\SlideMonitor;
 
 /**
  * The order in which a monitor shows its slides, and how long one run takes.

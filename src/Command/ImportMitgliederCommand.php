@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Command;
+namespace WSC\SuluClickLocal\Command;
 
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -20,10 +20,10 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use WSC\SuluSchaufenster\Service\MemberCsvReader;
-use WSC\SuluSchaufenster\Service\MemberImporter;
+use WSC\SuluClickLocal\Service\MemberCsvReader;
+use WSC\SuluClickLocal\Service\MemberImporter;
 
-#[AsCommand(name: 'schaufenster:mitglieder:import', description: 'Creates members from a CSV file (dry run unless --apply is given)')]
+#[AsCommand(name: 'clicklocal:mitglieder:import', description: 'Creates members from a CSV file (dry run unless --apply is given)')]
 final class ImportMitgliederCommand extends Command
 {
     public function __construct(
@@ -39,7 +39,7 @@ final class ImportMitgliederCommand extends Command
             ->addArgument('datei', InputArgument::REQUIRED, 'CSV file (UTF-8): name, email, vorname, nachname, optional branche')
             ->addOption('apply', null, InputOption::VALUE_NONE, 'Really create the members. Without it only the report is shown')
             ->addOption('skip-errors', null, InputOption::VALUE_NONE, 'With --apply: create the correct lines although others are faulty')
-            ->addOption('no-mail', null, InputOption::VALUE_NONE, 'Do not send the invitations, send them later with schaufenster:mitglieder:einladungen-senden')
+            ->addOption('no-mail', null, InputOption::VALUE_NONE, 'Do not send the invitations, send them later with clicklocal:mitglieder:einladungen-senden')
             ->addOption('delimiter', null, InputOption::VALUE_REQUIRED, 'Separator of the file, default: detected (; or ,)');
     }
 

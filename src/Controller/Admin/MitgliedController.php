@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Controller\Admin;
+namespace WSC\SuluClickLocal\Controller\Admin;
 
 use Doctrine\ORM\EntityManagerInterface;
 use FOS\RestBundle\View\ViewHandlerInterface;
@@ -24,16 +24,16 @@ use Sulu\Component\Rest\RestHelperInterface;
 use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
-use WSC\SuluSchaufenster\Dto\MitgliedPayload;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\Entity\MitgliedStatus;
-use WSC\SuluSchaufenster\Service\InvitationResender;
-use WSC\SuluSchaufenster\Service\MemberPageAccess;
-use WSC\SuluSchaufenster\Service\MemberPause;
-use WSC\SuluSchaufenster\Service\MemberTeardown;
-use WSC\SuluSchaufenster\Service\MitgliedProvisioner;
-use WSC\SuluSchaufenster\Service\ReviewPending;
+use WSC\SuluClickLocal\Admin\MitgliedAdmin;
+use WSC\SuluClickLocal\Dto\MitgliedPayload;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Entity\MitgliedStatus;
+use WSC\SuluClickLocal\Service\InvitationResender;
+use WSC\SuluClickLocal\Service\MemberPageAccess;
+use WSC\SuluClickLocal\Service\MemberPause;
+use WSC\SuluClickLocal\Service\MemberTeardown;
+use WSC\SuluClickLocal\Service\MitgliedProvisioner;
+use WSC\SuluClickLocal\Service\ReviewPending;
 
 /**
  * Admin API for the member list and form. Only for users with the security context of MitgliedAdmin

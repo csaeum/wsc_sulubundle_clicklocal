@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Admin;
+namespace WSC\SuluClickLocal\Admin;
 
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItem;
@@ -23,15 +23,15 @@ use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 
 /**
- * "Schaufenster" under Settings: the general values of the installation (quotas, retention, time check).
+ * "ClickLocal" under Settings: the general values of the installation (quotas, retention, time check).
  */
 final class EinstellungenAdmin extends Admin
 {
-    public const SECURITY_CONTEXT = 'wsc.schaufenster.einstellungen';
+    public const SECURITY_CONTEXT = 'wsc.clicklocal.einstellungen';
 
-    public const RESOURCE_KEY = 'wsc_schaufenster_einstellungen';
+    public const RESOURCE_KEY = 'wsc_clicklocal_einstellungen';
 
-    public const VIEW = 'wsc_schaufenster.einstellungen';
+    public const VIEW = 'wsc_clicklocal.einstellungen';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
@@ -45,7 +45,7 @@ final class EinstellungenAdmin extends Admin
             return;
         }
 
-        $item = new NavigationItem('wsc_schaufenster.einstellungen');
+        $item = new NavigationItem('wsc_clicklocal.einstellungen');
         $item->setPosition(70);
         $item->setView(self::VIEW);
         ClickLocalNavigation::add($navigationItemCollection, $item);
@@ -63,14 +63,14 @@ final class EinstellungenAdmin extends Admin
         }
 
         $viewCollection->add(
-            $this->viewBuilderFactory->createResourceTabViewBuilder(self::VIEW, '/schaufenster-einstellungen/:id')
+            $this->viewBuilderFactory->createResourceTabViewBuilder(self::VIEW, '/clicklocal-einstellungen/:id')
                 ->setResourceKey(self::RESOURCE_KEY)
                 ->setAttributeDefault('id', 'allgemein'),
         );
         $viewCollection->add(
             $this->viewBuilderFactory->createFormViewBuilder(self::VIEW . '.details', '/details')
                 ->setResourceKey(self::RESOURCE_KEY)
-                ->setFormKey('wsc_schaufenster_einstellungen')
+                ->setFormKey('wsc_clicklocal_einstellungen')
                 ->setTabTitle('sulu_admin.details')
                 ->addToolbarActions($actions)
                 ->setParent(self::VIEW),
@@ -84,7 +84,7 @@ final class EinstellungenAdmin extends Admin
     {
         return [
             self::SULU_ADMIN_SECURITY_SYSTEM => [
-                'Schaufenster' => [
+                'ClickLocal' => [
                     self::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::EDIT],
                 ],
             ],

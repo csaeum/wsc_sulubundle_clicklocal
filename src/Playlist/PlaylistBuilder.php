@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,12 +11,12 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Playlist;
+namespace WSC\SuluClickLocal\Playlist;
 
 use Doctrine\ORM\EntityManagerInterface;
-use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Entity\SlideMonitor;
-use WSC\SuluSchaufenster\Entity\SlideStatus;
+use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Entity\SlideMonitor;
+use WSC\SuluClickLocal\Entity\SlideStatus;
 
 /**
  * Reads what may run on a monitor from the database. The order and the final check are in Playlist.

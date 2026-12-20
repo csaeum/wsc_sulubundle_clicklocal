@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\DBAL\Connection;
 
@@ -31,7 +31,7 @@ class EntryRetention
     public function count(int $days, \DateTimeImmutable $now): int
     {
         return (int) $this->connection->fetchOne(
-            'SELECT COUNT(*) FROM fo_dynamics WHERE created < ? AND formId IN (SELECT form_id FROM wsc_schaufenster_mitglieder WHERE form_id IS NOT NULL)',
+            'SELECT COUNT(*) FROM fo_dynamics WHERE created < ? AND formId IN (SELECT form_id FROM wsc_clicklocal_mitglieder WHERE form_id IS NOT NULL)',
             [$this->limit($days, $now)],
         );
     }
@@ -42,7 +42,7 @@ class EntryRetention
     public function purge(int $days, \DateTimeImmutable $now): int
     {
         return (int) $this->connection->executeStatement(
-            'DELETE FROM fo_dynamics WHERE created < ? AND formId IN (SELECT form_id FROM wsc_schaufenster_mitglieder WHERE form_id IS NOT NULL)',
+            'DELETE FROM fo_dynamics WHERE created < ? AND formId IN (SELECT form_id FROM wsc_clicklocal_mitglieder WHERE form_id IS NOT NULL)',
             [$this->limit($days, $now)],
         );
     }

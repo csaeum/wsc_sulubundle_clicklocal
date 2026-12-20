@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Admin;
+namespace WSC\SuluClickLocal\Tests\Admin;
 
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\AdminBundle\Admin\View\ViewBuilderFactoryInterface;
@@ -21,7 +21,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\User\InMemoryUser;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Yaml\Yaml;
-use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
+use WSC\SuluClickLocal\Admin\MeineOrganisationAdmin;
 
 /**
  * Every member needs their own form id on "Meine Organisation" (issue #93): Sulu shows "form in use by ..." to all
@@ -44,7 +44,7 @@ final class MeineOrganisationAdminTest extends TestCase
     public function testRouteAcceptsOnlyTheOwnIdPatterns(): void
     {
         $routes = Yaml::parseFile(\dirname(__DIR__, 2) . '/src/Resources/config/routing_admin_api.yaml');
-        foreach (['wsc_schaufenster.get_meine_organisation', 'wsc_schaufenster.put_meine_organisation'] as $name) {
+        foreach (['wsc_clicklocal.get_meine_organisation', 'wsc_clicklocal.put_meine_organisation'] as $name) {
             $pattern = '#^' . $routes[$name]['requirements']['id'] . '$#';
             foreach (['mein', 'mein-5', 'mein-123'] as $ok) {
                 $this->assertSame(1, \preg_match($pattern, $ok), $name . ' ' . $ok);

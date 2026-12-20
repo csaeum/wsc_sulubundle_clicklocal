@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Controller\Admin;
+namespace WSC\SuluClickLocal\Controller\Admin;
 
 use FOS\RestBundle\View\ViewHandlerInterface;
 use Psr\Log\LoggerInterface;
@@ -22,15 +22,15 @@ use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use WSC\SuluSchaufenster\Admin\MeineSlidesAdmin;
-use WSC\SuluSchaufenster\Dto\SlidePayload;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\Entity\Slide;
-use WSC\SuluSchaufenster\Entity\SlideStatus;
-use WSC\SuluSchaufenster\Service\MemberAccountResolver;
-use WSC\SuluSchaufenster\Service\MemberSlides;
-use WSC\SuluSchaufenster\Service\QuotaExceededException;
-use WSC\SuluSchaufenster\Service\ReviewNotifier;
+use WSC\SuluClickLocal\Admin\MeineSlidesAdmin;
+use WSC\SuluClickLocal\Dto\SlidePayload;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Entity\Slide;
+use WSC\SuluClickLocal\Entity\SlideStatus;
+use WSC\SuluClickLocal\Service\MemberAccountResolver;
+use WSC\SuluClickLocal\Service\MemberSlides;
+use WSC\SuluClickLocal\Service\QuotaExceededException;
+use WSC\SuluClickLocal\Service\ReviewNotifier;
 
 /**
  * Admin API of "Meine Slides". The member is always the one of the logged-in user, a request never names one.

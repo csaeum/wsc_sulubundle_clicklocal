@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Admin;
+namespace WSC\SuluClickLocal\Admin;
 
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItem;
@@ -29,11 +29,11 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  */
 final class MeineOrganisationAdmin extends Admin
 {
-    public const SECURITY_CONTEXT = 'wsc.schaufenster.meine_organisation';
+    public const SECURITY_CONTEXT = 'wsc.clicklocal.meine_organisation';
 
-    public const RESOURCE_KEY = 'wsc_schaufenster_meine_organisation';
+    public const RESOURCE_KEY = 'wsc_clicklocal_meine_organisation';
 
-    public const VIEW = 'wsc_schaufenster.meine_organisation';
+    public const VIEW = 'wsc_clicklocal.meine_organisation';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
@@ -48,7 +48,7 @@ final class MeineOrganisationAdmin extends Admin
             return;
         }
 
-        $item = new NavigationItem('wsc_schaufenster.meine_organisation');
+        $item = new NavigationItem('wsc_clicklocal.meine_organisation');
         $item->setPosition(10);
         $item->setIcon('su-house');
         $item->setView(self::VIEW);
@@ -75,7 +75,7 @@ final class MeineOrganisationAdmin extends Admin
         $viewCollection->add(
             $this->viewBuilderFactory->createFormViewBuilder(self::VIEW . '.details', '/details')
                 ->setResourceKey(self::RESOURCE_KEY)
-                ->setFormKey('wsc_schaufenster_meine_organisation')
+                ->setFormKey('wsc_clicklocal_meine_organisation')
                 ->setTabTitle('sulu_admin.details')
                 ->addToolbarActions($actions)
                 ->setParent(self::VIEW),
@@ -105,7 +105,7 @@ final class MeineOrganisationAdmin extends Admin
     {
         return [
             self::SULU_ADMIN_SECURITY_SYSTEM => [
-                'Schaufenster' => [
+                'ClickLocal' => [
                     self::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::EDIT],
                 ],
             ],

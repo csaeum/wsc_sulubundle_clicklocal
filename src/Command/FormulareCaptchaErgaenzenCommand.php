@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Command;
+namespace WSC\SuluClickLocal\Command;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Sulu\Bundle\FormBundle\Entity\Form;
@@ -21,10 +21,10 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\Service\MemberContactForm;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Service\MemberContactForm;
 
-#[AsCommand(name: 'schaufenster:formulare:captcha-ergaenzen', description: 'Adds the Altcha field to the contact forms of the members that have none (shows the number unless --apply is given)')]
+#[AsCommand(name: 'clicklocal:formulare:captcha-ergaenzen', description: 'Adds the Altcha field to the contact forms of the members that have none (shows the number unless --apply is given)')]
 final class FormulareCaptchaErgaenzenCommand extends Command
 {
     public function __construct(

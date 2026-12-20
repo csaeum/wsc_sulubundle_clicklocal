@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Controller\Admin;
+namespace WSC\SuluClickLocal\Controller\Admin;
 
 use FOS\RestBundle\View\ViewHandlerInterface;
 use Sulu\Component\Rest\AbstractRestController;
@@ -21,8 +21,8 @@ use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use WSC\SuluSchaufenster\Admin\SeitenPruefungAdmin;
-use WSC\SuluSchaufenster\Service\PageReview;
+use WSC\SuluClickLocal\Admin\SeitenPruefungAdmin;
+use WSC\SuluClickLocal\Service\PageReview;
 
 /**
  * Admin API of "Seiten prüfen". Only for users with the right of SeitenPruefungAdmin. Members without review

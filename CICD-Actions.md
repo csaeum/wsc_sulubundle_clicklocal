@@ -1,4 +1,4 @@
-# CI/CD – WSC Sulu Schaufenster Bundle
+# CI/CD – WSC Sulu ClickLocal Bundle
 
 Zwei Stufen nach `git.md`. Die Dateien stammen aus `wsc_sulubundle_walkeros`; die ausführliche Beschreibung der Werkzeuge, Prüfsummen und Design-Entscheidungen steht dort in `CICD-Actions.md`. Updates der Werkzeug-Versionen in allen eigenen Bundles gemeinsam machen.
 

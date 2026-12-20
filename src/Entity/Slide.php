@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Entity;
+namespace WSC\SuluClickLocal\Entity;
 
 /**
  * One picture that runs on the monitors. A slide of a member counts for the quotas X and Y; a slide of the
@@ -20,7 +20,7 @@ namespace WSC\SuluSchaufenster\Entity;
  */
 class Slide
 {
-    public const RESOURCE_KEY = 'wsc_schaufenster_slides';
+    public const RESOURCE_KEY = 'wsc_clicklocal_slides';
 
     // Set by Doctrine through reflection, never in code
     // @phpstan-ignore property.unusedType

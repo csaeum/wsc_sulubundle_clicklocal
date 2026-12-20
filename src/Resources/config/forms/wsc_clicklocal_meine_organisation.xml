@@ -2,12 +2,12 @@
 <form xmlns="http://schemas.sulu.io/template/template"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd">
-    <key>wsc_schaufenster_meine_organisation</key>
+    <key>wsc_clicklocal_meine_organisation</key>
 
     <properties>
         <property name="name" type="text_line" mandatory="true">
             <meta>
-                <title>wsc_schaufenster.org.name</title>
+                <title>wsc_clicklocal.org.name</title>
             </meta>
             <params>
                 <param name="headline" value="true"/>
@@ -16,23 +16,23 @@
 
         <section name="contact" colspan="12">
             <meta>
-                <title>wsc_schaufenster.org.contact</title>
+                <title>wsc_clicklocal.org.contact</title>
             </meta>
             <properties>
                 <property name="email" type="email" colspan="6">
                     <meta>
-                        <title>wsc_schaufenster.org.email</title>
+                        <title>wsc_clicklocal.org.email</title>
                     </meta>
                 </property>
                 <property name="phone" type="text_line" colspan="6">
                     <meta>
-                        <title>wsc_schaufenster.org.phone</title>
+                        <title>wsc_clicklocal.org.phone</title>
                     </meta>
                 </property>
                 <property name="website" type="text_line" colspan="12">
                     <meta>
-                        <title>wsc_schaufenster.org.website</title>
-                        <info_text>wsc_schaufenster.org.website_info</info_text>
+                        <title>wsc_clicklocal.org.website</title>
+                        <info_text>wsc_clicklocal.org.website_info</info_text>
                     </meta>
                 </property>
             </properties>
@@ -40,27 +40,27 @@
 
         <section name="address" colspan="12">
             <meta>
-                <title>wsc_schaufenster.org.address</title>
+                <title>wsc_clicklocal.org.address</title>
             </meta>
             <properties>
                 <property name="street" type="text_line" colspan="8">
                     <meta>
-                        <title>wsc_schaufenster.org.street</title>
+                        <title>wsc_clicklocal.org.street</title>
                     </meta>
                 </property>
                 <property name="number" type="text_line" colspan="4">
                     <meta>
-                        <title>wsc_schaufenster.org.number</title>
+                        <title>wsc_clicklocal.org.number</title>
                     </meta>
                 </property>
                 <property name="zip" type="text_line" colspan="4">
                     <meta>
-                        <title>wsc_schaufenster.org.zip</title>
+                        <title>wsc_clicklocal.org.zip</title>
                     </meta>
                 </property>
                 <property name="city" type="text_line" colspan="8">
                     <meta>
-                        <title>wsc_schaufenster.org.city</title>
+                        <title>wsc_clicklocal.org.city</title>
                     </meta>
                 </property>
             </properties>
@@ -68,13 +68,13 @@
 
         <section name="presentation" colspan="12">
             <meta>
-                <title>wsc_schaufenster.org.presentation</title>
+                <title>wsc_clicklocal.org.presentation</title>
             </meta>
             <properties>
                 <property name="logo" type="single_media_selection" colspan="6">
                     <meta>
-                        <title>wsc_schaufenster.org.logo</title>
-                        <info_text>wsc_schaufenster.org.logo_info</info_text>
+                        <title>wsc_clicklocal.org.logo</title>
+                        <info_text>wsc_clicklocal.org.logo_info</info_text>
                     </meta>
                     <params>
                         <param name="types" value="image"/>
@@ -82,8 +82,8 @@
                 </property>
                 <property name="categories" type="category_selection" colspan="6">
                     <meta>
-                        <title>wsc_schaufenster.org.categories</title>
-                        <info_text>wsc_schaufenster.org.categories_info</info_text>
+                        <title>wsc_clicklocal.org.categories</title>
+                        <info_text>wsc_clicklocal.org.categories_info</info_text>
                     </meta>
                     <params>
                         <param name="request_parameters" type="collection">

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Admin;
+namespace WSC\SuluClickLocal\Admin;
 
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItem;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItemCollection;
@@ -25,7 +25,7 @@ use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItemCollection;
  */
 final class ClickLocalNavigation
 {
-    public const NAME = 'wsc_schaufenster.clicklocal';
+    public const NAME = 'wsc_clicklocal.clicklocal';
 
     /**
      * Hängt den Punkt unter "ClickLocal" und legt den Hauptpunkt bei Bedarf an.

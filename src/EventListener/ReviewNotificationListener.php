@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\EventListener;
+namespace WSC\SuluClickLocal\EventListener;
 
 use Psr\Log\LoggerInterface;
 use Sulu\Component\Security\Authentication\UserInterface;
@@ -20,8 +20,8 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
-use WSC\SuluSchaufenster\Service\MemberAccountResolver;
-use WSC\SuluSchaufenster\Service\ReviewNotifier;
+use WSC\SuluClickLocal\Service\MemberAccountResolver;
+use WSC\SuluClickLocal\Service\ReviewNotifier;
 
 /**
  * After a member who needs a review has saved the page as draft, the admins get a mail. A mail that cannot be

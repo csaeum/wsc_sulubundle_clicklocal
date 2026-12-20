@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>wsc_clicklocal_seiten_pruefen</key>
+
+    <properties>
+        <property name="id" visibility="no" searchability="no" translation="sulu_admin.id">
+            <field-name>id</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Mitglied</entity-name>
+        </property>
+
+        <property name="organisation" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.pruefung.organisation">
+            <field-name>pageUuid</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Mitglied</entity-name>
+        </property>
+
+        <property name="statusLabel" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.slide.status">
+            <field-name>status</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Mitglied</entity-name>
+        </property>
+
+        <property name="updated" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.pruefung.updated">
+            <field-name>updatedAt</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Mitglied</entity-name>
+            <transformer type="datetime"/>
+        </property>
+    </properties>
+</list>

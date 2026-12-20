@@ -3,7 +3,7 @@
                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
 
-    <entity name="WSC\SuluSchaufenster\Entity\Mitglied" table="wsc_schaufenster_mitglieder">
+    <entity name="WSC\SuluClickLocal\Entity\Mitglied" table="wsc_clicklocal_mitglieder">
         <id name="id" type="integer" column="id">
             <generator strategy="AUTO"/>
         </id>
@@ -15,7 +15,7 @@
         <field name="pageUuid" column="page_uuid" type="string" length="36" nullable="true"/>
         <field name="formId" column="form_id" type="integer" nullable="true"/>
         <field name="roleId" column="role_id" type="integer" nullable="true"/>
-        <field name="status" column="status" type="string" length="16" enum-type="WSC\SuluSchaufenster\Entity\MitgliedStatus"/>
+        <field name="status" column="status" type="string" length="16" enum-type="WSC\SuluClickLocal\Entity\MitgliedStatus"/>
         <field name="maxSlides" column="max_slides" type="integer" nullable="true"/>
         <field name="maxSlidesPerMonitor" column="max_slides_per_monitor" type="integer" nullable="true"/>
         <field name="reviewRequired" column="review_required" type="boolean"/>

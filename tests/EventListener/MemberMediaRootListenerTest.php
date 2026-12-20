@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\EventListener;
+namespace WSC\SuluClickLocal\Tests\EventListener;
 
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
@@ -23,8 +23,8 @@ use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
-use WSC\SuluSchaufenster\EventListener\MemberMediaRootListener;
-use WSC\SuluSchaufenster\Service\MemberCollectionResolver;
+use WSC\SuluClickLocal\EventListener\MemberMediaRootListener;
+use WSC\SuluClickLocal\Service\MemberCollectionResolver;
 
 final class MemberMediaRootListenerTest extends TestCase
 {
