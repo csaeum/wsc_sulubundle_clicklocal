@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Form;
+namespace WSC\SuluClickLocal\Form;
 
 use Sulu\Bundle\FormBundle\Form\Type\DynamicFormType;
 use Symfony\Component\Form\AbstractTypeExtension;
@@ -58,7 +58,7 @@ final class DynamicFormTimeExtension extends AbstractTypeExtension
                 return;
             }
 
-            $form->addError(new FormError($this->translator->trans('form_too_fast', [], 'wsc_schaufenster_form')));
+            $form->addError(new FormError($this->translator->trans('form_too_fast', [], 'wsc_clicklocal_form')));
         });
     }
 }

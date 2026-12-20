@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,18 +11,18 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Sulu\Bundle\ContactBundle\Entity\Account;
 use Sulu\Bundle\SecurityBundle\UserManager\UserManager;
-use WSC\SuluSchaufenster\Dto\CsvRecord;
-use WSC\SuluSchaufenster\Dto\ImportPlan;
-use WSC\SuluSchaufenster\Dto\ImportResult;
-use WSC\SuluSchaufenster\Dto\ImportRow;
-use WSC\SuluSchaufenster\Dto\NewMember;
-use WSC\SuluSchaufenster\Dto\OrganisationPayload;
-use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluClickLocal\Dto\CsvRecord;
+use WSC\SuluClickLocal\Dto\ImportPlan;
+use WSC\SuluClickLocal\Dto\ImportResult;
+use WSC\SuluClickLocal\Dto\ImportRow;
+use WSC\SuluClickLocal\Dto\NewMember;
+use WSC\SuluClickLocal\Dto\OrganisationPayload;
+use WSC\SuluClickLocal\Entity\Mitglied;
 
 /**
  * Creates members from the lines of an import file, the same way as the admin form: organisation (with its
@@ -117,7 +117,7 @@ class MemberImporter
     public function apply(ImportPlan $plan, bool $sendInvitations): ImportResult
     {
         if ($sendInvitations && '' === $this->invitation->senderAddress()) {
-            throw new \InvalidArgumentException('Es ist keine Absenderadresse für die Einladung eingestellt: Parameter wsc_sulu_schaufenster.mail_sender (oder sulu_security.reset_password.mail.sender) setzen, oder ohne Einladungen importieren.');
+            throw new \InvalidArgumentException('Es ist keine Absenderadresse für die Einladung eingestellt: Parameter wsc_sulu_clicklocal.mail_sender (oder sulu_security.reset_password.mail.sender) setzen, oder ohne Einladungen importieren.');
         }
 
         $created = [];

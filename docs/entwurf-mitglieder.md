@@ -42,7 +42,7 @@ Getestet im DDEV (2026-11-25): Sulu-ACL pro Objekt trennt **Seiten** und **Medie
 |---|---|
 | Seite | Rolle `Mitglied-<id>` ohne Webspace-Rechte, ACL `view`+`edit` (+`live`, wenn `pruefungErforderlich` false) nur auf die eigene Seite. Kein `add`/`delete`/`security` |
 | Medien | eigene Sammlung je Mitglied, **ein** ACL-Eintrag für die Rolle des Mitglieds (Resource-Key `media`), die Rolle hat kein Recht auf alle Medien. Siehe Abschnitt 3a |
-| Organisation | **eigener Controller** `/admin/api/schaufenster/meine-organisation`, lädt/speichert nur den Account des angemeldeten Benutzers (Ermittlung über Contact, nie über eine ID aus dem Request) |
+| Organisation | **eigener Controller** `/admin/api/clicklocal/meine-organisation`, lädt/speichert nur den Account des angemeldeten Benutzers (Ermittlung über Contact, nie über eine ID aus dem Request) |
 | Formular-Einträge | eigener Controller/Filter nach `formId` (Milestone 4) |
 | Slides | Voter/Filter nach Mitglied (Milestone 5) |
 
@@ -76,13 +76,13 @@ Offen: Die flache Ordner-Liste (`flat=true`) nennt auch fremde Ordner (nur Namen
 - **Branchen:** Kategorie-Auswahl begrenzt auf einen Teilbaum (Wurzelkategorie per Config). Server-seitig prüft der Controller beim Speichern, dass alle IDs im Teilbaum liegen. Ob das Feld `rootKey` selbst anbietet, ist zu prüfen, die Serverprüfung bleibt in jedem Fall.
 - **Validierung:** E-Mail-Format, Webseite nur `http(s)://`, Längen, kein HTML.
 - **Sync zur Seite:** Beim Speichern übernimmt ein Service Adresse, Telefon, Web, Kategorien in die Seite (`street`, `postal_code`, `city`, `phone`, `website`, `excerpt.categories`) und geokodiert nicht automatisch (Standort wählt das Mitglied selbst auf der Karte). So bleibt eine Quelle der Wahrheit: der Account. Die Felder auf der Seite werden für Mitglieder schreibgeschützt (Template-Hinweis „über Meine Organisation ändern“).
-- Auswirkung: Die festen Felder in `schaufenster-mitglied-felder.xml` (Adresse, Telefon, Web) wandern in diesem Zuge aus dem Formular, die Seite liest sie aus dem Account. Das ist eine Änderung an den Templates aus Milestone 2 und wird im Issue #9/#10 abgestimmt.
+- Auswirkung: Die festen Felder in `clicklocal-mitglied-felder.xml` (Adresse, Telefon, Web) wandern in diesem Zuge aus dem Formular, die Seite liest sie aus dem Account. Das ist eine Änderung an den Templates aus Milestone 2 und wird im Issue #9/#10 abgestimmt.
 
 ### Umsetzung (Stand 2026-11-25)
 
 - Gebaut: Name, E-Mail, Telefon, Webseite, Adresse, Logo, Branchen. Social Media und der Sync zur Seite fehlen noch.
 - Die Organisation kommt immer aus dem angemeldeten Benutzer (Benutzer → Kontakt → Organisation → Mitglied), nie aus der Anfrage. Die ID in der URL ist ein fester Platzhalter.
-- Das Logo muss im eigenen Medienordner liegen. Branchen müssen unterhalb der Wurzelkategorie liegen (`wsc_sulu_schaufenster.category_root_key`, Standard `branchen`), serverseitig geprüft.
+- Das Logo muss im eigenen Medienordner liegen. Branchen müssen unterhalb der Wurzelkategorie liegen (`wsc_sulu_clicklocal.category_root_key`, Standard `branchen`), serverseitig geprüft.
 - **Kategorien:** Sulu kennt nur ein Recht für alle Kategorien. Mitglieder bekommen Lesen auf `sulu.settings.categories`, `MemberCategoryScopeListener` beschränkt alle ihre Anfragen auf die Branchen und sperrt Änderungen. News-Kategorien bleiben unsichtbar.
 - **Medien:** `MemberMediaRootListener` leitet Anfragen ohne Ordner auf den eigenen Ordner, reicht `parentId` an Sulus Rechteprüfung weiter und filtert die flache Ordnerliste (die Sulu nicht nach Rechten filtert) auf den Pfad zum eigenen Ordner. Ohne diesen Filter sieht das Mitglied fremde Ordner und landet nach dem Klick in einer Sackgasse (403, kein Weg zurück).
 - Bekannt: Die Schaltfläche „Add collection“ erscheint im eigenen Ordner, der Server lehnt das Anlegen aber ab.
@@ -105,14 +105,14 @@ Alles in **einer Transaktion** für die Datenbank. Die Seiten-API von Sulu commi
 
 `MitgliedProvisioner::provision(Mitglied, NewMember, bool $sendInvitation)` legt für ein bestehendes `Mitglied` in **einer Transaktion** an: Medienordner (`Mitgliederdaten/<Name>`), Rolle, Rechte, Seite (veröffentlicht), Kontakt, Benutzer. Danach wird die Einladung verschickt. Bricht ein Schritt ab, bleibt nichts halb angelegt zurück (getestet). Doppeltes Anlegen, vergebene E-Mail und fehlende Absenderadresse werden vorher abgewiesen.
 
-- **Rechte:** je Mitglied ein Eintrag auf den eigenen Ordner (Ansehen, Hinzufügen, Bearbeiten, Löschen), Ansehen auf `Mitgliederdaten` (um zum eigenen Ordner zu kommen) und auf die eigene Seite (Ansehen, Bearbeiten, Veröffentlichen). Rolle: `wsc.schaufenster.meine_organisation` (Ansehen, Bearbeiten) und Lesen auf `sulu.settings.categories`. Am Objekt anderer Mitglieder wird nichts eingetragen.
+- **Rechte:** je Mitglied ein Eintrag auf den eigenen Ordner (Ansehen, Hinzufügen, Bearbeiten, Löschen), Ansehen auf `Mitgliederdaten` (um zum eigenen Ordner zu kommen) und auf die eigene Seite (Ansehen, Bearbeiten, Veröffentlichen). Rolle: `wsc.clicklocal.meine_organisation` (Ansehen, Bearbeiten) und Lesen auf `sulu.settings.categories`. Am Objekt anderer Mitglieder wird nichts eingetragen.
 - **Seitenadresse:** `/mitglieder/<name>` aus dem Namen, bei Dublette mit Zähler (`-2`). Das Mitglied kann sie nicht ändern.
 - **Benutzer:** Benutzername ist die E-Mail-Adresse, Passwort zufällig und nie ausgegeben.
 - **Einladung:** Link zum Passwort-Setzen mit Sulus eigenem Mechanismus (gleiches Token-Hashing, `/admin/security/reset`), aber **14 Tage** gültig statt 24 Stunden. Der Token ist einmalig. Als Text-Mail, Vorlage `Resources/views/mail/invitation.txt.twig`.
-- **Befehl zum Testen:** `bin/adminconsole schaufenster:mitglied:provision <id> <email> <vorname> <nachname> [--no-mail]`.
-- **Einstellungen** (Parameter, je Installation überschreibbar): `wsc_sulu_schaufenster.webspace_key`, `members_parent_page_uuid` (Pflicht, Seite unter der die Mitglieder-Seiten liegen), `members_url_prefix`, `member_page_template`, `members_collection_key`, `invitation_validity`, `mail_sender`. Ohne gültige Absenderadresse wird keine Mail verschickt.
+- **Befehl zum Testen:** `bin/adminconsole clicklocal:mitglied:provision <id> <email> <vorname> <nachname> [--no-mail]`.
+- **Einstellungen** (Parameter, je Installation überschreibbar): `wsc_sulu_clicklocal.webspace_key`, `members_parent_page_uuid` (Pflicht, Seite unter der die Mitglieder-Seiten liegen), `members_url_prefix`, `member_page_template`, `members_collection_key`, `invitation_validity`, `mail_sender`. Ohne gültige Absenderadresse wird keine Mail verschickt.
 - **Noch offen:** Anbindung an das Admin-Formular (Kontaktperson erfassen) und an den CSV-Import, Kontaktformular (Milestone 4), Veröffentlichung nur als Entwurf bei Prüfpflicht, Admin-Ansicht der eigenen Seite für Mitglieder (die Seiten-Bearbeitung braucht eine eigene reduzierte Ansicht, das Recht auf die Seite allein öffnet sie noch nicht), Wiederholen der Einladung, Rückbau bei Löschen (#36/#12).
-- **Beim Einbinden ins Projekt:** `config/routes/wsc_schaufenster.yaml` mit `routing_admin_api.yaml` (Präfix `/admin/api`) und den Parameter `members_parent_page_uuid` setzen.
+- **Beim Einbinden ins Projekt:** `config/routes/wsc_clicklocal.yaml` mit `routing_admin_api.yaml` (Präfix `/admin/api`) und den Parameter `members_parent_page_uuid` setzen.
 
 ## 6. Deaktivieren und Löschen (#36, #12)
 

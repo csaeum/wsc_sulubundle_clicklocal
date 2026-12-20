@@ -2,30 +2,30 @@
 <form xmlns="http://schemas.sulu.io/template/template"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd">
-    <key>wsc_schaufenster_slide_pruefung_details</key>
+    <key>wsc_clicklocal_slide_pruefung_details</key>
 
     <properties>
         <property name="organisation" type="text_line" colspan="6" disabledCondition="true">
             <meta>
-                <title>wsc_schaufenster.pruefung.organisation</title>
+                <title>wsc_clicklocal.pruefung.organisation</title>
             </meta>
         </property>
 
         <property name="statusLabel" type="text_line" colspan="6" disabledCondition="true">
             <meta>
-                <title>wsc_schaufenster.slide.status</title>
+                <title>wsc_clicklocal.slide.status</title>
             </meta>
         </property>
 
         <property name="title" type="text_line" colspan="12" disabledCondition="true">
             <meta>
-                <title>wsc_schaufenster.slide.title</title>
+                <title>wsc_clicklocal.slide.title</title>
             </meta>
         </property>
 
         <property name="image" type="single_media_selection" colspan="12" disabledCondition="true">
             <meta>
-                <title>wsc_schaufenster.slide.image</title>
+                <title>wsc_clicklocal.slide.image</title>
             </meta>
             <params>
                 <param name="types" value="image"/>
@@ -34,38 +34,38 @@
 
         <property name="monitorNames" type="text_line" colspan="12" disabledCondition="true">
             <meta>
-                <title>wsc_schaufenster.slide.monitors</title>
+                <title>wsc_clicklocal.slide.monitors</title>
             </meta>
         </property>
 
         <property name="rejectionReason" type="text_area" colspan="12" disabledCondition="true" visibleCondition="rejectionReason != null">
             <meta>
-                <title>wsc_schaufenster.slide.rejection_reason</title>
+                <title>wsc_clicklocal.slide.rejection_reason</title>
             </meta>
         </property>
 
         <section name="decisionSection" colspan="12">
             <meta>
-                <title>wsc_schaufenster.pruefung.decision</title>
-                <info_text>wsc_schaufenster.pruefung.decision_info</info_text>
+                <title>wsc_clicklocal.pruefung.decision</title>
+                <info_text>wsc_clicklocal.pruefung.decision_info</info_text>
             </meta>
             <properties>
                 <property name="decision" type="single_select" colspan="12">
                     <meta>
-                        <title>wsc_schaufenster.pruefung.decision</title>
+                        <title>wsc_clicklocal.pruefung.decision</title>
                     </meta>
                     <params>
                         <param name="values" type="collection">
-                            <param name="freigeben"><meta><title>wsc_schaufenster.pruefung.approve</title></meta></param>
-                            <param name="ablehnen"><meta><title>wsc_schaufenster.pruefung.reject</title></meta></param>
-                            <param name="sperren"><meta><title>wsc_schaufenster.pruefung.block</title></meta></param>
+                            <param name="freigeben"><meta><title>wsc_clicklocal.pruefung.approve</title></meta></param>
+                            <param name="ablehnen"><meta><title>wsc_clicklocal.pruefung.reject</title></meta></param>
+                            <param name="sperren"><meta><title>wsc_clicklocal.pruefung.block</title></meta></param>
                         </param>
                     </params>
                 </property>
 
                 <property name="reason" type="text_area" colspan="12">
                     <meta>
-                        <title>wsc_schaufenster.pruefung.reason</title>
+                        <title>wsc_clicklocal.pruefung.reason</title>
                     </meta>
                 </property>
             </properties>

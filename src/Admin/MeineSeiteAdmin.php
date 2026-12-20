@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Admin;
+namespace WSC\SuluClickLocal\Admin;
 
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItem;
@@ -25,7 +25,7 @@ use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 use Sulu\Content\Infrastructure\Sulu\Admin\ContentViewBuilderFactoryInterface;
 use Sulu\Page\Domain\Model\PageInterface;
 use Symfony\Bundle\SecurityBundle\Security;
-use WSC\SuluSchaufenster\Service\MemberAccountResolver;
+use WSC\SuluClickLocal\Service\MemberAccountResolver;
 
 /**
  * "Meine Seite": the member edits the own page in a reduced admin. Sulu's page tabs are reused, but with an own
@@ -37,9 +37,9 @@ use WSC\SuluSchaufenster\Service\MemberAccountResolver;
  */
 final class MeineSeiteAdmin extends Admin
 {
-    public const SECURITY_CONTEXT = 'wsc.schaufenster.meine_seite';
+    public const SECURITY_CONTEXT = 'wsc.clicklocal.meine_seite';
 
-    public const VIEW = 'wsc_schaufenster.meine_seite';
+    public const VIEW = 'wsc_clicklocal.meine_seite';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
@@ -58,7 +58,7 @@ final class MeineSeiteAdmin extends Admin
             return;
         }
 
-        $item = new NavigationItem('wsc_schaufenster.meine_seite');
+        $item = new NavigationItem('wsc_clicklocal.meine_seite');
         $item->setPosition(20);
         $item->setIcon('su-document');
         $item->setView(self::VIEW);
@@ -111,7 +111,7 @@ final class MeineSeiteAdmin extends Admin
     {
         return [
             self::SULU_ADMIN_SECURITY_SYSTEM => [
-                'Schaufenster' => [
+                'ClickLocal' => [
                     self::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::EDIT, PermissionTypes::LIVE],
                 ],
             ],

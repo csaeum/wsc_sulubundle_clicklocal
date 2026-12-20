@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,13 +11,13 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Sulu\Bundle\FormBundle\Entity\Form;
 use Sulu\Bundle\FormBundle\Entity\FormField;
 use Sulu\Bundle\FormBundle\Manager\FormManager;
-use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluClickLocal\Entity\Mitglied;
 
 /**
  * The contact form of a member: one form of the Sulu form bundle per member, with fixed fields and the
@@ -52,7 +52,7 @@ class MemberContactForm
     {
         return [
             'title' => 'Kontakt: ' . $organisation,
-            'subject' => 'Anfrage über Ihre Seite im Schaufenster',
+            'subject' => 'Anfrage über Ihre Seite bei ClickLocal',
             'fromEmail' => $sender,
             'fromName' => $organisation,
             'toEmail' => $recipient,
@@ -146,7 +146,7 @@ class MemberContactForm
         }
         $sender = $this->invitation->senderAddress();
         if ('' === $sender) {
-            throw new \InvalidArgumentException('Für das Kontaktformular fehlt die Absenderadresse (Parameter wsc_sulu_schaufenster.mail_sender).');
+            throw new \InvalidArgumentException('Für das Kontaktformular fehlt die Absenderadresse (Parameter wsc_sulu_clicklocal.mail_sender).');
         }
 
         $form = $this->formManager->save($this->definition($mitglied->getAccount()->getName(), $recipient, $sender), $locale);

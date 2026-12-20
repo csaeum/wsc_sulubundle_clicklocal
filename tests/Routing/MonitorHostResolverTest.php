@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Routing;
+namespace WSC\SuluClickLocal\Tests\Routing;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
@@ -19,9 +19,9 @@ use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
-use WSC\SuluSchaufenster\Entity\Ausrichtung;
-use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Routing\MonitorHostResolver;
+use WSC\SuluClickLocal\Entity\Ausrichtung;
+use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Routing\MonitorHostResolver;
 
 final class MonitorHostResolverTest extends TestCase
 {

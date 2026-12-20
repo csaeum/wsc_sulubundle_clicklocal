@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -12,7 +12,7 @@ declare(strict_types=1);
  */
 
 $header = <<<'HEADER'
-This file is part of WSC Sulu Schaufenster Bundle.
+This file is part of WSC Sulu ClickLocal Bundle.
 
 (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
 

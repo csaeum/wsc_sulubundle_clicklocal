@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
@@ -23,9 +23,9 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Twig\Environment;
-use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
-use WSC\SuluSchaufenster\Admin\SlidePruefungAdmin;
-use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluClickLocal\Admin\MitgliedAdmin;
+use WSC\SuluClickLocal\Admin\SlidePruefungAdmin;
+use WSC\SuluClickLocal\Entity\Mitglied;
 
 /**
  * Tells the admins that a member who needs a review has saved a draft of the own page or has handed in a slide.
@@ -34,7 +34,7 @@ use WSC\SuluSchaufenster\Entity\Mitglied;
  * gets a copy.
  *
  * No mail storm: per kind (pages, slides) at most one mail every 15 minutes. What comes in during that time is
- * remembered by name and goes out in one summary mail, sent by the command schaufenster:pruefungen:melden
+ * remembered by name and goes out in one summary mail, sent by the command clicklocal:pruefungen:melden
  * (cron job at the host). Without the cron job the summary stays out, the numbers in the admin menu still show it.
  */
 class ReviewNotifier
@@ -76,7 +76,7 @@ class ReviewNotifier
         $name = $mitglied->getAccount()->getName();
         $link = $this->adminLink() . '#/webspaces/' . $this->webspaceKey . '/pages/' . $this->locale . '/' . $mitglied->getPageUuid();
 
-        return $this->announce(self::KIND_PAGES, MitgliedAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Seite von ' . $name, '@WSCSuluSchaufenster/mail/review.txt.twig', ['organisation' => $name, 'link' => $link]);
+        return $this->announce(self::KIND_PAGES, MitgliedAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Seite von ' . $name, '@WSCSuluClickLocal/mail/review.txt.twig', ['organisation' => $name, 'link' => $link]);
     }
 
     /**
@@ -88,7 +88,7 @@ class ReviewNotifier
     {
         $name = $mitglied->getAccount()->getName();
 
-        return $this->announce(self::KIND_SLIDES, SlidePruefungAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Slide von ' . $name, '@WSCSuluSchaufenster/mail/slide_review.txt.twig', [
+        return $this->announce(self::KIND_SLIDES, SlidePruefungAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Slide von ' . $name, '@WSCSuluClickLocal/mail/slide_review.txt.twig', [
             'organisation' => $name,
             'link' => $this->adminLink() . '#/slides-pruefen',
         ]);
@@ -120,7 +120,7 @@ class ReviewNotifier
         }
 
         $sent = 0;
-        $this->cache->get('wsc_schaufenster_review_' . $kind, function (ItemInterface $item) use ($sender, $recipients, $subject, $template, $vars, &$sent): bool {
+        $this->cache->get('wsc_clicklocal_review_' . $kind, function (ItemInterface $item) use ($sender, $recipients, $subject, $template, $vars, &$sent): bool {
             $item->expiresAfter(self::WINDOW_SECONDS);
             $this->mailer->send((new Email())->from($sender)->to(...$recipients)->subject($subject)->text($this->twig->render($template, $vars)));
             $sent = \count($recipients);
@@ -145,16 +145,16 @@ class ReviewNotifier
         }
 
         $sent = 0;
-        $this->cache->get('wsc_schaufenster_review_' . $kind, function (ItemInterface $item) use ($kind, $names, $sender, $recipients, $what, $anchor, &$sent): bool {
+        $this->cache->get('wsc_clicklocal_review_' . $kind, function (ItemInterface $item) use ($kind, $names, $sender, $recipients, $what, $anchor, &$sent): bool {
             $item->expiresAfter(self::WINDOW_SECONDS);
             $this->mailer->send(
                 (new Email())
                     ->from($sender)
                     ->to(...$recipients)
                     ->subject('Zu prüfen: ' . $what . ' von ' . \count($names) . ' Mitgliedern')
-                    ->text($this->twig->render('@WSCSuluSchaufenster/mail/review_summary.txt.twig', ['what' => $what, 'names' => $names, 'link' => $this->adminLink() . $anchor])),
+                    ->text($this->twig->render('@WSCSuluClickLocal/mail/review_summary.txt.twig', ['what' => $what, 'names' => $names, 'link' => $this->adminLink() . $anchor])),
             );
-            $this->cache->delete('wsc_schaufenster_review_held_' . $kind);
+            $this->cache->delete('wsc_clicklocal_review_held_' . $kind);
             $sent = \count($names);
 
             return true;
@@ -168,8 +168,8 @@ class ReviewNotifier
         $names = $this->held($kind);
         if (!\in_array($name, $names, true)) {
             $names[] = $name;
-            $this->cache->delete('wsc_schaufenster_review_held_' . $kind);
-            $this->cache->get('wsc_schaufenster_review_held_' . $kind, static fn (): array => $names);
+            $this->cache->delete('wsc_clicklocal_review_held_' . $kind);
+            $this->cache->get('wsc_clicklocal_review_held_' . $kind, static fn (): array => $names);
         }
     }
 
@@ -179,7 +179,7 @@ class ReviewNotifier
     private function held(string $kind): array
     {
         /** @var list<string> $names */
-        $names = $this->cache->get('wsc_schaufenster_review_held_' . $kind, static fn (): array => []);
+        $names = $this->cache->get('wsc_clicklocal_review_held_' . $kind, static fn (): array => []);
 
         return $names;
     }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,11 +11,11 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Sulu\Bundle\SecurityBundle\Entity\User;
-use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluClickLocal\Entity\Mitglied;
 
 /**
  * Sends the invitation of a member again, with a new link (the old one is replaced, a token works once).
@@ -40,7 +40,7 @@ class InvitationResender
             throw new \InvalidArgumentException('Für dieses Mitglied wurden noch keine Benutzer angelegt.');
         }
         if ('' === $this->invitation->senderAddress()) {
-            throw new \InvalidArgumentException('Es ist keine Absenderadresse für die Einladung eingestellt: Parameter wsc_sulu_schaufenster.mail_sender (oder sulu_security.reset_password.mail.sender) setzen.');
+            throw new \InvalidArgumentException('Es ist keine Absenderadresse für die Einladung eingestellt: Parameter wsc_sulu_clicklocal.mail_sender (oder sulu_security.reset_password.mail.sender) setzen.');
         }
 
         $pending = $this->pendingUsers($mitglied);

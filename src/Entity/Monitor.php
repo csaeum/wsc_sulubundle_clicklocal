@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Entity;
+namespace WSC\SuluClickLocal\Entity;
 
 /**
  * A screen that shows the slides (in a shop window, in the town hall). The identifier is the sub domain the
@@ -19,7 +19,7 @@ namespace WSC\SuluSchaufenster\Entity;
  */
 class Monitor
 {
-    public const RESOURCE_KEY = 'wsc_schaufenster_monitore';
+    public const RESOURCE_KEY = 'wsc_clicklocal_monitore';
 
     public const DEFAULT_INTERVAL = 5;
 

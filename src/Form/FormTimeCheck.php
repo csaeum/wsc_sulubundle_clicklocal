@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,9 +11,9 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Form;
+namespace WSC\SuluClickLocal\Form;
 
-use WSC\SuluSchaufenster\Service\GeneralSettings;
+use WSC\SuluClickLocal\Service\GeneralSettings;
 
 /**
  * Time check against spam bots: the form carries a signed time stamp from the moment it was built, and a
@@ -56,6 +56,6 @@ class FormTimeCheck
 
     private function signature(int $issued): string
     {
-        return \hash_hmac('sha256', 'wsc-schaufenster-form-time|' . $issued, $this->secret);
+        return \hash_hmac('sha256', 'wsc-clicklocal-form-time|' . $issued, $this->secret);
     }
 }

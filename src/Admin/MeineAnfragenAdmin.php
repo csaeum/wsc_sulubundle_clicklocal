@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Admin;
+namespace WSC\SuluClickLocal\Admin;
 
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItem;
@@ -29,11 +29,11 @@ use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
  */
 final class MeineAnfragenAdmin extends Admin
 {
-    public const SECURITY_CONTEXT = 'wsc.schaufenster.meine_anfragen';
+    public const SECURITY_CONTEXT = 'wsc.clicklocal.meine_anfragen';
 
-    public const RESOURCE_KEY = 'wsc_schaufenster_meine_anfragen';
+    public const RESOURCE_KEY = 'wsc_clicklocal_meine_anfragen';
 
-    public const VIEW = 'wsc_schaufenster.meine_anfragen';
+    public const VIEW = 'wsc_clicklocal.meine_anfragen';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
@@ -47,7 +47,7 @@ final class MeineAnfragenAdmin extends Admin
             return;
         }
 
-        $item = new NavigationItem('wsc_schaufenster.meine_anfragen');
+        $item = new NavigationItem('wsc_clicklocal.meine_anfragen');
         $item->setPosition(12);
         $item->setIcon('su-envelope');
         $item->setView(self::VIEW);
@@ -69,7 +69,7 @@ final class MeineAnfragenAdmin extends Admin
             $this->viewBuilderFactory->createListViewBuilder(self::VIEW, '/meine-anfragen')
                 ->setResourceKey(self::RESOURCE_KEY)
                 ->setListKey(self::RESOURCE_KEY)
-                ->setTitle('wsc_schaufenster.meine_anfragen')
+                ->setTitle('wsc_clicklocal.meine_anfragen')
                 ->addListAdapters(['table'])
                 ->addToolbarActions($actions),
         );
@@ -82,7 +82,7 @@ final class MeineAnfragenAdmin extends Admin
     {
         return [
             self::SULU_ADMIN_SECURITY_SYSTEM => [
-                'Schaufenster' => [
+                'ClickLocal' => [
                     self::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::DELETE],
                 ],
             ],

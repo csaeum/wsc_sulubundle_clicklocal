@@ -3,7 +3,7 @@
                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
 
-    <entity name="WSC\SuluSchaufenster\Entity\Einstellungen" table="wsc_schaufenster_einstellungen">
+    <entity name="WSC\SuluClickLocal\Entity\Einstellungen" table="wsc_clicklocal_einstellungen">
         <id name="id" type="integer" column="id">
             <generator strategy="NONE"/>
         </id>

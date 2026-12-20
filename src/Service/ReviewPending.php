@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
@@ -57,7 +57,7 @@ class ReviewPending
         }
 
         $rows = $this->connection->fetchAllKeyValue(
-            'SELECT m.id, d.changed FROM wsc_schaufenster_mitglieder m'
+            'SELECT m.id, d.changed FROM wsc_clicklocal_mitglieder m'
             . ' JOIN pa_page_dimension_contents d ON d.pageUuid = m.page_uuid COLLATE utf8mb4_unicode_ci AND d.stage = \'draft\' AND d.locale = ? AND d.version = 0'
             . ' LEFT JOIN pa_page_dimension_contents l ON l.pageUuid = m.page_uuid COLLATE utf8mb4_unicode_ci AND l.stage = \'live\' AND l.locale = ? AND l.version = 0'
             . ' WHERE m.id IN (?) AND m.status = \'aktiv\' AND m.review_required = 1'

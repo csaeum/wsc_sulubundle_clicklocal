@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>wsc_clicklocal_slides_pruefen</key>
+
+    <properties>
+        <property name="id" visibility="no" searchability="no" translation="sulu_admin.id">
+            <field-name>id</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+        </property>
+
+        <property name="organisation" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.pruefung.organisation">
+            <field-name>title</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+        </property>
+
+        <property name="title" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.slide.title">
+            <field-name>title</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+        </property>
+
+        <property name="statusLabel" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.slide.status">
+            <field-name>status</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+        </property>
+
+        <property name="monitorNames" visibility="yes" searchability="no" sortable="false" translation="wsc_clicklocal.slide.monitors">
+            <field-name>title</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+        </property>
+
+        <property name="updated" visibility="yes" searchability="no" sortable="false" translation="wsc_clicklocal.pruefung.updated">
+            <field-name>updatedAt</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+            <transformer type="datetime"/>
+        </property>
+    </properties>
+</list>

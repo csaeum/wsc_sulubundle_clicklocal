@@ -1,228 +1,228 @@
-# Admin API of the WSC Sulu Schaufenster Bundle. Import in the project under the Sulu admin API prefix:
-#   resource: '@WSCSuluSchaufensterBundle/Resources/config/routing_admin_api.yaml'
+# Admin API of the WSC Sulu ClickLocal Bundle. Import in the project under the Sulu admin API prefix:
+#   resource: '@WSCSuluClickLocalBundle/Resources/config/routing_admin_api.yaml'
 #   prefix: /admin/api
 
-wsc_schaufenster.get_mitglieder:
-    path: /schaufenster/mitglieder.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MitgliedController::cgetAction
+wsc_clicklocal.get_mitglieder:
+    path: /clicklocal/mitglieder.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MitgliedController::cgetAction
     methods: GET
     defaults: { _format: json }
 
-wsc_schaufenster.get_mitglied:
-    path: /schaufenster/mitglieder/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MitgliedController::getAction
+wsc_clicklocal.get_mitglied:
+    path: /clicklocal/mitglieder/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MitgliedController::getAction
     methods: GET
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.post_mitglied:
-    path: /schaufenster/mitglieder.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MitgliedController::postAction
+wsc_clicklocal.post_mitglied:
+    path: /clicklocal/mitglieder.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MitgliedController::postAction
     methods: POST
     defaults: { _format: json }
 
-wsc_schaufenster.put_mitglied:
-    path: /schaufenster/mitglieder/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MitgliedController::putAction
+wsc_clicklocal.put_mitglied:
+    path: /clicklocal/mitglieder/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MitgliedController::putAction
     methods: PUT
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.delete_mitglied:
-    path: /schaufenster/mitglieder/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MitgliedController::deleteAction
+wsc_clicklocal.delete_mitglied:
+    path: /clicklocal/mitglieder/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MitgliedController::deleteAction
     methods: DELETE
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.get_meine_organisation:
-    path: /schaufenster/meine-organisation/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MeineOrganisationController::getAction
+wsc_clicklocal.get_meine_organisation:
+    path: /clicklocal/meine-organisation/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MeineOrganisationController::getAction
     methods: GET
     requirements: { id: 'mein(-[0-9]+)?' }
     defaults: { _format: json }
 
-wsc_schaufenster.put_meine_organisation:
-    path: /schaufenster/meine-organisation/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MeineOrganisationController::putAction
+wsc_clicklocal.put_meine_organisation:
+    path: /clicklocal/meine-organisation/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MeineOrganisationController::putAction
     methods: PUT
     requirements: { id: 'mein(-[0-9]+)?' }
     defaults: { _format: json }
 
-wsc_schaufenster.get_meine_anfragen:
-    path: /schaufenster/meine-anfragen.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MeineAnfragenController::cgetAction
+wsc_clicklocal.get_meine_anfragen:
+    path: /clicklocal/meine-anfragen.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MeineAnfragenController::cgetAction
     methods: GET
     defaults: { _format: json }
 
-wsc_schaufenster.delete_meine_anfrage:
-    path: /schaufenster/meine-anfragen/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MeineAnfragenController::deleteAction
+wsc_clicklocal.delete_meine_anfrage:
+    path: /clicklocal/meine-anfragen/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MeineAnfragenController::deleteAction
     methods: DELETE
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.get_einstellungen:
-    path: /schaufenster/einstellungen/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\EinstellungenController::getAction
+wsc_clicklocal.get_einstellungen:
+    path: /clicklocal/einstellungen/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\EinstellungenController::getAction
     methods: GET
     requirements: { id: 'allgemein' }
     defaults: { _format: json }
 
-wsc_schaufenster.put_einstellungen:
-    path: /schaufenster/einstellungen/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\EinstellungenController::putAction
+wsc_clicklocal.put_einstellungen:
+    path: /clicklocal/einstellungen/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\EinstellungenController::putAction
     methods: PUT
     requirements: { id: 'allgemein' }
     defaults: { _format: json }
 
-wsc_schaufenster.get_monitore:
-    path: /schaufenster/monitore.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MonitorController::cgetAction
+wsc_clicklocal.get_monitore:
+    path: /clicklocal/monitore.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MonitorController::cgetAction
     methods: GET
     defaults: { _format: json }
 
-wsc_schaufenster.get_monitor:
-    path: /schaufenster/monitore/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MonitorController::getAction
+wsc_clicklocal.get_monitor:
+    path: /clicklocal/monitore/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MonitorController::getAction
     methods: GET
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.post_monitor:
-    path: /schaufenster/monitore.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MonitorController::postAction
+wsc_clicklocal.post_monitor:
+    path: /clicklocal/monitore.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MonitorController::postAction
     methods: POST
     defaults: { _format: json }
 
-wsc_schaufenster.put_monitor:
-    path: /schaufenster/monitore/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MonitorController::putAction
+wsc_clicklocal.put_monitor:
+    path: /clicklocal/monitore/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MonitorController::putAction
     methods: PUT
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.delete_monitor:
-    path: /schaufenster/monitore/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MonitorController::deleteAction
+wsc_clicklocal.delete_monitor:
+    path: /clicklocal/monitore/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MonitorController::deleteAction
     methods: DELETE
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.get_meine_slides:
-    path: /schaufenster/meine-slides.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MeineSlidesController::cgetAction
+wsc_clicklocal.get_meine_slides:
+    path: /clicklocal/meine-slides.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MeineSlidesController::cgetAction
     methods: GET
     defaults: { _format: json }
 
-wsc_schaufenster.get_meine_slide:
-    path: /schaufenster/meine-slides/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MeineSlidesController::getAction
+wsc_clicklocal.get_meine_slide:
+    path: /clicklocal/meine-slides/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MeineSlidesController::getAction
     methods: GET
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.post_meine_slide:
-    path: /schaufenster/meine-slides.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MeineSlidesController::postAction
+wsc_clicklocal.post_meine_slide:
+    path: /clicklocal/meine-slides.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MeineSlidesController::postAction
     methods: POST
     defaults: { _format: json }
 
-wsc_schaufenster.put_meine_slide:
-    path: /schaufenster/meine-slides/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MeineSlidesController::putAction
+wsc_clicklocal.put_meine_slide:
+    path: /clicklocal/meine-slides/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MeineSlidesController::putAction
     methods: PUT
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.delete_meine_slide:
-    path: /schaufenster/meine-slides/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MeineSlidesController::deleteAction
+wsc_clicklocal.delete_meine_slide:
+    path: /clicklocal/meine-slides/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MeineSlidesController::deleteAction
     methods: DELETE
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.get_meine_monitore:
-    path: /schaufenster/meine-monitore.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\MeineMonitoreController::cgetAction
+wsc_clicklocal.get_meine_monitore:
+    path: /clicklocal/meine-monitore.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\MeineMonitoreController::cgetAction
     methods: GET
     defaults: { _format: json }
 
-wsc_schaufenster.get_admin_slides:
-    path: /schaufenster/admin-slides.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\AdminSlidesController::cgetAction
+wsc_clicklocal.get_admin_slides:
+    path: /clicklocal/admin-slides.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\AdminSlidesController::cgetAction
     methods: GET
     defaults: { _format: json }
 
-wsc_schaufenster.get_admin_slide:
-    path: /schaufenster/admin-slides/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\AdminSlidesController::getAction
+wsc_clicklocal.get_admin_slide:
+    path: /clicklocal/admin-slides/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\AdminSlidesController::getAction
     methods: GET
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.post_admin_slide:
-    path: /schaufenster/admin-slides.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\AdminSlidesController::postAction
+wsc_clicklocal.post_admin_slide:
+    path: /clicklocal/admin-slides.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\AdminSlidesController::postAction
     methods: POST
     defaults: { _format: json }
 
-wsc_schaufenster.put_admin_slide:
-    path: /schaufenster/admin-slides/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\AdminSlidesController::putAction
+wsc_clicklocal.put_admin_slide:
+    path: /clicklocal/admin-slides/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\AdminSlidesController::putAction
     methods: PUT
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.delete_admin_slide:
-    path: /schaufenster/admin-slides/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\AdminSlidesController::deleteAction
+wsc_clicklocal.delete_admin_slide:
+    path: /clicklocal/admin-slides/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\AdminSlidesController::deleteAction
     methods: DELETE
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.get_slides_pruefen:
-    path: /schaufenster/slides-pruefen.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\SlidePruefungController::cgetAction
+wsc_clicklocal.get_slides_pruefen:
+    path: /clicklocal/slides-pruefen.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\SlidePruefungController::cgetAction
     methods: GET
     defaults: { _format: json }
 
-wsc_schaufenster.get_slide_pruefung:
-    path: /schaufenster/slides-pruefen/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\SlidePruefungController::getAction
+wsc_clicklocal.get_slide_pruefung:
+    path: /clicklocal/slides-pruefen/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\SlidePruefungController::getAction
     methods: GET
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.put_slide_pruefung:
-    path: /schaufenster/slides-pruefen/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\SlidePruefungController::putAction
+wsc_clicklocal.put_slide_pruefung:
+    path: /clicklocal/slides-pruefen/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\SlidePruefungController::putAction
     methods: PUT
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.get_protokoll:
-    path: /schaufenster/protokoll.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\ProtokollController::cgetAction
+wsc_clicklocal.get_protokoll:
+    path: /clicklocal/protokoll.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\ProtokollController::cgetAction
     methods: GET
     defaults: { _format: json }
 
-wsc_schaufenster.get_seiten_pruefen:
-    path: /schaufenster/seiten-pruefen.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\SeitenPruefungController::cgetAction
+wsc_clicklocal.get_seiten_pruefen:
+    path: /clicklocal/seiten-pruefen.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\SeitenPruefungController::cgetAction
     methods: GET
     defaults: { _format: json }
 
-wsc_schaufenster.get_seite_pruefung:
-    path: /schaufenster/seiten-pruefen/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\SeitenPruefungController::getAction
+wsc_clicklocal.get_seite_pruefung:
+    path: /clicklocal/seiten-pruefen/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\SeitenPruefungController::getAction
     methods: GET
     requirements: { id: '\d+' }
     defaults: { _format: json }
 
-wsc_schaufenster.put_seite_pruefung:
-    path: /schaufenster/seiten-pruefen/{id}.{_format}
-    controller: WSC\SuluSchaufenster\Controller\Admin\SeitenPruefungController::putAction
+wsc_clicklocal.put_seite_pruefung:
+    path: /clicklocal/seiten-pruefen/{id}.{_format}
+    controller: WSC\SuluClickLocal\Controller\Admin\SeitenPruefungController::putAction
     methods: PUT
     requirements: { id: '\d+' }
     defaults: { _format: json }

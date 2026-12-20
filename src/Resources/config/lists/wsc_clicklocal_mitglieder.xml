@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>wsc_clicklocal_mitglieder</key>
+
+    <joins name="account">
+        <join>
+            <entity-name>account</entity-name>
+            <field-name>WSC\SuluClickLocal\Entity\Mitglied.account</field-name>
+        </join>
+    </joins>
+
+    <properties>
+        <property name="id" visibility="no" searchability="yes" translation="sulu_admin.id">
+            <field-name>id</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Mitglied</entity-name>
+        </property>
+
+        <property name="name" visibility="always" searchability="yes" translation="wsc_clicklocal.organisation">
+            <field-name>name</field-name>
+            <entity-name>account</entity-name>
+            <joins ref="account"/>
+        </property>
+
+        <property name="status" visibility="always" searchability="no" translation="wsc_clicklocal.status">
+            <field-name>status</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Mitglied</entity-name>
+            <transformer type="translation">
+                <params>
+                    <param name="prefix" value="wsc_clicklocal.status_"/>
+                </params>
+            </transformer>
+        </property>
+
+        <property name="pendingReview" visibility="always" searchability="no" translation="wsc_clicklocal.pending_review">
+            <field-name>reviewRequired</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Mitglied</entity-name>
+        </property>
+
+        <property name="maxSlides" visibility="yes" searchability="no" translation="wsc_clicklocal.max_slides">
+            <field-name>maxSlides</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Mitglied</entity-name>
+            <transformer type="number"/>
+        </property>
+
+        <property name="maxSlidesPerMonitor" visibility="yes" searchability="no" translation="wsc_clicklocal.max_slides_per_monitor">
+            <field-name>maxSlidesPerMonitor</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Mitglied</entity-name>
+            <transformer type="number"/>
+        </property>
+
+        <property name="reviewRequired" visibility="yes" searchability="no" translation="wsc_clicklocal.review_required">
+            <field-name>reviewRequired</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Mitglied</entity-name>
+            <transformer type="bool"/>
+        </property>
+    </properties>
+</list>

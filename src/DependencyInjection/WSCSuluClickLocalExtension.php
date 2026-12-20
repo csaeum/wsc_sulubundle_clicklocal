@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,34 +11,34 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\DependencyInjection;
+namespace WSC\SuluClickLocal\DependencyInjection;
 
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
-use WSC\SuluSchaufenster\Admin\AdminSlidesAdmin;
-use WSC\SuluSchaufenster\Admin\EinstellungenAdmin;
-use WSC\SuluSchaufenster\Admin\MeineAnfragenAdmin;
-use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
-use WSC\SuluSchaufenster\Admin\MeineSlidesAdmin;
-use WSC\SuluSchaufenster\Admin\MitgliedAdmin;
-use WSC\SuluSchaufenster\Admin\MonitorAdmin;
-use WSC\SuluSchaufenster\Admin\ProtokollAdmin;
-use WSC\SuluSchaufenster\Admin\SeitenPruefungAdmin;
-use WSC\SuluSchaufenster\Admin\SlidePruefungAdmin;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\Entity\Monitor;
+use WSC\SuluClickLocal\Admin\AdminSlidesAdmin;
+use WSC\SuluClickLocal\Admin\EinstellungenAdmin;
+use WSC\SuluClickLocal\Admin\MeineAnfragenAdmin;
+use WSC\SuluClickLocal\Admin\MeineOrganisationAdmin;
+use WSC\SuluClickLocal\Admin\MeineSlidesAdmin;
+use WSC\SuluClickLocal\Admin\MitgliedAdmin;
+use WSC\SuluClickLocal\Admin\MonitorAdmin;
+use WSC\SuluClickLocal\Admin\ProtokollAdmin;
+use WSC\SuluClickLocal\Admin\SeitenPruefungAdmin;
+use WSC\SuluClickLocal\Admin\SlidePruefungAdmin;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Entity\Monitor;
 
 /**
  * Registers services, bundle migrations and the admin resources (lists, forms, routes of the member resource).
  */
-final class WSCSuluSchaufensterExtension extends Extension implements PrependExtensionInterface
+final class WSCSuluClickLocalExtension extends Extension implements PrependExtensionInterface
 {
-    public const ALIAS = 'wsc_sulu_schaufenster';
+    public const ALIAS = 'wsc_sulu_clicklocal';
 
-    public const MIGRATIONS_NAMESPACE = 'WSC\\SuluSchaufenster\\Migrations';
+    public const MIGRATIONS_NAMESPACE = 'WSC\\SuluClickLocal\\Migrations';
 
     public function prepend(ContainerBuilder $container): void
     {
@@ -79,8 +79,8 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                 'resources' => [
                     Mitglied::RESOURCE_KEY => [
                         'routes' => [
-                            'list' => 'wsc_schaufenster.get_mitglieder',
-                            'detail' => 'wsc_schaufenster.get_mitglied',
+                            'list' => 'wsc_clicklocal.get_mitglieder',
+                            'detail' => 'wsc_clicklocal.get_mitglied',
                         ],
                         'views' => [
                             'list' => MitgliedAdmin::LIST_VIEW,
@@ -89,8 +89,8 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                     ],
                     Monitor::RESOURCE_KEY => [
                         'routes' => [
-                            'list' => 'wsc_schaufenster.get_monitore',
-                            'detail' => 'wsc_schaufenster.get_monitor',
+                            'list' => 'wsc_clicklocal.get_monitore',
+                            'detail' => 'wsc_clicklocal.get_monitor',
                         ],
                         'views' => [
                             'list' => MonitorAdmin::LIST_VIEW,
@@ -99,8 +99,8 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                     ],
                     MeineSlidesAdmin::RESOURCE_KEY => [
                         'routes' => [
-                            'list' => 'wsc_schaufenster.get_meine_slides',
-                            'detail' => 'wsc_schaufenster.get_meine_slide',
+                            'list' => 'wsc_clicklocal.get_meine_slides',
+                            'detail' => 'wsc_clicklocal.get_meine_slide',
                         ],
                         'views' => [
                             'list' => MeineSlidesAdmin::LIST_VIEW,
@@ -109,8 +109,8 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                     ],
                     SlidePruefungAdmin::RESOURCE_KEY => [
                         'routes' => [
-                            'list' => 'wsc_schaufenster.get_slides_pruefen',
-                            'detail' => 'wsc_schaufenster.get_slide_pruefung',
+                            'list' => 'wsc_clicklocal.get_slides_pruefen',
+                            'detail' => 'wsc_clicklocal.get_slide_pruefung',
                         ],
                         'views' => [
                             'list' => SlidePruefungAdmin::LIST_VIEW,
@@ -119,8 +119,8 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                     ],
                     SeitenPruefungAdmin::RESOURCE_KEY => [
                         'routes' => [
-                            'list' => 'wsc_schaufenster.get_seiten_pruefen',
-                            'detail' => 'wsc_schaufenster.get_seite_pruefung',
+                            'list' => 'wsc_clicklocal.get_seiten_pruefen',
+                            'detail' => 'wsc_clicklocal.get_seite_pruefung',
                         ],
                         'views' => [
                             'list' => SeitenPruefungAdmin::LIST_VIEW,
@@ -129,13 +129,13 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                     ],
                     ProtokollAdmin::RESOURCE_KEY => [
                         'routes' => [
-                            'list' => 'wsc_schaufenster.get_protokoll',
+                            'list' => 'wsc_clicklocal.get_protokoll',
                         ],
                     ],
                     AdminSlidesAdmin::RESOURCE_KEY => [
                         'routes' => [
-                            'list' => 'wsc_schaufenster.get_admin_slides',
-                            'detail' => 'wsc_schaufenster.get_admin_slide',
+                            'list' => 'wsc_clicklocal.get_admin_slides',
+                            'detail' => 'wsc_clicklocal.get_admin_slide',
                         ],
                         'views' => [
                             'list' => AdminSlidesAdmin::LIST_VIEW,
@@ -144,18 +144,18 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                     ],
                     MeineSlidesAdmin::MONITORS_RESOURCE_KEY => [
                         'routes' => [
-                            'list' => 'wsc_schaufenster.get_meine_monitore',
+                            'list' => 'wsc_clicklocal.get_meine_monitore',
                         ],
                     ],
                     MeineAnfragenAdmin::RESOURCE_KEY => [
                         'routes' => [
-                            'list' => 'wsc_schaufenster.get_meine_anfragen',
-                            'detail' => 'wsc_schaufenster.delete_meine_anfrage',
+                            'list' => 'wsc_clicklocal.get_meine_anfragen',
+                            'detail' => 'wsc_clicklocal.delete_meine_anfrage',
                         ],
                     ],
                     EinstellungenAdmin::RESOURCE_KEY => [
                         'routes' => [
-                            'detail' => 'wsc_schaufenster.get_einstellungen',
+                            'detail' => 'wsc_clicklocal.get_einstellungen',
                         ],
                         'views' => [
                             'detail' => EinstellungenAdmin::VIEW,
@@ -163,7 +163,7 @@ final class WSCSuluSchaufensterExtension extends Extension implements PrependExt
                     ],
                     MeineOrganisationAdmin::RESOURCE_KEY => [
                         'routes' => [
-                            'detail' => 'wsc_schaufenster.get_meine_organisation',
+                            'detail' => 'wsc_clicklocal.get_meine_organisation',
                         ],
                         'views' => [
                             'detail' => MeineOrganisationAdmin::VIEW,

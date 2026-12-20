@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Service;
+namespace WSC\SuluClickLocal\Tests\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
@@ -22,12 +22,12 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
-use WSC\SuluSchaufenster\Entity\Ausrichtung;
-use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Service\MemberInvitation;
-use WSC\SuluSchaufenster\Service\MonitorOutage;
-use WSC\SuluSchaufenster\Service\MonitorStatus;
-use WSC\SuluSchaufenster\Service\ReviewNotifier;
+use WSC\SuluClickLocal\Entity\Ausrichtung;
+use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Service\MemberInvitation;
+use WSC\SuluClickLocal\Service\MonitorOutage;
+use WSC\SuluClickLocal\Service\MonitorStatus;
+use WSC\SuluClickLocal\Service\ReviewNotifier;
 
 final class MonitorOutageTest extends TestCase
 {
@@ -47,7 +47,7 @@ final class MonitorOutageTest extends TestCase
     public function testOneMailNamesAllOfflineMonitorsAndMarksThem(): void
     {
         $a = $this->monitor('Rathaus', '2026-12-15 10:00:00');
-        $b = $this->monitor('Schaufenster', '2026-12-14 09:00:00');
+        $b = $this->monitor('ClickLocal', '2026-12-14 09:00:00');
         $mailer = $this->createMock(MailerInterface::class);
         $mailer->expects(self::once())->method('send')->willReturnCallback(static function (Email $mail): void {
             self::assertSame('admin@example.org', $mail->getTo()[0]->getAddress());

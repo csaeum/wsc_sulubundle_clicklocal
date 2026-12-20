@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,13 +11,13 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
-use WSC\SuluSchaufenster\Dto\SlidePayload;
-use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Entity\Slide;
-use WSC\SuluSchaufenster\Entity\SlideMonitor;
+use WSC\SuluClickLocal\Dto\SlidePayload;
+use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Entity\Slide;
+use WSC\SuluClickLocal\Entity\SlideMonitor;
 
 /**
  * The slides of the community itself ("Admin-Slides", issue #42): they belong to no member, so neither the upload

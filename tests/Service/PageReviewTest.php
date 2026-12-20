@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Service;
+namespace WSC\SuluClickLocal\Tests\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
@@ -26,13 +26,13 @@ use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\Entity\Protokoll;
-use WSC\SuluSchaufenster\Entity\ProtokollAktion;
-use WSC\SuluSchaufenster\Service\MemberInvitation;
-use WSC\SuluSchaufenster\Service\MemberUsers;
-use WSC\SuluSchaufenster\Service\PageReview;
-use WSC\SuluSchaufenster\Service\ReviewPending;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Entity\Protokoll;
+use WSC\SuluClickLocal\Entity\ProtokollAktion;
+use WSC\SuluClickLocal\Service\MemberInvitation;
+use WSC\SuluClickLocal\Service\MemberUsers;
+use WSC\SuluClickLocal\Service\PageReview;
+use WSC\SuluClickLocal\Service\ReviewPending;
 
 final class PageReviewTest extends TestCase
 {

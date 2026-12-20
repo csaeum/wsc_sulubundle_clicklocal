@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,13 +11,13 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Routing;
+namespace WSC\SuluClickLocal\Routing;
 
 use Doctrine\DBAL\Exception as DbalException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
-use WSC\SuluSchaufenster\Entity\Monitor;
+use WSC\SuluClickLocal\Entity\Monitor;
 
 /**
  * Finds the monitor a host name belongs to: the first part of the host is the identifier of an active monitor
@@ -30,7 +30,7 @@ use WSC\SuluSchaufenster\Entity\Monitor;
  */
 class MonitorHostResolver
 {
-    public const CACHE_KEY = 'wsc_schaufenster_monitor_identifiers';
+    public const CACHE_KEY = 'wsc_clicklocal_monitor_identifiers';
 
     public const CACHE_SECONDS = 60;
 

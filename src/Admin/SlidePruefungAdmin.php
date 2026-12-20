@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Admin;
+namespace WSC\SuluClickLocal\Admin;
 
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItem;
@@ -22,7 +22,7 @@ use Sulu\Bundle\AdminBundle\Admin\View\ViewCollection;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use WSC\SuluSchaufenster\Service\OpenReviews;
+use WSC\SuluClickLocal\Service\OpenReviews;
 
 /**
  * "Slides prüfen": the admin's review of the slides of all members (issues #22, #23): list with the ones in review
@@ -30,13 +30,13 @@ use WSC\SuluSchaufenster\Service\OpenReviews;
  */
 final class SlidePruefungAdmin extends Admin
 {
-    public const SECURITY_CONTEXT = 'wsc.schaufenster.slides_pruefen';
+    public const SECURITY_CONTEXT = 'wsc.clicklocal.slides_pruefen';
 
-    public const RESOURCE_KEY = 'wsc_schaufenster_slides_pruefen';
+    public const RESOURCE_KEY = 'wsc_clicklocal_slides_pruefen';
 
-    public const LIST_VIEW = 'wsc_schaufenster.slides_pruefen.list';
+    public const LIST_VIEW = 'wsc_clicklocal.slides_pruefen.list';
 
-    public const EDIT_FORM_VIEW = 'wsc_schaufenster.slides_pruefen.edit_form';
+    public const EDIT_FORM_VIEW = 'wsc_clicklocal.slides_pruefen.edit_form';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
@@ -52,14 +52,14 @@ final class SlidePruefungAdmin extends Admin
             return;
         }
 
-        $item = new NavigationItem('wsc_schaufenster.slides_pruefen');
+        $item = new NavigationItem('wsc_clicklocal.slides_pruefen');
         $item->setPosition(40);
         $item->setIcon('su-check');
         $item->setView(self::LIST_VIEW);
         // The label is shown as it is when no translation exists: the number of open items goes behind the name
         $open = $this->openReviews->slides();
         if ($open > 0) {
-            $item->setLabel($this->translator->trans('wsc_schaufenster.slides_pruefen', [], 'admin') . ' (' . $open . ')');
+            $item->setLabel($this->translator->trans('wsc_clicklocal.slides_pruefen', [], 'admin') . ' (' . $open . ')');
         }
         ClickLocalNavigation::add($navigationItemCollection, $item);
     }
@@ -80,7 +80,7 @@ final class SlidePruefungAdmin extends Admin
             $this->viewBuilderFactory->createListViewBuilder(self::LIST_VIEW, '/slides-pruefen')
                 ->setResourceKey(self::RESOURCE_KEY)
                 ->setListKey(self::RESOURCE_KEY)
-                ->setTitle('wsc_schaufenster.slides_pruefen')
+                ->setTitle('wsc_clicklocal.slides_pruefen')
                 ->addListAdapters(['table'])
                 ->setEditView(self::EDIT_FORM_VIEW)
                 ->addToolbarActions($listActions),
@@ -94,7 +94,7 @@ final class SlidePruefungAdmin extends Admin
         $viewCollection->add(
             $this->viewBuilderFactory->createFormViewBuilder(self::EDIT_FORM_VIEW . '.details', '/details')
                 ->setResourceKey(self::RESOURCE_KEY)
-                ->setFormKey('wsc_schaufenster_slide_pruefung_details')
+                ->setFormKey('wsc_clicklocal_slide_pruefung_details')
                 ->setTabTitle('sulu_admin.details')
                 ->addToolbarActions($formActions)
                 ->setParent(self::EDIT_FORM_VIEW),
@@ -108,7 +108,7 @@ final class SlidePruefungAdmin extends Admin
     {
         return [
             self::SULU_ADMIN_SECURITY_SYSTEM => [
-                'Schaufenster' => [
+                'ClickLocal' => [
                     self::SECURITY_CONTEXT => [
                         PermissionTypes::VIEW,
                         PermissionTypes::EDIT,

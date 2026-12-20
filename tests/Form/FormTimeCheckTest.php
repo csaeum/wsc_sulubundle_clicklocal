@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,11 +11,11 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Form;
+namespace WSC\SuluClickLocal\Tests\Form;
 
 use PHPUnit\Framework\TestCase;
-use WSC\SuluSchaufenster\Form\FormTimeCheck;
-use WSC\SuluSchaufenster\Service\GeneralSettings;
+use WSC\SuluClickLocal\Form\FormTimeCheck;
+use WSC\SuluClickLocal\Service\GeneralSettings;
 
 final class FormTimeCheckTest extends TestCase
 {

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Preview;
+namespace WSC\SuluClickLocal\Preview;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Sulu\Bundle\PreviewBundle\Preview\PreviewContext;
@@ -21,11 +21,11 @@ use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use WSC\SuluSchaufenster\Admin\MeineSlidesAdmin;
-use WSC\SuluSchaufenster\Controller\Website\SlidePreviewController;
-use WSC\SuluSchaufenster\Entity\Slide;
-use WSC\SuluSchaufenster\Entity\SlideMonitor;
-use WSC\SuluSchaufenster\Service\MemberAccountResolver;
+use WSC\SuluClickLocal\Admin\MeineSlidesAdmin;
+use WSC\SuluClickLocal\Controller\Website\SlidePreviewController;
+use WSC\SuluClickLocal\Entity\Slide;
+use WSC\SuluClickLocal\Entity\SlideMonitor;
+use WSC\SuluClickLocal\Service\MemberAccountResolver;
 
 /**
  * Feeds Sulu's preview panel in the member's slide form. Sulu's preview endpoints only check that someone is logged

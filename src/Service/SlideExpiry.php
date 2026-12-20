@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -19,14 +19,14 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
-use WSC\SuluSchaufenster\Entity\MitgliedStatus;
-use WSC\SuluSchaufenster\Entity\Slide;
-use WSC\SuluSchaufenster\Entity\SlideStatus;
+use WSC\SuluClickLocal\Entity\MitgliedStatus;
+use WSC\SuluClickLocal\Entity\Slide;
+use WSC\SuluClickLocal\Entity\SlideStatus;
 
 /**
  * Tells a member once when an approved slide has run out (issue #25). The playlist needs no job for this: it
  * asks for the time frame at every request, so an expired slide is gone from the monitors at once. Only the
- * notice needs a regular call, the command schaufenster:slides:ablauf-melden (cron job at the host).
+ * notice needs a regular call, the command clicklocal:slides:ablauf-melden (cron job at the host).
  */
 class SlideExpiry
 {
@@ -98,7 +98,7 @@ class SlideExpiry
                             ->from($sender)
                             ->to(...\array_values(\array_unique($recipients)))
                             ->subject('Ihre Slide ist abgelaufen: ' . $slide->getTitle())
-                            ->text($this->twig->render('@WSCSuluSchaufenster/mail/slide_expired.txt.twig', [
+                            ->text($this->twig->render('@WSCSuluClickLocal/mail/slide_expired.txt.twig', [
                                 'organisation' => $member->getAccount()->getName(),
                                 'title' => $slide->getTitle(),
                                 'validTo' => $slide->getValidTo()?->format('d.m.Y H:i'),

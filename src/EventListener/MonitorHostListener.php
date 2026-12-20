@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,12 +11,12 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\EventListener;
+namespace WSC\SuluClickLocal\EventListener;
 
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
-use WSC\SuluSchaufenster\Controller\Website\SlideshowController;
-use WSC\SuluSchaufenster\Routing\MonitorHostResolver;
+use WSC\SuluClickLocal\Controller\Website\SlideshowController;
+use WSC\SuluClickLocal\Routing\MonitorHostResolver;
 
 /**
  * Answers the root of a monitor's own sub domain ("rathaus.example.org/") with the slideshow. It has to run before

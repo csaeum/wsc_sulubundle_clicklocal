@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,14 +11,14 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Controller\Website;
+namespace WSC\SuluClickLocal\Controller\Website;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Twig\Environment;
-use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Service\MonitorHeartbeat;
-use WSC\SuluSchaufenster\Service\SlideshowPage;
+use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Service\MonitorHeartbeat;
+use WSC\SuluClickLocal\Service\SlideshowPage;
 
 /**
  * The full-screen page a monitor shows: at "monitor/<identifier>" on any host (the root of the monitor's own sub domain is answered by
@@ -52,7 +52,7 @@ final class SlideshowController
 
         $this->heartbeat->beat($monitor);
 
-        return $this->headers(new Response($this->twig->render('@WSCSuluSchaufenster/slideshow.html.twig', $this->page->build($monitor))));
+        return $this->headers(new Response($this->twig->render('@WSCSuluClickLocal/slideshow.html.twig', $this->page->build($monitor))));
     }
 
     private function headers(Response $response): Response

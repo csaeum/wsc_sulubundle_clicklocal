@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<list xmlns="http://schemas.sulu.io/list-builder/list">
+    <key>wsc_clicklocal_admin_slides</key>
+
+    <properties>
+        <property name="id" visibility="no" searchability="no" translation="sulu_admin.id">
+            <field-name>id</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+        </property>
+
+        <property name="title" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.slide.title">
+            <field-name>title</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+        </property>
+
+
+        <property name="monitorNames" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.slide.monitors">
+            <field-name>title</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+        </property>
+
+        <property name="active" visibility="yes" searchability="no" sortable="false" translation="wsc_clicklocal.slide.active">
+            <field-name>active</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+            <transformer type="bool"/>
+        </property>
+
+        <property name="validFrom" visibility="yes" searchability="no" sortable="false" translation="wsc_clicklocal.slide.valid_from">
+            <field-name>validFrom</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+            <transformer type="datetime"/>
+        </property>
+
+        <property name="validTo" visibility="yes" searchability="no" sortable="false" translation="wsc_clicklocal.slide.valid_to">
+            <field-name>validTo</field-name>
+            <entity-name>WSC\SuluClickLocal\Entity\Slide</entity-name>
+            <transformer type="datetime"/>
+        </property>
+    </properties>
+</list>

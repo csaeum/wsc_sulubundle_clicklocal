@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Command;
+namespace WSC\SuluClickLocal\Command;
 
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -19,9 +19,9 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use WSC\SuluSchaufenster\Service\MonitorOutage;
+use WSC\SuluClickLocal\Service\MonitorOutage;
 
-#[AsCommand(name: 'schaufenster:monitore:ausfall-melden', description: 'Mails the admins the monitors that went offline, once per outage (for the cron job at the host)')]
+#[AsCommand(name: 'clicklocal:monitore:ausfall-melden', description: 'Mails the admins the monitors that went offline, once per outage (for the cron job at the host)')]
 final class MonitoreAusfallMeldenCommand extends Command
 {
     public function __construct(private readonly MonitorOutage $outage)

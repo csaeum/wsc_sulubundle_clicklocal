@@ -2,19 +2,19 @@
 <form xmlns="http://schemas.sulu.io/template/template"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd">
-    <key>wsc_schaufenster_admin_slide_details</key>
+    <key>wsc_clicklocal_admin_slide_details</key>
 
     <properties>
         <property name="title" type="text_line" mandatory="true" colspan="12">
             <meta>
-                <title>wsc_schaufenster.slide.title</title>
+                <title>wsc_clicklocal.slide.title</title>
             </meta>
         </property>
 
         <property name="image" type="single_media_selection" mandatory="true" colspan="12">
             <meta>
-                <title>wsc_schaufenster.slide.image</title>
-                <info_text>wsc_schaufenster.slide.community_info</info_text>
+                <title>wsc_clicklocal.slide.image</title>
+                <info_text>wsc_clicklocal.slide.community_info</info_text>
             </meta>
             <params>
                 <param name="types" value="image"/>
@@ -23,28 +23,28 @@
 
         <property name="monitors" type="wsc_monitor_selection" colspan="12">
             <meta>
-                <title>wsc_schaufenster.slide.monitors</title>
-                <info_text>wsc_schaufenster.slide.community_monitors_info</info_text>
+                <title>wsc_clicklocal.slide.monitors</title>
+                <info_text>wsc_clicklocal.slide.community_monitors_info</info_text>
             </meta>
         </property>
 
         <property name="validFrom" type="datetime" colspan="6">
             <meta>
-                <title>wsc_schaufenster.slide.valid_from</title>
-                <info_text>wsc_schaufenster.slide.valid_info</info_text>
+                <title>wsc_clicklocal.slide.valid_from</title>
+                <info_text>wsc_clicklocal.slide.valid_info</info_text>
             </meta>
         </property>
 
         <property name="validTo" type="datetime" colspan="6">
             <meta>
-                <title>wsc_schaufenster.slide.valid_to</title>
+                <title>wsc_clicklocal.slide.valid_to</title>
             </meta>
         </property>
 
         <property name="active" type="checkbox" colspan="6">
             <meta>
-                <title>wsc_schaufenster.slide.active</title>
-                <info_text>wsc_schaufenster.slide.active_info</info_text>
+                <title>wsc_clicklocal.slide.active</title>
+                <info_text>wsc_clicklocal.slide.active_info</info_text>
             </meta>
             <params>
                 <param name="type" value="toggler"/>

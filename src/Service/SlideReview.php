@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -19,12 +19,12 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\Entity\Protokoll;
-use WSC\SuluSchaufenster\Entity\ProtokollAktion;
-use WSC\SuluSchaufenster\Entity\Slide;
-use WSC\SuluSchaufenster\Entity\SlideMonitor;
-use WSC\SuluSchaufenster\Entity\SlideStatus;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Entity\Protokoll;
+use WSC\SuluClickLocal\Entity\ProtokollAktion;
+use WSC\SuluClickLocal\Entity\Slide;
+use WSC\SuluClickLocal\Entity\SlideMonitor;
+use WSC\SuluClickLocal\Entity\SlideStatus;
 
 /**
  * The admin's review of member slides (issues #22, #23, #43): approve, reject with a reason, or block a slide that
@@ -205,7 +205,7 @@ class SlideReview
                 ->from($sender)
                 ->to(...\array_values(\array_unique($recipients)))
                 ->subject($subject)
-                ->text($this->twig->render('@WSCSuluSchaufenster/mail/slide_result.txt.twig', [
+                ->text($this->twig->render('@WSCSuluClickLocal/mail/slide_result.txt.twig', [
                     'organisation' => $mitglied->getAccount()->getName(),
                     'title' => $slide->getTitle(),
                     'action' => $action->value,

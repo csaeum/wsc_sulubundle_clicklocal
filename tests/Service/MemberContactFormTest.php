@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Service;
+namespace WSC\SuluClickLocal\Tests\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
@@ -20,19 +20,19 @@ use Sulu\Bundle\FormBundle\Entity\Form;
 use Sulu\Bundle\FormBundle\Entity\FormTranslation;
 use Sulu\Bundle\FormBundle\Manager\FormManager;
 use Sulu\Bundle\SecurityBundle\Entity\User;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\Service\MemberContactForm;
-use WSC\SuluSchaufenster\Service\MemberInvitation;
-use WSC\SuluSchaufenster\Service\MemberUsers;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Service\MemberContactForm;
+use WSC\SuluClickLocal\Service\MemberInvitation;
+use WSC\SuluClickLocal\Service\MemberUsers;
 
 final class MemberContactFormTest extends TestCase
 {
     public function testDefinitionHasTheFixedFieldsAndOnlyTheMemberAsRecipient(): void
     {
-        $definition = $this->service()->definition('Bäckerei Muster', 'info@baeckerei.example', 'schaufenster@verein.example');
+        $definition = $this->service()->definition('Bäckerei Muster', 'info@baeckerei.example', 'clicklocal@verein.example');
 
         self::assertSame('info@baeckerei.example', $definition['toEmail']);
-        self::assertSame('schaufenster@verein.example', $definition['fromEmail']);
+        self::assertSame('clicklocal@verein.example', $definition['fromEmail']);
         self::assertSame(['text', 'email', 'textarea', 'checkbox'], \array_column($definition['fields'], 'type'));
         self::assertSame([true, true, true, true], \array_column($definition['fields'], 'required'));
         self::assertTrue($definition['replyTo']);
@@ -73,7 +73,7 @@ final class MemberContactFormTest extends TestCase
         $manager = $this->createMock(FormManager::class);
         $manager->expects(self::once())->method('save')->willReturn($form);
         $invitation = $this->createStub(MemberInvitation::class);
-        $invitation->method('senderAddress')->willReturn('schaufenster@verein.example');
+        $invitation->method('senderAddress')->willReturn('clicklocal@verein.example');
         $mitglied = new Mitglied(new Account());
 
         $id = (new MemberContactForm($this->createStub(EntityManagerInterface::class), $manager, $this->createStub(MemberUsers::class), $invitation))
@@ -94,7 +94,7 @@ final class MemberContactFormTest extends TestCase
 
     public function testCaptchaFieldIsOnlyInTheDefinitionWhenSwitchedOn(): void
     {
-        $withCaptcha = $this->serviceWithCaptcha()->definition('Bäckerei Muster', 'info@baeckerei.example', 'schaufenster@verein.example');
+        $withCaptcha = $this->serviceWithCaptcha()->definition('Bäckerei Muster', 'info@baeckerei.example', 'clicklocal@verein.example');
 
         self::assertSame(['text', 'email', 'textarea', 'checkbox', 'altcha'], \array_column($withCaptcha['fields'], 'type'));
     }

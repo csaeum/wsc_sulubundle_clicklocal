@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,11 +11,11 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Service;
+namespace WSC\SuluClickLocal\Tests\Service;
 
 use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\TestCase;
-use WSC\SuluSchaufenster\Service\EntryRetention;
+use WSC\SuluClickLocal\Service\EntryRetention;
 
 final class EntryRetentionTest extends TestCase
 {
@@ -24,7 +24,7 @@ final class EntryRetentionTest extends TestCase
         $connection = $this->createMock(Connection::class);
         $connection->expects(self::once())->method('executeStatement')
             ->with(
-                self::callback(static fn (string $sql): bool => \str_contains($sql, 'created < ?') && \str_contains($sql, 'formId IN (SELECT form_id FROM wsc_schaufenster_mitglieder')),
+                self::callback(static fn (string $sql): bool => \str_contains($sql, 'created < ?') && \str_contains($sql, 'formId IN (SELECT form_id FROM wsc_clicklocal_mitglieder')),
                 ['2026-08-28 12:00:00'],
             )
             ->willReturn(4);

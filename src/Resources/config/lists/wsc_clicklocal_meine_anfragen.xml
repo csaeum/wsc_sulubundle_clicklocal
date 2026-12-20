@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <list xmlns="http://schemas.sulu.io/list-builder/list">
-    <key>wsc_schaufenster_meine_anfragen</key>
+    <key>wsc_clicklocal_meine_anfragen</key>
 
     <properties>
         <property name="id" visibility="no" searchability="no" translation="sulu_admin.id">
@@ -8,23 +8,23 @@
             <entity-name>Sulu\Bundle\FormBundle\Entity\Dynamic</entity-name>
         </property>
 
-        <property name="created" visibility="always" searchability="no" translation="wsc_schaufenster.anfrage_eingegangen">
+        <property name="created" visibility="always" searchability="no" translation="wsc_clicklocal.anfrage_eingegangen">
             <field-name>created</field-name>
             <entity-name>Sulu\Bundle\FormBundle\Entity\Dynamic</entity-name>
             <transformer type="datetime"/>
         </property>
 
-        <property name="name" visibility="always" searchability="no" sortable="false" translation="wsc_schaufenster.anfrage_name">
+        <property name="name" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.anfrage_name">
             <field-name>data</field-name>
             <entity-name>Sulu\Bundle\FormBundle\Entity\Dynamic</entity-name>
         </property>
 
-        <property name="email" visibility="always" searchability="no" sortable="false" translation="wsc_schaufenster.anfrage_email">
+        <property name="email" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.anfrage_email">
             <field-name>data</field-name>
             <entity-name>Sulu\Bundle\FormBundle\Entity\Dynamic</entity-name>
         </property>
 
-        <property name="message" visibility="always" searchability="no" sortable="false" translation="wsc_schaufenster.anfrage_nachricht">
+        <property name="message" visibility="always" searchability="no" sortable="false" translation="wsc_clicklocal.anfrage_nachricht">
             <field-name>data</field-name>
             <entity-name>Sulu\Bundle\FormBundle\Entity\Dynamic</entity-name>
         </property>

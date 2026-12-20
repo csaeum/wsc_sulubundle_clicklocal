@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,12 +11,12 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Controller\Website;
+namespace WSC\SuluClickLocal\Tests\Controller\Website;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use WSC\SuluSchaufenster\Controller\Website\CronController;
-use WSC\SuluSchaufenster\Service\CronJobs;
+use WSC\SuluClickLocal\Controller\Website\CronController;
+use WSC\SuluClickLocal\Service\CronJobs;
 
 final class CronControllerTest extends TestCase
 {

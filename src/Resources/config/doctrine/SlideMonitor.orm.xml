@@ -3,7 +3,7 @@
                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
 
-    <entity name="WSC\SuluSchaufenster\Entity\SlideMonitor" table="wsc_schaufenster_slide_monitor">
+    <entity name="WSC\SuluClickLocal\Entity\SlideMonitor" table="wsc_clicklocal_slide_monitor">
         <unique-constraints>
             <unique-constraint name="UNIQ_WSC_SLIDE_MONITOR" columns="slide_id,monitor_id"/>
         </unique-constraints>
@@ -12,10 +12,10 @@
             <generator strategy="AUTO"/>
         </id>
 
-        <many-to-one field="slide" target-entity="WSC\SuluSchaufenster\Entity\Slide">
+        <many-to-one field="slide" target-entity="WSC\SuluClickLocal\Entity\Slide">
             <join-column name="slide_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
         </many-to-one>
-        <many-to-one field="monitor" target-entity="WSC\SuluSchaufenster\Entity\Monitor">
+        <many-to-one field="monitor" target-entity="WSC\SuluClickLocal\Entity\Monitor">
             <join-column name="monitor_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
         </many-to-one>
 

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,16 +11,16 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Service;
+namespace WSC\SuluClickLocal\Tests\Service;
 
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use WSC\SuluSchaufenster\Service\CronJobs;
-use WSC\SuluSchaufenster\Service\EntryRetention;
-use WSC\SuluSchaufenster\Service\GeneralSettings;
-use WSC\SuluSchaufenster\Service\MonitorOutage;
-use WSC\SuluSchaufenster\Service\ReviewNotifier;
-use WSC\SuluSchaufenster\Service\SlideExpiry;
+use WSC\SuluClickLocal\Service\CronJobs;
+use WSC\SuluClickLocal\Service\EntryRetention;
+use WSC\SuluClickLocal\Service\GeneralSettings;
+use WSC\SuluClickLocal\Service\MonitorOutage;
+use WSC\SuluClickLocal\Service\ReviewNotifier;
+use WSC\SuluClickLocal\Service\SlideExpiry;
 
 final class CronJobsTest extends TestCase
 {

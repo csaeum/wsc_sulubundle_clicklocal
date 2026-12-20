@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Command;
+namespace WSC\SuluClickLocal\Command;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -21,11 +21,11 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use WSC\SuluSchaufenster\Dto\NewMember;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\Service\MitgliedProvisioner;
+use WSC\SuluClickLocal\Dto\NewMember;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Service\MitgliedProvisioner;
 
-#[AsCommand(name: 'schaufenster:mitglied:provision', description: 'Creates folder, role, page and login (with invitation) for a member')]
+#[AsCommand(name: 'clicklocal:mitglied:provision', description: 'Creates folder, role, page and login (with invitation) for a member')]
 final class ProvisionMitgliedCommand extends Command
 {
     public function __construct(

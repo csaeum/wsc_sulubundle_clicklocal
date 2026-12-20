@@ -1,4 +1,4 @@
-# WSC Sulu Schaufenster Bundle
+# WSC Sulu ClickLocal Bundle
 
 Sulu-3-Bundle für Vereine, Werbegemeinschaften und Institutionen: Mitglieder, Monitore und Slideshow mit Freigabe-Workflow.
 
@@ -7,13 +7,13 @@ Sulu-3-Bundle für Vereine, Werbegemeinschaften und Institutionen: Mitglieder, M
 ## Installation
 
 ```bash
-composer require wsc/sulu-schaufenster-bundle
+composer require wsc/sulu-clicklocal-bundle
 ```
 
 Die Bundle-Klasse in `config/bundles.php` eintragen, falls Symfony Flex es nicht tut:
 
 ```php
-WSC\SuluSchaufenster\WSCSuluSchaufensterBundle::class => ['all' => true],
+WSC\SuluClickLocal\WSCSuluClickLocalBundle::class => ['all' => true],
 ```
 
 ## Voraussetzungen

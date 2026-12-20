@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Service;
+namespace WSC\SuluClickLocal\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Sulu\Bundle\ContactBundle\Entity\AccountContact;
@@ -31,13 +31,13 @@ use Sulu\Page\Domain\Model\PageInterface;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
-use WSC\SuluSchaufenster\Admin\MeineAnfragenAdmin;
-use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
-use WSC\SuluSchaufenster\Admin\MeineSeiteAdmin;
-use WSC\SuluSchaufenster\Admin\MeineSlidesAdmin;
-use WSC\SuluSchaufenster\Dto\NewMember;
-use WSC\SuluSchaufenster\Dto\ProvisioningResult;
-use WSC\SuluSchaufenster\Entity\Mitglied;
+use WSC\SuluClickLocal\Admin\MeineAnfragenAdmin;
+use WSC\SuluClickLocal\Admin\MeineOrganisationAdmin;
+use WSC\SuluClickLocal\Admin\MeineSeiteAdmin;
+use WSC\SuluClickLocal\Admin\MeineSlidesAdmin;
+use WSC\SuluClickLocal\Dto\NewMember;
+use WSC\SuluClickLocal\Dto\ProvisioningResult;
+use WSC\SuluClickLocal\Entity\Mitglied;
 
 /**
  * Creates everything a member needs, in one transaction: media folder, role with rights only on the own objects,
@@ -81,13 +81,13 @@ class MitgliedProvisioner
     public function provision(Mitglied $mitglied, NewMember $person, bool $sendInvitation = true, array $categoryIds = []): ProvisioningResult
     {
         if ('' === $this->parentPageUuid) {
-            throw new \InvalidArgumentException('Die Einrichtung ist unvollständig: Der Parameter wsc_sulu_schaufenster.members_parent_page_uuid (Seite, unter der die Mitglieder-Seiten liegen) ist nicht gesetzt.');
+            throw new \InvalidArgumentException('Die Einrichtung ist unvollständig: Der Parameter wsc_sulu_clicklocal.members_parent_page_uuid (Seite, unter der die Mitglieder-Seiten liegen) ist nicht gesetzt.');
         }
         if (null !== $mitglied->getPageUuid() || null !== $mitglied->getRoleId()) {
             throw new \InvalidArgumentException('Für dieses Mitglied wurden Seite, Rolle und Benutzer schon angelegt.');
         }
         if ($sendInvitation && '' === $this->invitation->senderAddress()) {
-            throw new \InvalidArgumentException('Es ist keine Absenderadresse für die Einladung eingestellt: Parameter wsc_sulu_schaufenster.mail_sender (oder sulu_security.reset_password.mail.sender) setzen.');
+            throw new \InvalidArgumentException('Es ist keine Absenderadresse für die Einladung eingestellt: Parameter wsc_sulu_clicklocal.mail_sender (oder sulu_security.reset_password.mail.sender) setzen.');
         }
         if (!$this->userManager->isUsernameUnique($person->email)) {
             throw new \InvalidArgumentException('Es gibt schon einen Benutzer mit dieser E-Mail-Adresse.');
@@ -152,7 +152,7 @@ class MitgliedProvisioner
     {
         $role = new Role();
         $role->setName('Mitglied: ' . $name . ' (#' . $mitglied->getId() . ')');
-        $role->setKey('schaufenster_mitglied_' . $mitglied->getId());
+        $role->setKey('clicklocal_mitglied_' . $mitglied->getId());
         $role->setSystem('Sulu');
 
         foreach ([

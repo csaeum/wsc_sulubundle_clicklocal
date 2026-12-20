@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Controller\Admin;
+namespace WSC\SuluClickLocal\Controller\Admin;
 
 use Doctrine\ORM\EntityManagerInterface;
 use FOS\RestBundle\View\ViewHandlerInterface;
@@ -22,14 +22,14 @@ use Sulu\Component\Security\SecuredControllerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use WSC\SuluSchaufenster\Admin\MeineOrganisationAdmin;
-use WSC\SuluSchaufenster\Dto\OrganisationPayload;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\Service\MemberAccountResolver;
-use WSC\SuluSchaufenster\Service\MemberCollectionResolver;
-use WSC\SuluSchaufenster\Service\MemberContactForm;
-use WSC\SuluSchaufenster\Service\MemberPageTitleSync;
-use WSC\SuluSchaufenster\Service\OrganisationProfile;
+use WSC\SuluClickLocal\Admin\MeineOrganisationAdmin;
+use WSC\SuluClickLocal\Dto\OrganisationPayload;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Service\MemberAccountResolver;
+use WSC\SuluClickLocal\Service\MemberCollectionResolver;
+use WSC\SuluClickLocal\Service\MemberContactForm;
+use WSC\SuluClickLocal\Service\MemberPageTitleSync;
+use WSC\SuluClickLocal\Service\OrganisationProfile;
 
 /**
  * Admin API of "Meine Organisation". The organisation is always the one of the logged-in user: the id in the

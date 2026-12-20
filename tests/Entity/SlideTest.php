@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,16 +11,16 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Entity;
+namespace WSC\SuluClickLocal\Tests\Entity;
 
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\ContactBundle\Entity\AccountInterface;
-use WSC\SuluSchaufenster\Entity\Ausrichtung;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Entity\Slide;
-use WSC\SuluSchaufenster\Entity\SlideMonitor;
-use WSC\SuluSchaufenster\Entity\SlideStatus;
+use WSC\SuluClickLocal\Entity\Ausrichtung;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Entity\Slide;
+use WSC\SuluClickLocal\Entity\SlideMonitor;
+use WSC\SuluClickLocal\Entity\SlideStatus;
 
 final class SlideTest extends TestCase
 {

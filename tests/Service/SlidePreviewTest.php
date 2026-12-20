@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,17 +11,17 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Service;
+namespace WSC\SuluClickLocal\Tests\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
-use WSC\SuluSchaufenster\Entity\Ausrichtung;
-use WSC\SuluSchaufenster\Entity\Monitor;
-use WSC\SuluSchaufenster\Service\SlideImageCheck;
-use WSC\SuluSchaufenster\Service\SlideMediaReader;
-use WSC\SuluSchaufenster\Service\SlidePreview;
+use WSC\SuluClickLocal\Entity\Ausrichtung;
+use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Service\SlideImageCheck;
+use WSC\SuluClickLocal\Service\SlideMediaReader;
+use WSC\SuluClickLocal\Service\SlidePreview;
 
 final class SlidePreviewTest extends TestCase
 {

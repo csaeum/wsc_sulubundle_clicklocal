@@ -3,7 +3,7 @@
                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
 
-    <entity name="WSC\SuluSchaufenster\Entity\Monitor" table="wsc_schaufenster_monitore">
+    <entity name="WSC\SuluClickLocal\Entity\Monitor" table="wsc_clicklocal_monitore">
         <unique-constraints>
             <unique-constraint name="UNIQ_WSC_MONITOR_IDENTIFIER" columns="identifier"/>
         </unique-constraints>
@@ -15,7 +15,7 @@
         <field name="name" column="name" type="string" length="100"/>
         <field name="identifier" column="identifier" type="string" length="63"/>
         <field name="intervalSeconds" column="interval_seconds" type="integer"/>
-        <field name="orientation" column="orientation" type="string" length="8" enum-type="WSC\SuluSchaufenster\Entity\Ausrichtung"/>
+        <field name="orientation" column="orientation" type="string" length="8" enum-type="WSC\SuluClickLocal\Entity\Ausrichtung"/>
         <field name="width" column="width" type="integer"/>
         <field name="height" column="height" type="integer"/>
         <field name="maxSlidesPerMember" column="max_slides_per_member" type="integer" nullable="true"/>

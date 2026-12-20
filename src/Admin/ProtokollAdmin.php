@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Admin;
+namespace WSC\SuluClickLocal\Admin;
 
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItem;
@@ -27,11 +27,11 @@ use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
  */
 final class ProtokollAdmin extends Admin
 {
-    public const SECURITY_CONTEXT = 'wsc.schaufenster.protokoll';
+    public const SECURITY_CONTEXT = 'wsc.clicklocal.protokoll';
 
-    public const RESOURCE_KEY = 'wsc_schaufenster_protokoll';
+    public const RESOURCE_KEY = 'wsc_clicklocal_protokoll';
 
-    public const LIST_VIEW = 'wsc_schaufenster.protokoll.list';
+    public const LIST_VIEW = 'wsc_clicklocal.protokoll.list';
 
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
@@ -45,7 +45,7 @@ final class ProtokollAdmin extends Admin
             return;
         }
 
-        $item = new NavigationItem('wsc_schaufenster.protokoll');
+        $item = new NavigationItem('wsc_clicklocal.protokoll');
         $item->setPosition(60);
         $item->setIcon('su-clock');
         $item->setView(self::LIST_VIEW);
@@ -62,7 +62,7 @@ final class ProtokollAdmin extends Admin
             $this->viewBuilderFactory->createListViewBuilder(self::LIST_VIEW, '/protokoll')
                 ->setResourceKey(self::RESOURCE_KEY)
                 ->setListKey(self::RESOURCE_KEY)
-                ->setTitle('wsc_schaufenster.protokoll')
+                ->setTitle('wsc_clicklocal.protokoll')
                 ->addListAdapters(['table'])
                 ->addToolbarActions([]),
         );
@@ -75,7 +75,7 @@ final class ProtokollAdmin extends Admin
     {
         return [
             self::SULU_ADMIN_SECURITY_SYSTEM => [
-                'Schaufenster' => [
+                'ClickLocal' => [
                     self::SECURITY_CONTEXT => [
                         PermissionTypes::VIEW,
                     ],

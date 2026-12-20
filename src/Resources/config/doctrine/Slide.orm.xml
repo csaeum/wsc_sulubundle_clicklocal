@@ -3,7 +3,7 @@
                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
 
-    <entity name="WSC\SuluSchaufenster\Entity\Slide" table="wsc_schaufenster_slides">
+    <entity name="WSC\SuluClickLocal\Entity\Slide" table="wsc_clicklocal_slides">
         <indexes>
             <index name="IDX_WSC_SLIDE_STATUS" columns="status"/>
         </indexes>
@@ -12,13 +12,13 @@
             <generator strategy="AUTO"/>
         </id>
 
-        <many-to-one field="mitglied" target-entity="WSC\SuluSchaufenster\Entity\Mitglied">
+        <many-to-one field="mitglied" target-entity="WSC\SuluClickLocal\Entity\Mitglied">
             <join-column name="mitglied_id" referenced-column-name="id" nullable="true" on-delete="CASCADE"/>
         </many-to-one>
 
         <field name="mediaId" column="media_id" type="integer"/>
         <field name="title" column="title" type="string" length="150"/>
-        <field name="status" column="status" type="string" length="16" enum-type="WSC\SuluSchaufenster\Entity\SlideStatus"/>
+        <field name="status" column="status" type="string" length="16" enum-type="WSC\SuluClickLocal\Entity\SlideStatus"/>
         <field name="rejectionReason" column="rejection_reason" type="text" nullable="true"/>
         <field name="reviewedBy" column="reviewed_by" type="integer" nullable="true"/>
         <field name="reviewedAt" column="reviewed_at" type="datetime_immutable" nullable="true"/>

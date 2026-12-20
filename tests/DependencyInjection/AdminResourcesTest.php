@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,13 +11,13 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\DependencyInjection;
+namespace WSC\SuluClickLocal\Tests\DependencyInjection;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\Yaml\Yaml;
-use WSC\SuluSchaufenster\DependencyInjection\WSCSuluSchaufensterExtension;
+use WSC\SuluClickLocal\DependencyInjection\WSCSuluClickLocalExtension;
 
 /**
  * Jeder Resource-Key, den eine Admin-Klasse in einer Ansicht nutzt, muss im Admin registriert sein.
@@ -42,7 +42,7 @@ final class AdminResourcesTest extends TestCase
             }
         });
 
-        (new WSCSuluSchaufensterExtension())->prepend($container);
+        (new WSCSuluClickLocalExtension())->prepend($container);
 
         $configs = $container->getExtensionConfig('sulu_admin');
         self::assertNotEmpty($configs);

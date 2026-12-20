@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\Service;
+namespace WSC\SuluClickLocal\Tests\Service;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
@@ -19,11 +19,11 @@ use Doctrine\ORM\EntityRepository;
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\ContactBundle\Entity\Account;
 use Sulu\Bundle\SecurityBundle\UserManager\UserManager;
-use WSC\SuluSchaufenster\Dto\CsvRecord;
-use WSC\SuluSchaufenster\Service\MemberImporter;
-use WSC\SuluSchaufenster\Service\MemberInvitation;
-use WSC\SuluSchaufenster\Service\MitgliedProvisioner;
-use WSC\SuluSchaufenster\Service\OrganisationProfile;
+use WSC\SuluClickLocal\Dto\CsvRecord;
+use WSC\SuluClickLocal\Service\MemberImporter;
+use WSC\SuluClickLocal\Service\MemberInvitation;
+use WSC\SuluClickLocal\Service\MitgliedProvisioner;
+use WSC\SuluClickLocal\Service\OrganisationProfile;
 
 final class MemberImporterTest extends TestCase
 {
@@ -122,7 +122,7 @@ final class MemberImporterTest extends TestCase
     /**
      * @param list<CsvRecord> $records
      */
-    private function plan(array $records): \WSC\SuluSchaufenster\Dto\ImportPlan
+    private function plan(array $records): \WSC\SuluClickLocal\Dto\ImportPlan
     {
         return $this->importer($this->createStub(MemberInvitation::class))->plan($records);
     }

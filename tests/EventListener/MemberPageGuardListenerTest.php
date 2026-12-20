@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of WSC Sulu Schaufenster Bundle.
+ * This file is part of WSC Sulu ClickLocal Bundle.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-namespace WSC\SuluSchaufenster\Tests\EventListener;
+namespace WSC\SuluClickLocal\Tests\EventListener;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\Stub;
@@ -28,9 +28,9 @@ use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
-use WSC\SuluSchaufenster\Entity\Mitglied;
-use WSC\SuluSchaufenster\EventListener\MemberPageGuardListener;
-use WSC\SuluSchaufenster\Service\MemberAccountResolver;
+use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\EventListener\MemberPageGuardListener;
+use WSC\SuluClickLocal\Service\MemberAccountResolver;
 
 final class MemberPageGuardListenerTest extends TestCase
 {
@@ -101,7 +101,7 @@ final class MemberPageGuardListenerTest extends TestCase
     public function testMemberMaySaveAndPublish(string $action): void
     {
         $this->loginAs(true);
-        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'schaufenster_mitglied_a']);
+        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'clicklocal_mitglied_a']);
 
         $request = $this->handle('sulu_page.put_page', $action ? ['action' => $action] : [], ['description' => 'Neu']);
 
@@ -125,7 +125,7 @@ final class MemberPageGuardListenerTest extends TestCase
         $mitglied->method('isReviewRequired')->willReturn(true);
         $this->security->method('getUser')->willReturn($this->createStub(User::class));
         $this->members->method('findMitglied')->willReturn($mitglied);
-        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'schaufenster_mitglied_a']);
+        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'clicklocal_mitglied_a']);
 
         $request = $this->handle('sulu_page.put_page', ['action' => 'draft'], ['description' => 'Neu']);
 
@@ -145,18 +145,18 @@ final class MemberPageGuardListenerTest extends TestCase
     public function testProtectedFieldsGetTheCurrentValuesBack(): void
     {
         $this->loginAs(true);
-        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'schaufenster_mitglied_a']);
+        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'clicklocal_mitglied_a']);
 
         $request = $this->handle('sulu_page.put_page', ['action' => 'publish'], [
             'title' => 'Gehackt',
             'url' => '/mitglieder/gehackt',
-            'template' => 'schaufenster_mitglied_b',
+            'template' => 'clicklocal_mitglied_b',
             'description' => 'Neu',
         ]);
 
         self::assertSame('Blumen', $request->request->get('title'));
         self::assertSame('/mitglieder/blumen', $request->request->get('url'));
-        self::assertSame('schaufenster_mitglied_a', $request->request->get('template'));
+        self::assertSame('clicklocal_mitglied_a', $request->request->get('template'));
         self::assertSame('Neu', $request->request->get('description'));
     }
 

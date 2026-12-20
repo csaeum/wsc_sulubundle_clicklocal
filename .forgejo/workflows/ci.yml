@@ -1,4 +1,4 @@
-# ci.yml - WSC Sulu Schaufenster Bundle - START
+# ci.yml - WSC Sulu ClickLocal Bundle - START
 # Stufe 1 (Forgejo-Runner): läuft bei jedem Push und bei Release-Tags vJJJJ-MM-X.
 # Ohne externe Actions: Checkout per git, Werkzeuge mit festen Versionen und
 # fest eingetragener SHA256-Prüfsumme. Hintergründe: CICD-Actions.md.
@@ -244,4 +244,4 @@ jobs:
           fi
           curl -sS -f -X POST "${API}/releases/${RELEASE_ID}/assets?name=${ZIP_NAME}" -H "${AUTH}" -F "attachment=@${ZIP_NAME}" -o /dev/null
           echo "Release ${GITHUB_REF_NAME} mit Asset ${ZIP_NAME} angelegt."
-# ci.yml - WSC Sulu Schaufenster Bundle - END
+# ci.yml - WSC Sulu ClickLocal Bundle - END
