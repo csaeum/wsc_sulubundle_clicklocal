@@ -28,11 +28,11 @@ final class Version20261126170000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('CREATE TABLE wsc_schaufenster_einstellungen (id INT NOT NULL, max_slides INT DEFAULT NULL, max_slides_per_monitor INT DEFAULT NULL, entry_retention_days INT DEFAULT NULL, form_min_seconds INT DEFAULT NULL, updated_at DATETIME NOT NULL, PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
+        $this->addSql('CREATE TABLE wsc_clicklocal_einstellungen (id INT NOT NULL, max_slides INT DEFAULT NULL, max_slides_per_monitor INT DEFAULT NULL, entry_retention_days INT DEFAULT NULL, form_min_seconds INT DEFAULT NULL, updated_at DATETIME NOT NULL, PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('DROP TABLE wsc_schaufenster_einstellungen');
+        $this->addSql('DROP TABLE wsc_clicklocal_einstellungen');
     }
 }

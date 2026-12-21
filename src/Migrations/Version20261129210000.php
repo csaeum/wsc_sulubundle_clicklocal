@@ -28,11 +28,11 @@ final class Version20261129210000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE wsc_schaufenster_einstellungen ADD slide_review_required TINYINT(1) DEFAULT 0 NOT NULL');
+        $this->addSql('ALTER TABLE wsc_clicklocal_einstellungen ADD slide_review_required TINYINT(1) DEFAULT 0 NOT NULL');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE wsc_schaufenster_einstellungen DROP slide_review_required');
+        $this->addSql('ALTER TABLE wsc_clicklocal_einstellungen DROP slide_review_required');
     }
 }

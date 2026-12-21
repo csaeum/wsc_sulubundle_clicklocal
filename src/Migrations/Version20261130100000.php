@@ -28,12 +28,12 @@ final class Version20261130100000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE wsc_schaufenster_slides ADD terms_confirmed_at DATETIME DEFAULT NULL');
-        $this->addSql('UPDATE wsc_schaufenster_slides SET terms_confirmed_at = updated_at WHERE rights_confirmed = 1');
+        $this->addSql('ALTER TABLE wsc_clicklocal_slides ADD terms_confirmed_at DATETIME DEFAULT NULL');
+        $this->addSql('UPDATE wsc_clicklocal_slides SET terms_confirmed_at = updated_at WHERE rights_confirmed = 1');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE wsc_schaufenster_slides DROP terms_confirmed_at');
+        $this->addSql('ALTER TABLE wsc_clicklocal_slides DROP terms_confirmed_at');
     }
 }
