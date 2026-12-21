@@ -28,11 +28,11 @@ final class Version20261127230000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('CREATE TABLE wsc_schaufenster_monitore (id INT AUTO_INCREMENT NOT NULL, name VARCHAR(100) NOT NULL, identifier VARCHAR(63) NOT NULL, interval_seconds INT NOT NULL, orientation VARCHAR(8) NOT NULL, width INT NOT NULL, height INT NOT NULL, max_slides_per_member INT DEFAULT NULL, active TINYINT(1) NOT NULL, last_seen_at DATETIME DEFAULT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, UNIQUE INDEX UNIQ_WSC_MONITOR_IDENTIFIER (identifier), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
+        $this->addSql('CREATE TABLE wsc_clicklocal_monitore (id INT AUTO_INCREMENT NOT NULL, name VARCHAR(100) NOT NULL, identifier VARCHAR(63) NOT NULL, interval_seconds INT NOT NULL, orientation VARCHAR(8) NOT NULL, width INT NOT NULL, height INT NOT NULL, max_slides_per_member INT DEFAULT NULL, active TINYINT(1) NOT NULL, last_seen_at DATETIME DEFAULT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, UNIQUE INDEX UNIQ_WSC_MONITOR_IDENTIFIER (identifier), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('DROP TABLE wsc_schaufenster_monitore');
+        $this->addSql('DROP TABLE wsc_clicklocal_monitore');
     }
 }

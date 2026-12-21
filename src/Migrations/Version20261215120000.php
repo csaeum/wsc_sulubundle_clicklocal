@@ -25,13 +25,13 @@ final class Version20261215120000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE wsc_schaufenster_monitore ADD outage_notified_at DATETIME DEFAULT NULL');
+        $this->addSql('ALTER TABLE wsc_clicklocal_monitore ADD outage_notified_at DATETIME DEFAULT NULL');
         // Monitors that are already offline at this release are not announced afterwards
-        $this->addSql('UPDATE wsc_schaufenster_monitore SET outage_notified_at = NOW() WHERE last_seen_at IS NOT NULL AND last_seen_at < DATE_SUB(NOW(), INTERVAL 35 MINUTE)');
+        $this->addSql('UPDATE wsc_clicklocal_monitore SET outage_notified_at = NOW() WHERE last_seen_at IS NOT NULL AND last_seen_at < DATE_SUB(NOW(), INTERVAL 35 MINUTE)');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE wsc_schaufenster_monitore DROP outage_notified_at');
+        $this->addSql('ALTER TABLE wsc_clicklocal_monitore DROP outage_notified_at');
     }
 }

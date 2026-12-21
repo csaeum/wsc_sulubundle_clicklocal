@@ -28,13 +28,13 @@ final class Version20261204100000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE wsc_schaufenster_slides ADD expired_notified_at DATETIME DEFAULT NULL');
+        $this->addSql('ALTER TABLE wsc_clicklocal_slides ADD expired_notified_at DATETIME DEFAULT NULL');
         // Slides that ended before this release are not announced afterwards
-        $this->addSql('UPDATE wsc_schaufenster_slides SET expired_notified_at = NOW() WHERE valid_to IS NOT NULL AND valid_to < NOW()');
+        $this->addSql('UPDATE wsc_clicklocal_slides SET expired_notified_at = NOW() WHERE valid_to IS NOT NULL AND valid_to < NOW()');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE wsc_schaufenster_slides DROP expired_notified_at');
+        $this->addSql('ALTER TABLE wsc_clicklocal_slides DROP expired_notified_at');
     }
 }

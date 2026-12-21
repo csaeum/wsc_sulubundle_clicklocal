@@ -28,12 +28,12 @@ final class Version20261130180000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('CREATE TABLE wsc_schaufenster_protokoll (id INT AUTO_INCREMENT NOT NULL, mitglied_id INT DEFAULT NULL, object_type VARCHAR(16) NOT NULL, object_id INT NOT NULL, object_title VARCHAR(150) NOT NULL, action VARCHAR(16) NOT NULL, user_id INT DEFAULT NULL, user_name VARCHAR(180) NOT NULL, reason LONGTEXT DEFAULT NULL, created_at DATETIME NOT NULL, INDEX IDX_WSC_PROTOKOLL_MITGLIED (mitglied_id), INDEX IDX_WSC_PROTOKOLL_CREATED (created_at), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
-        $this->addSql('ALTER TABLE wsc_schaufenster_protokoll ADD CONSTRAINT FK_WSC_PROTOKOLL_MITGLIED FOREIGN KEY (mitglied_id) REFERENCES wsc_schaufenster_mitglieder (id) ON DELETE CASCADE');
+        $this->addSql('CREATE TABLE wsc_clicklocal_protokoll (id INT AUTO_INCREMENT NOT NULL, mitglied_id INT DEFAULT NULL, object_type VARCHAR(16) NOT NULL, object_id INT NOT NULL, object_title VARCHAR(150) NOT NULL, action VARCHAR(16) NOT NULL, user_id INT DEFAULT NULL, user_name VARCHAR(180) NOT NULL, reason LONGTEXT DEFAULT NULL, created_at DATETIME NOT NULL, INDEX IDX_9FF80627B52F825A (mitglied_id), INDEX IDX_WSC_PROTOKOLL_CREATED (created_at), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
+        $this->addSql('ALTER TABLE wsc_clicklocal_protokoll ADD CONSTRAINT FK_WSC_PROTOKOLL_MITGLIED FOREIGN KEY (mitglied_id) REFERENCES wsc_clicklocal_mitglieder (id) ON DELETE CASCADE');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('DROP TABLE wsc_schaufenster_protokoll');
+        $this->addSql('DROP TABLE wsc_clicklocal_protokoll');
     }
 }
