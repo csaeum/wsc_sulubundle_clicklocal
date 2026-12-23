@@ -66,4 +66,16 @@ class SlideMediaReader
 
         return false === $id || null === $id ? null : (int) $id;
     }
+
+    /**
+     * Whether the folder is the root folder of the member or lies below it (the member may make own subfolders).
+     */
+    public function isInTree(int $collectionId, int $rootCollectionId): bool
+    {
+        return false !== $this->connection->fetchOne(
+            'SELECT c.id FROM me_collections c JOIN me_collections r ON r.id = ? WHERE c.id = ? AND c.lft >= r.lft AND c.rgt <= r.rgt',
+            [$rootCollectionId, $collectionId],
+            [ParameterType::INTEGER, ParameterType::INTEGER],
+        );
+    }
 }

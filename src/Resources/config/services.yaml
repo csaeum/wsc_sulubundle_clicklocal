@@ -95,9 +95,18 @@ services:
         arguments:
             $maxFileSizeMegabytes: '%wsc_sulu_clicklocal.slide_max_file_size_mb%'
 
-    WSC\SuluClickLocal\Service\MemberCollectionResolver:
+    WSC\SuluClickLocal\Service\MemberFolderAccess:
         arguments:
+            $accessControlManager: '@sulu_security.access_control_manager'
             $permissions: '%sulu_security.permissions%'
+
+    WSC\SuluClickLocal\EventListener\MemberMediaRootListener:
+        arguments:
+            $collectionManager: '@sulu_media.collection_manager'
+
+    WSC\SuluClickLocal\Command\OrdnerSlidesErgaenzenCommand:
+        arguments:
+            $collectionManager: '@sulu_media.collection_manager'
 
     WSC\SuluClickLocal\Service\OrganisationProfile:
         arguments:
@@ -154,7 +163,6 @@ services:
             $pages: '@sulu_page.page_repository'
             $mediaManager: '@sulu_media.media_manager'
             $collectionManager: '@sulu_media.collection_manager'
-            $permissions: '%sulu_security.permissions%'
             $removers: !tagged_iterator wsc_sulu_clicklocal.member_data_remover
             $trashManager: '@?sulu_trash.trash_manager'
 

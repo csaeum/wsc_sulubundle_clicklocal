@@ -236,7 +236,7 @@ class MemberSlides
             throw new \InvalidArgumentException('Das gewählte Bild gibt es nicht (mehr). Bitte ein anderes wählen.');
         }
         $own = null === $mitglied->getId() ? null : $this->media->memberCollectionId($mitglied->getId());
-        if (null === $own || $info['collection'] !== $own) {
+        if (null === $own || ($info['collection'] !== $own && !$this->media->isInTree($info['collection'], $own))) {
             throw new \InvalidArgumentException('Bitte ein Bild aus Ihrem eigenen Medien-Ordner wählen.');
         }
 

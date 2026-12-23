@@ -57,7 +57,7 @@ class SlidePreview
         $own = $this->media->memberCollectionId($mitgliedId);
         if (null === $info) {
             $hints[] = 'Bitte ein Bild auswählen.';
-        } elseif (null === $own || $info['collection'] !== $own) {
+        } elseif (null === $own || ($info['collection'] !== $own && !$this->media->isInTree($info['collection'], $own))) {
             $hints[] = 'Bitte ein Bild aus Ihrem eigenen Medien-Ordner wählen.';
         } else {
             $hints = [...$hints, ...$this->imageCheck->check($info['mime'], $info['bytes'], $info['width'], $info['height'], $monitors)];

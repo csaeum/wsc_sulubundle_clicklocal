@@ -15,6 +15,7 @@ namespace WSC\SuluClickLocal\Tests\EventListener;
 
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
+use Sulu\Bundle\MediaBundle\Collection\Manager\CollectionManagerInterface;
 use Sulu\Bundle\SecurityBundle\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,6 +26,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use WSC\SuluClickLocal\EventListener\MemberMediaRootListener;
 use WSC\SuluClickLocal\Service\MemberCollectionResolver;
+use WSC\SuluClickLocal\Service\MemberFolderAccess;
 
 final class MemberMediaRootListenerTest extends TestCase
 {
@@ -32,11 +34,17 @@ final class MemberMediaRootListenerTest extends TestCase
 
     private MemberCollectionResolver&Stub $resolver;
 
+    private MemberFolderAccess&Stub $folderAccess;
+
+    private CollectionManagerInterface&Stub $collectionManager;
+
     protected function setUp(): void
     {
         $this->security = $this->createStub(Security::class);
         $this->security->method('getUser')->willReturn(new User());
         $this->resolver = $this->createStub(MemberCollectionResolver::class);
+        $this->folderAccess = $this->createStub(MemberFolderAccess::class);
+        $this->collectionManager = $this->createStub(CollectionManagerInterface::class);
     }
 
     public function testMediaListWithoutFolderGetsTheOwnFolder(): void
@@ -102,6 +110,118 @@ final class MemberMediaRootListenerTest extends TestCase
         $this->control('sulu_media.delete_collection');
     }
 
+    public function testMemberCanCreateASubfolderInTheOwnTree(): void
+    {
+        $this->resolver->method('ownCollectionId')->willReturn(12);
+        $this->resolver->method('memberRoleId')->willReturn(7);
+        $this->resolver->method('isInOwnTree')->willReturnCallback(static fn (int $id): bool => \in_array($id, [12, 14], true));
+
+        $request = $this->control('sulu_media.post_collection', [], [], ['parent' => 14, 'title' => 'Fotos', 'type' => ['id' => 2]]);
+
+        self::assertFalse($request->request->has('type'));
+        self::assertSame(14, $request->request->get('parent'));
+    }
+
+    public function testMemberCannotCreateAFolderOutsideTheOwnTree(): void
+    {
+        $this->resolver->method('ownCollectionId')->willReturn(12);
+        $this->resolver->method('memberRoleId')->willReturn(7);
+        $this->resolver->method('isInOwnTree')->willReturn(false);
+
+        $this->expectException(AccessDeniedHttpException::class);
+        $this->control('sulu_media.post_collection', [], [], ['parent' => 99, 'title' => 'Fremd']);
+    }
+
+    public function testMemberCannotCreateAFolderWithoutParent(): void
+    {
+        $this->resolver->method('ownCollectionId')->willReturn(12);
+
+        $this->expectException(AccessDeniedHttpException::class);
+        $this->control('sulu_media.post_collection', [], [], ['title' => 'Oben']);
+    }
+
+    public function testNewFolderGetsTheRightsOfTheMember(): void
+    {
+        $this->resolver->method('ownCollectionId')->willReturn(12);
+        $this->resolver->method('memberRoleId')->willReturn(7);
+        $this->resolver->method('isInOwnTree')->willReturn(true);
+        $access = $this->createMock(MemberFolderAccess::class);
+        $access->expects(self::once())->method('grant')->with(21, 7);
+        $this->folderAccess = $access;
+
+        $request = $this->control('sulu_media.post_collection', [], [], ['parent' => 12, 'title' => 'Fotos']);
+        $response = $this->respondTo($request, '{"id":21}');
+
+        self::assertSame(200, $response->getStatusCode());
+    }
+
+    public function testFolderIsRemovedWhenTheRightsCannotBeSet(): void
+    {
+        $this->resolver->method('ownCollectionId')->willReturn(12);
+        $this->resolver->method('memberRoleId')->willReturn(7);
+        $this->resolver->method('isInOwnTree')->willReturn(true);
+        $this->folderAccess->method('grant')->willThrowException(new \RuntimeException('no'));
+        $manager = $this->createMock(CollectionManagerInterface::class);
+        $manager->expects(self::once())->method('delete')->with(21);
+        $this->collectionManager = $manager;
+
+        $request = $this->control('sulu_media.post_collection', [], [], ['parent' => 12, 'title' => 'Fotos']);
+
+        self::assertSame(500, $this->respondTo($request, '{"id":21}')->getStatusCode());
+    }
+
+    public function testRenamingDropsTheParentOfTheRequest(): void
+    {
+        $this->resolver->method('ownCollectionId')->willReturn(12);
+        $this->resolver->method('isInOwnTree')->willReturn(true);
+        $this->resolver->method('isProtectedFolder')->willReturn(false);
+
+        $request = $this->control('sulu_media.put_collection', [], ['id' => '14'], ['parent' => 1, 'title' => 'Neu']);
+
+        self::assertFalse($request->request->has('parent'));
+        self::assertSame('Neu', $request->request->get('title'));
+    }
+
+    public function testMemberCannotChangeTheProtectedFolders(): void
+    {
+        $this->resolver->method('ownCollectionId')->willReturn(12);
+        $this->resolver->method('isInOwnTree')->willReturn(true);
+        $this->resolver->method('isProtectedFolder')->willReturn(true);
+
+        $this->expectException(AccessDeniedHttpException::class);
+        $this->control('sulu_media.delete_collection', [], ['id' => '13']);
+    }
+
+    public function testMemberCannotChangeFoldersOfOthers(): void
+    {
+        $this->resolver->method('ownCollectionId')->willReturn(12);
+        $this->resolver->method('isInOwnTree')->willReturn(false);
+
+        $this->expectException(AccessDeniedHttpException::class);
+        $this->control('sulu_media.put_collection', [], ['id' => '30'], ['title' => 'Fremd']);
+    }
+
+    public function testMemberCanMoveASubfolderInsideTheOwnTree(): void
+    {
+        $this->resolver->method('ownCollectionId')->willReturn(12);
+        $this->resolver->method('isInOwnTree')->willReturn(true);
+        $this->resolver->method('isProtectedFolder')->willReturn(false);
+
+        $this->control('sulu_media.post_collection_trigger', ['destination' => '13'], ['id' => '14']);
+
+        $this->addToAssertionCount(1);
+    }
+
+    public function testMemberCannotMoveAFolderToAnotherTree(): void
+    {
+        $this->resolver->method('ownCollectionId')->willReturn(12);
+        $this->resolver->method('isInOwnTree')->willReturnCallback(static fn (int $id): bool => 14 === $id);
+        $this->resolver->method('isProtectedFolder')->willReturn(false);
+
+        $this->expectException(AccessDeniedHttpException::class);
+        $this->control('sulu_media.post_collection_trigger', ['destination' => '30'], ['id' => '14']);
+    }
+
     public function testAdminCanChangeFolders(): void
     {
         $this->resolver->method('ownCollectionId')->willReturn(null);
@@ -143,13 +263,14 @@ final class MemberMediaRootListenerTest extends TestCase
     /**
      * @param array<string, string> $query
      * @param array<string, string> $attributes
+     * @param array<string, mixed> $body
      */
-    private function control(string $route, array $query = [], array $attributes = []): Request
+    private function control(string $route, array $query = [], array $attributes = [], array $body = []): Request
     {
-        $request = new Request($query, [], ['_route' => $route] + $attributes);
+        $request = new Request($query, $body, ['_route' => $route] + $attributes);
         $event = new ControllerEvent($this->createStub(HttpKernelInterface::class), static fn () => null, $request, HttpKernelInterface::MAIN_REQUEST);
 
-        (new MemberMediaRootListener($this->security, $this->resolver))->onKernelController($event);
+        ($this->listener())->onKernelController($event);
 
         return $request;
     }
@@ -163,8 +284,23 @@ final class MemberMediaRootListenerTest extends TestCase
         $response = new Response($body, $status);
         $event = new ResponseEvent($this->createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST, $response);
 
-        (new MemberMediaRootListener($this->security, $this->resolver))->onKernelResponse($event);
+        ($this->listener())->onKernelResponse($event);
 
         return $response;
+    }
+
+    private function listener(): MemberMediaRootListener
+    {
+        return new MemberMediaRootListener($this->security, $this->resolver, $this->folderAccess, $this->collectionManager);
+    }
+
+    private function respondTo(Request $request, string $body): Response
+    {
+        $response = new Response($body, 200);
+        $event = new ResponseEvent($this->createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST, $response);
+
+        $this->listener()->onKernelResponse($event);
+
+        return $event->getResponse();
     }
 }
