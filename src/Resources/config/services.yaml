@@ -21,6 +21,10 @@ parameters:
     wsc_sulu_clicklocal.form_min_seconds: 3
     # true: the contact form of a member gets the Altcha field (needs the bundle wsc/sulu-form-altcha-bundle in the project)
     wsc_sulu_clicklocal.form_captcha: false
+    # The sender of a contact form gets a confirmation with a copy of his input
+    wsc_sulu_clicklocal.form_confirmation: true
+    # Link of the consent checkbox to the privacy policy (full URL, empty = no link)
+    wsc_sulu_clicklocal.privacy_url: ''
     # Biggest file for a slide picture, in megabytes (0 = no limit)
     wsc_sulu_clicklocal.slide_max_file_size_mb: 5
     # Full address of the page with the terms of use for slide pictures, shown in the slide form of a member (empty = no hint)
@@ -148,6 +152,8 @@ services:
         arguments:
             $formManager: '@sulu_form.manager.form'
             $captcha: '%wsc_sulu_clicklocal.form_captcha%'
+            $confirmation: '%wsc_sulu_clicklocal.form_confirmation%'
+            $privacyUrl: '%wsc_sulu_clicklocal.privacy_url%'
 
     WSC\SuluClickLocal\Service\MemberTeardown:
         arguments:

@@ -1,0 +1,13 @@
+Guten Tag,
+
+Ihre Nachricht über das Kontaktformular von {{ formEntity.toName|default(formEntity.title) }} ist angekommen. Wir haben sie weitergeleitet, die Antwort kommt direkt von dort.
+
+Ihre Angaben im Überblick:
+
+{% for field in formEntity.fields|default([]) %}
+{% if field.type not in ['checkbox', 'altcha'] and field.value is not empty and field.value is not iterable %}
+{{ field.shortTitle|default(field.title) }}: {{ field.value }}
+{% endif %}
+{% endfor %}
+
+Falls Sie diese Nachricht nicht gesendet haben, können Sie diese E-Mail ignorieren. Bitte antworten Sie nicht auf diese E-Mail.

@@ -1,0 +1,21 @@
+{#
+ # This file is part of WSC Sulu ClickLocal Bundle.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# Confirmation for the sender of a contact form: the message arrived, plus a copy of what was sent.
+   Shows only what the sender typed (no free text of third parties). Checkbox and captcha are left out. #}
+<p>Guten Tag,</p>
+<p>Ihre Nachricht über das Kontaktformular von <strong>{{ formEntity.toName|default(formEntity.title) }}</strong> ist angekommen. Wir haben sie weitergeleitet, die Antwort kommt direkt von dort.</p>
+<p>Ihre Angaben im Überblick:</p>
+<p>
+{% for field in formEntity.fields|default([]) %}
+    {%- if field.type not in ['checkbox', 'altcha'] and field.value is not empty and field.value is not iterable -%}
+        <strong>{{ field.shortTitle|default(field.title) }}</strong>: {{ field.value|nl2br }}<br>
+    {%- endif %}
+{% endfor %}
+</p>
+<p>Falls Sie diese Nachricht nicht gesendet haben, können Sie diese E-Mail ignorieren. Bitte antworten Sie nicht auf diese E-Mail.</p>

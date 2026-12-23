@@ -17,6 +17,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\ContactBundle\Entity\Account;
 use Sulu\Bundle\FormBundle\Entity\Form;
+use Sulu\Bundle\FormBundle\Entity\FormField;
 use Sulu\Bundle\FormBundle\Entity\FormTranslation;
 use Sulu\Bundle\FormBundle\Manager\FormManager;
 use Sulu\Bundle\SecurityBundle\Entity\User;
@@ -36,8 +37,9 @@ final class MemberContactFormTest extends TestCase
         self::assertSame(['text', 'email', 'textarea', 'checkbox'], \array_column($definition['fields'], 'type'));
         self::assertSame([true, true, true, true], \array_column($definition['fields'], 'required'));
         self::assertTrue($definition['replyTo']);
-        // no copy to the sender: nobody can make the server mail a stranger
-        self::assertTrue($definition['deactivateCustomerMails']);
+        // the sender gets a confirmation with a copy of his input
+        self::assertFalse($definition['deactivateCustomerMails']);
+        self::assertSame('Anfrage über das Kontaktformular von Bäckerei Muster', $definition['subject']);
         self::assertArrayNotHasKey('receivers', $definition);
     }
 
@@ -127,6 +129,71 @@ final class MemberContactFormTest extends TestCase
 
         self::assertFalse($this->service()->ensureCaptcha($form));
         self::assertCount(0, $form->getFields());
+    }
+
+    public function testConfirmationCanBeSwitchedOff(): void
+    {
+        $definition = $this->serviceWith(confirmation: false)->definition('Bäckerei Muster', 'info@baeckerei.example', 'clicklocal@verein.example');
+
+        self::assertTrue($definition['deactivateCustomerMails']);
+    }
+
+    public function testConsentTextLinksThePrivacyPolicyOnlyWithAValidUrl(): void
+    {
+        $plain = $this->serviceWith()->consentTitle();
+        $linked = $this->serviceWith(privacyUrl: 'https://verein.example/datenschutz?a=1&b=2')->consentTitle();
+
+        self::assertStringNotContainsString('<a ', $plain);
+        self::assertStringContainsString('<a href="https://verein.example/datenschutz?a=1&amp;b=2" target="_blank" rel="noopener">Datenschutzerklärung</a>', $linked);
+        self::assertStringStartsWith('Ich bin damit einverstanden', $linked);
+        self::assertStringContainsString($plain, $linked);
+        foreach (['javascript:alert(1)', '/datenschutz', 'https://x"onmouseover="y', 'ftp://verein.example/x'] as $bad) {
+            self::assertSame($plain, $this->serviceWith(privacyUrl: $bad)->consentTitle(), $bad);
+        }
+    }
+
+    public function testEnsureConfirmationBringsAnExistingFormUpToDateOnce(): void
+    {
+        $form = new Form();
+        $form->setDefaultLocale('de');
+        $translation = new FormTranslation();
+        $translation->setLocale('de');
+        $translation->setForm($form);
+        $translation->setSubject('Anfrage über Ihre Seite bei ClickLocal');
+        $translation->setDeactivateCustomerMails(true);
+        $form->addTranslation($translation);
+        $field = new FormField();
+        $field->setKey('consent');
+        $field->setType('checkbox');
+        $field->setDefaultLocale('de');
+        $field->setForm($form);
+        $fieldTranslation = $field->getTranslation('de', true);
+        $fieldTranslation->setTitle('alter Text');
+        $fieldTranslation->setField($field);
+        $field->addTranslation($fieldTranslation);
+        $form->addField($field);
+        $service = $this->serviceWith(privacyUrl: 'https://verein.example/datenschutz');
+
+        self::assertTrue($service->needsConfirmation($form, 'Bäckerei Muster'));
+        self::assertTrue($service->ensureConfirmation($form, 'Bäckerei Muster'));
+        self::assertFalse($translation->getDeactivateCustomerMails());
+        self::assertSame('Anfrage über das Kontaktformular von Bäckerei Muster', $translation->getSubject());
+        self::assertSame($service->consentTitle(), $fieldTranslation->getTitle());
+        self::assertFalse($service->needsConfirmation($form, 'Bäckerei Muster'));
+        self::assertFalse($service->ensureConfirmation($form, 'Bäckerei Muster'));
+    }
+
+    private function serviceWith(bool $confirmation = true, string $privacyUrl = ''): MemberContactForm
+    {
+        return new MemberContactForm(
+            $this->createStub(EntityManagerInterface::class),
+            $this->createStub(FormManager::class),
+            $this->createStub(MemberUsers::class),
+            $this->createStub(MemberInvitation::class),
+            false,
+            $confirmation,
+            $privacyUrl,
+        );
     }
 
     private function serviceWithCaptcha(): MemberContactForm
