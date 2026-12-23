@@ -58,6 +58,7 @@ class MitgliedProvisioner
         private readonly EntityManagerInterface $entityManager,
         private readonly CollectionManagerInterface $collectionManager,
         private readonly AccessControlManagerInterface $accessControlManager,
+        private readonly MemberFolderAccess $folderAccess,
         private readonly UserManager $userManager,
         private readonly MemberPageUrl $pageUrl,
         private readonly MemberPageAccess $pageAccess,
@@ -98,9 +99,9 @@ class MitgliedProvisioner
 
         /** @var array{0: ProvisioningResult, 1: User, 2: string} $created */
         $created = $this->entityManager->wrapInTransaction(function () use ($mitglied, $person, $name, $locale, $categoryIds): array {
-            [$parentFolderId, $collectionId] = $this->createFolder($mitglied, $name, $locale);
+            [$parentFolderId, $collectionId, $slidesFolderId] = $this->createFolder($mitglied, $name, $locale);
             $role = $this->createRole($mitglied, $name);
-            $this->grantFolder($parentFolderId, $collectionId, (int) $role->getId());
+            $this->grantFolder($parentFolderId, $collectionId, $slidesFolderId, (int) $role->getId());
             $pageUuid = $this->createPage($name, $locale, $categoryIds);
             $mitglied->setPageUuid($pageUuid);
             $mitglied->setRoleId($role->getId());
@@ -127,7 +128,7 @@ class MitgliedProvisioner
     }
 
     /**
-     * @return array{0: int, 1: int} the id of the parent folder and of the member's own folder
+     * @return array{0: int, 1: int, 2: int} the id of the parent folder, of the member's own folder and of its subfolder "Slides"
      */
     private function createFolder(Mitglied $mitglied, string $name, string $locale): array
     {
@@ -145,7 +146,15 @@ class MitgliedProvisioner
             'locale' => $locale,
         ]);
 
-        return [(int) $parent->getId(), (int) $collection->getId()];
+        $slides = $this->collectionManager->save([
+            'title' => 'Slides',
+            'key' => 'mitglied-' . $mitglied->getId() . MemberCollectionResolver::SLIDES_KEY_SUFFIX,
+            'parent' => $collection->getId(),
+            'type' => ['id' => 1],
+            'locale' => $locale,
+        ]);
+
+        return [(int) $parent->getId(), (int) $collection->getId(), (int) $slides->getId()];
     }
 
     private function createRole(Mitglied $mitglied, string $name): Role
@@ -175,12 +184,12 @@ class MitgliedProvisioner
         return $role;
     }
 
-    private function grantFolder(int $parentFolderId, int $collectionId, int $roleId): void
+    private function grantFolder(int $parentFolderId, int $collectionId, int $slidesFolderId, int $roleId): void
     {
-        // Own folder: work with files. Folder changes are blocked separately by MemberMediaRootListener.
-        $this->accessControlManager->setPermissions(Collection::class, (string) $collectionId, [
-            $roleId => $this->grants([PermissionTypes::VIEW, PermissionTypes::ADD, PermissionTypes::EDIT, PermissionTypes::DELETE]),
-        ]);
+        // Own folder and "Slides": work with files and own subfolders. Which folders may be changed is decided
+        // by MemberMediaRootListener, rights are not passed on to subfolders, so each folder has its own entry.
+        $this->folderAccess->grant($collectionId, $roleId);
+        $this->folderAccess->grant($slidesFolderId, $roleId);
 
         // Parent folder: view only, keeps the entries of the other members
         $existing = $this->accessControlManager->getPermissions(Collection::class, (string) $parentFolderId);

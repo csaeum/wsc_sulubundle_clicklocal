@@ -13,49 +13,51 @@ declare(strict_types=1);
 
 namespace WSC\SuluClickLocal\Service;
 
-use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
-use Sulu\Bundle\MediaBundle\Entity\Collection;
 use Sulu\Component\Security\Authentication\UserInterface;
-use Sulu\Component\Security\Authorization\PermissionTypes;
 
 /**
- * Finds the media folder of a member: the one folder the user may add media to through an ACL entry of one of
- * their roles. A member may also view parent folders such as "Mitgliederdaten", but writes only in the own one.
+ * Finds the media folder of a member and tells which folders belong to the member's own tree.
+ *
+ * The root folder has the key "mitglied-<id>" and the member's role the key "clicklocal_mitglied_<id>" (both set by
+ * the provisioner). Below the root the member may create own subfolders. A member may also view the parent folders
+ * such as "Mitgliederdaten", but writes only inside the own tree.
  */
 class MemberCollectionResolver
 {
+    public const ROLE_KEY_PREFIX = 'clicklocal_mitglied_';
+
+    public const FOLDER_KEY_PREFIX = 'mitglied-';
+
     /**
-     * @param array<string, int> $permissions the bit values of Sulu's permission types (parameter sulu_security.permissions)
+     * Suffix of the standard subfolder for slide images: "mitglied-<id>-slides".
      */
-    public function __construct(
-        private readonly Connection $connection,
-        private readonly array $permissions,
-    ) {
+    public const SLIDES_KEY_SUFFIX = '-slides';
+
+    public function __construct(private readonly Connection $connection)
+    {
     }
 
     /**
-     * Null when there is no such folder or more than one (admins and other users are never changed).
+     * The root folder of the member. Null for users without exactly one member role (admins and other users are
+     * never changed) and when the folder does not exist.
      */
     public function ownCollectionId(UserInterface $user): ?int
     {
-        $roleIds = [];
-        foreach ($user->getRoleObjects() as $role) {
-            $roleIds[] = $role->getId();
-        }
-        if ([] === $roleIds) {
-            return null;
-        }
+        $member = $this->memberRole($user);
 
-        $ids = $this->connection->fetchFirstColumn(
-            'SELECT DISTINCT entityIdInteger FROM se_access_controls'
-            . ' WHERE entityClass = ? AND idRoles IN (?) AND (permissions & ?) > 0',
-            [Collection::class, $roleIds, $this->permissions[PermissionTypes::ADD]],
-            [ParameterType::STRING, ArrayParameterType::INTEGER, ParameterType::INTEGER],
-        );
+        return null === $member ? null : $this->collectionIdByKey(self::FOLDER_KEY_PREFIX . $member[1]);
+    }
 
-        return 1 === \count($ids) && null !== $ids[0] ? (int) $ids[0] : null;
+    /**
+     * The id of the role that belongs to the member, null for users without exactly one member role.
+     */
+    public function memberRoleId(UserInterface $user): ?int
+    {
+        $member = $this->memberRole($user);
+
+        return null === $member ? null : $member[0];
     }
 
     /**
@@ -69,8 +71,8 @@ class MemberCollectionResolver
     }
 
     /**
-     * The own folder and all its parents: the only folders a member may see in the folder list, so that they can
-     * walk from the top down to their folder but never see or enter another member's folder.
+     * The own folder and all its parents (to walk from the top down to the folder) plus everything below the own
+     * folder: the only folders a member may see in the folder list.
      *
      * @return list<int>
      */
@@ -82,6 +84,69 @@ class MemberCollectionResolver
             [ParameterType::INTEGER],
         );
 
+        return \array_values(\array_unique([...\array_map('intval', $ids), ...$this->treeIds($ownCollectionId)]));
+    }
+
+    /**
+     * The own folder and all folders below it.
+     *
+     * @return list<int>
+     */
+    public function treeIds(int $ownCollectionId): array
+    {
+        $ids = $this->connection->fetchFirstColumn(
+            'SELECT c.id FROM me_collections c JOIN me_collections r ON c.lft >= r.lft AND c.rgt <= r.rgt WHERE r.id = ?',
+            [$ownCollectionId],
+            [ParameterType::INTEGER],
+        );
+
         return \array_map('intval', $ids);
+    }
+
+    /**
+     * Whether the folder is the own folder or lies below it.
+     */
+    public function isInOwnTree(int $collectionId, int $ownCollectionId): bool
+    {
+        return \in_array($collectionId, $this->treeIds($ownCollectionId), true);
+    }
+
+    /**
+     * The root folder and the standard folder "Slides" are not renamed, moved or deleted by a member.
+     */
+    public function isProtectedFolder(int $collectionId, int $ownCollectionId): bool
+    {
+        if ($collectionId === $ownCollectionId) {
+            return true;
+        }
+
+        $rootKey = $this->connection->fetchOne('SELECT collection_key FROM me_collections WHERE id = ?', [$ownCollectionId], [ParameterType::INTEGER]);
+        $key = $this->connection->fetchOne('SELECT collection_key FROM me_collections WHERE id = ?', [$collectionId], [ParameterType::INTEGER]);
+
+        return \is_string($rootKey) && '' !== $rootKey && $key === $rootKey . self::SLIDES_KEY_SUFFIX;
+    }
+
+    /**
+     * @return array{0: int, 1: int}|null role id and member id
+     */
+    private function memberRole(UserInterface $user): ?array
+    {
+        $found = [];
+        foreach ($user->getRoleObjects() as $role) {
+            $key = (string) $role->getKey();
+            $memberId = \substr($key, \strlen(self::ROLE_KEY_PREFIX));
+            if (\str_starts_with($key, self::ROLE_KEY_PREFIX) && \ctype_digit($memberId)) {
+                $found[] = [$role->getId(), (int) $memberId];
+            }
+        }
+
+        return 1 === \count($found) ? $found[0] : null;
+    }
+
+    private function collectionIdByKey(string $key): ?int
+    {
+        $id = $this->connection->fetchOne('SELECT id FROM me_collections WHERE collection_key = ?', [$key]);
+
+        return false === $id || null === $id ? null : (int) $id;
     }
 }

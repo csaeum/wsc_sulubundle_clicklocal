@@ -40,6 +40,7 @@ class OrganisationProfile
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly Connection $connection,
+        private readonly MemberCollectionResolver $collections,
         private readonly string $categoryRootKey,
     ) {
     }
@@ -99,8 +100,12 @@ class OrganisationProfile
         }
 
         $media = $this->entityManager->find(MediaInterface::class, $logoId);
-        // Only an image from the member's own folder may become the logo, never one of another member
-        if (!$media instanceof MediaInterface || null === $ownCollectionId || $media->getCollection()->getId() !== $ownCollectionId) {
+        // Only an image from the member's own folder or its subfolders may become the logo, never one of another member
+        if (
+            !$media instanceof MediaInterface
+            || null === $ownCollectionId
+            || !$this->collections->isInOwnTree($media->getCollection()->getId(), $ownCollectionId)
+        ) {
             throw new \InvalidArgumentException('Logo: bitte ein Bild aus dem eigenen Ordner wählen.');
         }
 

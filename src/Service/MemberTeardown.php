@@ -20,7 +20,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use Sulu\Bundle\ContactBundle\Entity\AccountContact;
 use Sulu\Bundle\ContactBundle\Entity\ContactInterface;
 use Sulu\Bundle\MediaBundle\Collection\Manager\CollectionManagerInterface;
-use Sulu\Bundle\MediaBundle\Entity\Collection;
 use Sulu\Bundle\MediaBundle\Entity\Media;
 use Sulu\Bundle\MediaBundle\Media\Exception\CollectionNotFoundException;
 use Sulu\Bundle\MediaBundle\Media\Exception\MediaNotFoundException;
@@ -29,7 +28,6 @@ use Sulu\Bundle\SecurityBundle\Entity\Role;
 use Sulu\Bundle\SecurityBundle\Entity\User;
 use Sulu\Bundle\TrashBundle\Application\TrashManager\TrashManagerInterface;
 use Sulu\Bundle\TrashBundle\Domain\Model\TrashItemInterface;
-use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Page\Domain\Exception\PageNotFoundException;
 use Sulu\Page\Domain\Model\Page;
 use Sulu\Page\Domain\Repository\PageRepositoryInterface;
@@ -49,7 +47,6 @@ class MemberTeardown
     public const RESOURCE_KEY = 'wsc_clicklocal_mitglied_daten';
 
     /**
-     * @param array<string, int> $permissions the bit values of Sulu's permission types (parameter sulu_security.permissions)
      * @param iterable<MemberDataRemoverInterface> $removers
      */
     public function __construct(
@@ -59,7 +56,6 @@ class MemberTeardown
         private readonly PageRepositoryInterface $pages,
         private readonly MediaManagerInterface $mediaManager,
         private readonly CollectionManagerInterface $collectionManager,
-        private readonly array $permissions,
         private readonly iterable $removers = [],
         private readonly ?TrashManagerInterface $trashManager = null,
     ) {
@@ -89,7 +85,7 @@ class MemberTeardown
 
         $collectionId = $this->collectionId($mitglied);
         if (null !== $collectionId) {
-            $lines[] = \sprintf('Medien-Ordner mit %d Dateien samt allen Vorschaubildern', \count($this->mediaIds($collectionId)));
+            $lines[] = \sprintf('Medien-Ordner samt Unterordnern mit %d Dateien und allen Vorschaubildern', \count($this->mediaIds($collectionId)));
         }
 
         $lines[] = \sprintf('Organisation „%s“ mit Adresse, Kontaktdaten und Branchen', $name);
@@ -119,6 +115,8 @@ class MemberTeardown
         $roleId = $mitglied->getRoleId();
         $pageUuid = $mitglied->getPageUuid();
         $collectionId = $this->collectionId($mitglied);
+        // The own folder and all subfolders the member made: collected before anything is deleted
+        $collectionIds = null === $collectionId ? [] : $this->treeIds($collectionId);
         $mediaIds = null === $collectionId ? [] : $this->mediaIds($collectionId);
 
         foreach ($this->removers as $remover) {
@@ -176,8 +174,8 @@ class MemberTeardown
         // 5. what Sulu keeps besides the data itself
         $this->purgeTrash('media', $mediaIds);
         $this->purgeTrashRows('pages', null === $pageUuid ? [] : [$pageUuid]);
-        $this->purgeTrashRows('collections', null === $collectionId ? [] : [$collectionId]);
-        $this->purgeActivities($pageUuid, $mediaIds, $collectionId, $userIds, $contactIds, $accountId, $roleId);
+        $this->purgeTrashRows('collections', $collectionIds);
+        $this->purgeActivities($pageUuid, $mediaIds, $collectionIds, $userIds, $contactIds, $accountId, $roleId);
     }
 
     private function removePage(string $uuid): void
@@ -228,21 +226,33 @@ class MemberTeardown
     }
 
     /**
-     * The own folder: the one the role of the member may add media to.
+     * The own folder, found by its key "mitglied-<id>" (set when the member was created).
      */
     private function collectionId(Mitglied $mitglied): ?int
     {
-        if (null === $mitglied->getRoleId()) {
+        if (null === $mitglied->getId()) {
             return null;
         }
 
+        $id = $this->connection->fetchOne('SELECT id FROM me_collections WHERE collection_key = ?', [MemberCollectionResolver::FOLDER_KEY_PREFIX . $mitglied->getId()]);
+
+        return false === $id || null === $id ? null : (int) $id;
+    }
+
+    /**
+     * The folder and all folders below it.
+     *
+     * @return list<int>
+     */
+    private function treeIds(int $collectionId): array
+    {
         $ids = $this->connection->fetchFirstColumn(
-            'SELECT DISTINCT entityIdInteger FROM se_access_controls WHERE entityClass = ? AND idRoles = ? AND (permissions & ?) > 0',
-            [Collection::class, $mitglied->getRoleId(), $this->permissions[PermissionTypes::ADD]],
-            [ParameterType::STRING, ParameterType::INTEGER, ParameterType::INTEGER],
+            'SELECT c.id FROM me_collections c JOIN me_collections r ON r.id = ? WHERE c.lft >= r.lft AND c.rgt <= r.rgt',
+            [$collectionId],
+            [ParameterType::INTEGER],
         );
 
-        return 1 === \count($ids) && null !== $ids[0] ? (int) $ids[0] : null;
+        return \array_map('intval', $ids);
     }
 
     /**
@@ -300,10 +310,11 @@ class MemberTeardown
 
     /**
      * @param list<int> $mediaIds
+     * @param list<int> $collectionIds
      * @param list<int> $userIds
      * @param list<int> $contactIds
      */
-    private function purgeActivities(?string $pageUuid, array $mediaIds, ?int $collectionId, array $userIds, array $contactIds, int $accountId, ?int $roleId): void
+    private function purgeActivities(?string $pageUuid, array $mediaIds, array $collectionIds, array $userIds, array $contactIds, int $accountId, ?int $roleId): void
     {
         if (!$this->connection->createSchemaManager()->tablesExist(['ac_activities'])) {
             return;
@@ -312,7 +323,7 @@ class MemberTeardown
         $byResource = [
             'pages' => null === $pageUuid ? [] : [$pageUuid],
             'media' => $mediaIds,
-            'collections' => null === $collectionId ? [] : [$collectionId],
+            'collections' => $collectionIds,
             'users' => $userIds,
             'contacts' => $contactIds,
             'accounts' => [$accountId],

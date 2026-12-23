@@ -78,7 +78,7 @@ bin/adminconsole clicklocal:mitglieder:einladungen-senden --apply
 
 ## 5. Mitglied löschen
 
-Im Admin: Mitglied öffnen oder in der Liste markieren, „Löschen“. Sulus Bestätigungsfenster listet vorher auf, was mitgelöscht wird (Seite, Benutzer, Rolle, Medien-Ordner mit Anzahl der Dateien, Organisation, Kontaktpersonen). Erst nach der Bestätigung wird gelöscht. Das kann nicht rückgängig gemacht werden.
+Im Admin: Mitglied öffnen oder in der Liste markieren, „Löschen“. Sulus Bestätigungsfenster listet vorher auf, was mitgelöscht wird (Seite, Benutzer, Rolle, Medien-Ordner samt Unterordnern mit Anzahl der Dateien, Organisation, Kontaktpersonen). Erst nach der Bestätigung wird gelöscht. Das kann nicht rückgängig gemacht werden.
 
 Auf der Konsole: `bin/adminconsole clicklocal:mitglied:loeschen <ID>` zeigt nur die Liste, mit `--apply` wird gelöscht.
 
@@ -171,7 +171,7 @@ Die Tabellen `wsc_clicklocal_slides` und `wsc_clicklocal_slide_monitor` und die 
 | Feld | Bedeutung |
 |---|---|
 | Mitglied | Besitzer. **Leer = Slide der Gemeinschaft:** ohne X und Y, ohne Freigabe, ohne Bestätigungen |
-| Bild | Id der Datei in den Sulu-Medien. Mitglieder liegen im Ordner `mitglied-<id>` (Sammlung `mitgliederdaten`). Für Slides der Gemeinschaft kommt ein eigener Ordner mit dem Schlüssel `admin-slides` (wird mit der Oberfläche angelegt) |
+| Bild | Id der Datei in den Sulu-Medien. Mitglieder liegen im Ordner `mitglied-<id>` (Sammlung `mitgliederdaten`), am besten im Unterordner `Slides` (`mitglied-<id>-slides`) oder in eigenen Unterordnern. Für Slides der Gemeinschaft kommt ein eigener Ordner mit dem Schlüssel `admin-slides` (wird mit der Oberfläche angelegt) |
 | Titel | bis 150 Zeichen |
 | Status | `entwurf`, `zur_pruefung`, `freigegeben`, `abgelehnt`. Nur `freigegeben` läuft |
 | Ablehnungsgrund, geprüft von/am | Pflicht beim Ablehnen oder Sperren, wird dem Mitglied gezeigt |
@@ -244,7 +244,7 @@ Im reduzierten Admin des Mitglieds gibt es den Punkt **Meine Slides** (Recht `ws
 | Feld | Bedeutung |
 |---|---|
 | Titel | bis 150 Zeichen |
-| Bild | Auswahl aus den Sulu-Medien. Es muss im **eigenen Medien-Ordner** des Mitglieds liegen, ein Bild aus einem anderen Ordner wird abgelehnt (der Server prüft das, nicht nur die Auswahl) |
+| Bild | Auswahl aus den Sulu-Medien. Es muss im **eigenen Medien-Ordner** des Mitglieds oder in dessen Unterordnern liegen, ein Bild aus einem anderen Ordner wird abgelehnt (der Server prüft das, nicht nur die Auswahl) |
 | Monitore | Liste der aktiven Monitore mit Bildgröße. Mindestens einer, außer bei einem Entwurf |
 | Läuft ab / bis | Zeitraum, optional |
 | Eingeschaltet | aus = läuft nicht, bleibt gespeichert |
@@ -418,3 +418,15 @@ Bei Hostings, deren Cronjobs nur eine URL aufrufen können (All-Inkl KAS), gibt 
 - **Was läuft** (`Service/CronJobs`): Hinweis „Slide ist abgelaufen“ an die Mitglieder (wie `clicklocal:slides:ablauf-melden`), Sammel-Mail „Zu prüfen“ (`clicklocal:pruefungen:melden`), Mail bei Monitor-Ausfall (`clicklocal:monitore:ausfall-melden`) und das Löschen alter Formular-Einträge (`clicklocal:anfragen:aufraeumen --apply`, nur wenn unter Einstellungen eine Löschfrist steht, sonst wird nie gelöscht).
 - **Antwort:** `OK` (200) oder `ERROR` (500). Ein Fehler in einem Job stoppt die anderen nicht, die Einzelheiten stehen im Log (`Cron job … failed`). Die Antwort ist `no-store` und `noindex`.
 - **Einbinden:** Die Route steht in `routing_website.yaml` und kommt mit dem Import von `config/routes/wsc_clicklocal.yaml`, im Projekt ist nichts weiter zu tun. Die Befehle bleiben für Hostings mit echtem Cron und zum Testen von Hand.
+
+## Medien-Ordner und Unterordner der Mitglieder
+
+Jedes Mitglied hat einen Ordner `mitglied-<id>` unter `mitgliederdaten` und darin den Standardordner `Slides` (`mitglied-<id>-slides`). Beides legt der Provisioner beim Anlegen des Mitglieds an.
+
+- Das Mitglied darf im eigenen Ordner **Unterordner anlegen, umbenennen, verschieben und löschen**, auch unterhalb von `Slides`. Den Hauptordner und `Slides` selbst kann es nicht umbenennen, verschieben oder löschen.
+- Sulu gibt Rechte nicht an Unterordner weiter und legt für neue Ordner keine Rechte an. Der `MemberMediaRootListener` prüft deshalb jede Ordner-Änderung (Anlegen unter `parent`, Ändern und Löschen über die Id, Verschieben über `destination`): sie muss im eigenen Ordnerbaum liegen, sonst 403. Bei Änderungen entfernt er `parent` und `type` aus der Anfrage. Nach dem Anlegen setzt er die Rechte (Ansehen, Hinzufügen, Bearbeiten, Löschen) nur für die Rolle des Mitglieds. Schlägt das fehl, wird der neue Ordner wieder entfernt.
+- Der Hauptordner des Mitglieds wird über den Rollen-Schlüssel `clicklocal_mitglied_<id>` und den Ordner-Schlüssel `mitglied-<id>` gefunden, nicht mehr über die Zahl der Ordner mit Schreibrecht.
+- Bilder für Slides und das Logo dürfen aus dem ganzen eigenen Baum kommen, nicht aus einem anderen Baum.
+- Beim Löschen eines Mitglieds gehen alle Unterordner mit samt Dateien, Vorschaubildern, Papierkorb- und Protokollzeilen.
+- Bestehende Mitglieder bekommen `Slides` mit dem Befehl `clicklocal:ordner:slides-ergaenzen` (Trockenlauf zeigt die Zahl, `--apply` legt an, `--locale` setzt die Sprache des Titels, Standard `de`). Vorhandene Bilder werden nicht verschoben.
+- Rechte von Ordnern, die ein Mitglied gelöscht hat, bleiben als Zeilen in `se_access_controls` stehen (Sulu räumt sie nicht auf). Sie sind ohne Wirkung und verschwinden beim Löschen der Rolle.
