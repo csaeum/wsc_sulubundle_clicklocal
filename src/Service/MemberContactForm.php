@@ -24,8 +24,10 @@ use WSC\SuluClickLocal\Entity\Mitglied;
  * address of the member as the only recipient. The form is created with the member, so nobody has to build it,
  * and its id is kept on the member ({@see Mitglied::getFormId()}).
  *
- * Mails go to the member only: the sender gets no copy (that would let a stranger make the server mail anyone),
- * the sender's address is the reply-to.
+ * The mail with the message goes to the member only, the sender's address is the reply-to. The sender gets a
+ * confirmation with a copy of what was typed (template form_confirmation), so he knows the message arrived. That
+ * lets a stranger make the server mail an address, so it is limited: captcha, honeypot, time check and the
+ * required consent stay in front of it, and the mail contains only the sender's own input.
  */
 class MemberContactForm
 {
@@ -34,12 +36,19 @@ class MemberContactForm
      */
     public const CAPTCHA_TYPE = 'altcha';
 
+    /**
+     * Type of the consent field of the form.
+     */
+    public const CONSENT_TYPE = 'checkbox';
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly FormManager $formManager,
         private readonly MemberUsers $users,
         private readonly MemberInvitation $invitation,
         private readonly bool $captcha = false,
+        private readonly bool $confirmation = true,
+        private readonly string $privacyUrl = '',
     ) {
     }
 
@@ -52,7 +61,7 @@ class MemberContactForm
     {
         return [
             'title' => 'Kontakt: ' . $organisation,
-            'subject' => 'Anfrage über Ihre Seite bei ClickLocal',
+            'subject' => $this->subject($organisation),
             'fromEmail' => $sender,
             'fromName' => $organisation,
             'toEmail' => $recipient,
@@ -61,17 +70,89 @@ class MemberContactForm
             'submitLabel' => 'Nachricht senden',
             'successText' => 'Vielen Dank, Ihre Nachricht wurde gesendet.',
             'replyTo' => true,
-            'deactivateCustomerMails' => true,
+            'deactivateCustomerMails' => !$this->confirmation,
             'deactivateNotifyMails' => false,
             'sendAttachments' => false,
             'fields' => [
                 ['type' => 'text', 'title' => 'Ihr Name', 'required' => true, 'width' => 'full'],
                 ['type' => 'email', 'title' => 'Ihre E-Mail-Adresse', 'required' => true, 'width' => 'full'],
                 ['type' => 'textarea', 'title' => 'Ihre Nachricht', 'required' => true, 'width' => 'full'],
-                ['type' => 'checkbox', 'title' => 'Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und an das Unternehmen weitergegeben werden.', 'required' => true, 'width' => 'full'],
+                ['type' => self::CONSENT_TYPE, 'title' => $this->consentTitle(), 'required' => true, 'width' => 'full'],
                 ...($this->captcha ? [['type' => self::CAPTCHA_TYPE, 'title' => 'Spam-Schutz', 'required' => true, 'width' => 'full']] : []),
             ],
         ];
+    }
+
+    /**
+     * Subject of both mails (to the member and the confirmation to the sender), so it reads right for both.
+     */
+    public function subject(string $organisation): string
+    {
+        return 'Anfrage über das Kontaktformular von ' . $organisation;
+    }
+
+    /**
+     * Text of the consent checkbox. With a valid privacy URL it links to the privacy policy. The theme renders the
+     * label as HTML, so the URL is checked (http or https only) and escaped, and the rest is fixed text.
+     */
+    public function consentTitle(): string
+    {
+        $text = 'Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und an das Unternehmen weitergegeben werden.';
+
+        $url = \trim($this->privacyUrl);
+        if ('' === $url || 1 !== \preg_match('#^https?://#i', $url) || false === \filter_var($url, \FILTER_VALIDATE_URL)) {
+            return $text;
+        }
+
+        return $text . ' Es gilt die <a href="' . \htmlspecialchars($url, \ENT_QUOTES) . '" target="_blank" rel="noopener">Datenschutzerklärung</a>.';
+    }
+
+    /**
+     * True when the form differs from the wanted state: confirmation mail off or on, consent text or subject
+     * not as defined. Used by the command that brings existing forms up to date.
+     */
+    public function needsConfirmation(Form $form, string $organisation): bool
+    {
+        foreach ($form->getTranslations() as $translation) {
+            if ($translation->getDeactivateCustomerMails() === $this->confirmation
+                || $translation->getSubject() !== $this->subject($organisation)) {
+                return true;
+            }
+        }
+        foreach ($form->getFieldsByType(self::CONSENT_TYPE) as $field) {
+            foreach ($field->getTranslations() as $fieldTranslation) {
+                if ($fieldTranslation->getTitle() !== $this->consentTitle()) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Brings the confirmation mail switch, the subject and the consent text of an existing form in line with the
+     * settings (the caller flushes).
+     *
+     * @return bool true when the form was changed
+     */
+    public function ensureConfirmation(Form $form, string $organisation): bool
+    {
+        if (!$this->needsConfirmation($form, $organisation)) {
+            return false;
+        }
+
+        foreach ($form->getTranslations() as $translation) {
+            $translation->setDeactivateCustomerMails(!$this->confirmation);
+            $translation->setSubject($this->subject($organisation));
+        }
+        foreach ($form->getFieldsByType(self::CONSENT_TYPE) as $field) {
+            foreach ($field->getTranslations() as $fieldTranslation) {
+                $fieldTranslation->setTitle($this->consentTitle());
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -181,6 +262,7 @@ class MemberContactForm
             $translation->setToName($name);
             $translation->setFromName($name);
         }
+        $this->ensureConfirmation($form, $name);
         $this->entityManager->flush();
     }
 }

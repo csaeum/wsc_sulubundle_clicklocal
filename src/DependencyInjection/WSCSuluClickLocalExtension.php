@@ -57,6 +57,16 @@ final class WSCSuluClickLocalExtension extends Extension implements PrependExten
             ]);
         }
 
+        if ($container->hasExtension('sulu_form')) {
+            // Confirmation mail to the sender of a contact form: the message arrived, with a copy of his input
+            $container->prependExtensionConfig('sulu_form', [
+                'mail' => ['templates' => [
+                    'customer' => '@WSCSuluClickLocal/mail/form_confirmation.html.twig',
+                    'customer_plain_text' => '@WSCSuluClickLocal/mail/form_confirmation.txt.twig',
+                ]],
+            ]);
+        }
+
         if ($container->hasExtension('sulu_admin')) {
             $container->prependExtensionConfig('sulu_admin', [
                 'lists' => ['directories' => [$resources . '/lists']],
