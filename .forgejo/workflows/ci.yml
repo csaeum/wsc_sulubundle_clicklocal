@@ -202,9 +202,9 @@ jobs:
           echo "Inhalt von ${ZIP_NAME}:"
           unzip -l "${ZIP_NAME}"
 
-          # Das Paket darf nur composer.json, LICENSE, README.md und src/ enthalten.
+          # Das Paket darf nur composer.json, LICENSE, README.md, SECURITY.md und src/ enthalten.
           ENTRIES="$(unzip -Z1 "${ZIP_NAME}" | sed "s#^${BUNDLE_DIR}/##" | grep -v '^$')"
-          UNEXPECTED="$(printf '%s\n' "${ENTRIES}" | grep -vE '^(composer\.json|LICENSE|README\.md|src/.*)$' || true)"
+          UNEXPECTED="$(printf '%s\n' "${ENTRIES}" | grep -vE '^(composer\.json|LICENSE|README\.md|SECURITY\.md|src/.*)$' || true)"
           if [ -n "${UNEXPECTED}" ]; then
             echo "Unerwartete Dateien im Paket:"
             printf '%s\n' "${UNEXPECTED}"
