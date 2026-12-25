@@ -78,6 +78,7 @@
     "wsc_clicklocal.einstellungen.slide_review": "Review all slides before they run",
     "wsc_clicklocal.einstellungen.slide_review_info": "When on, new and changed slides run only after an admin approved them. Without it, only the switch \"Review required\" of the single member counts.",
     "wsc_clicklocal.meine_slides": "My slides",
+    "wsc_clicklocal.meine_medien": "My media",
     "wsc_clicklocal.slide.title": "Title",
     "wsc_clicklocal.slide.status": "Status",
     "wsc_clicklocal.slide.monitors": "Monitors",

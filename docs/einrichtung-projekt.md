@@ -430,3 +430,12 @@ Jedes Mitglied hat einen Ordner `mitglied-<id>` unter `mitgliederdaten` und dari
 - Beim Löschen eines Mitglieds gehen alle Unterordner mit samt Dateien, Vorschaubildern, Papierkorb- und Protokollzeilen.
 - Bestehende Mitglieder bekommen `Slides` mit dem Befehl `clicklocal:ordner:slides-ergaenzen` (Trockenlauf zeigt die Zahl, `--apply` legt an, `--locale` setzt die Sprache des Titels, Standard `de`). Vorhandene Bilder werden nicht verschoben.
 - Rechte von Ordnern, die ein Mitglied gelöscht hat, bleiben als Zeilen in `se_access_controls` stehen (Sulu räumt sie nicht auf). Sie sind ohne Wirkung und verschwinden beim Löschen der Rolle.
+
+## Menüpunkt „Meine Medien“ für Mitglieder (Issue #129)
+
+Mitglieder sehen im Admin den Punkt **Meine Medien**. Sie sehen dort nur den eigenen Ordnerbaum und können Bilder hochladen und beschreiben (Titel, Beschreibung, Alt-Text) sowie Unterordner anlegen.
+
+- **Kein allgemeines Medien-Recht.** Sulu zeigt das Menü „Medien“ nur Benutzern mit dem Recht `sulu.media.collections`. Die Rolle eines Mitglieds bekommt es **nicht**: Ordner ohne eigene Rechte-Einträge fallen auf dieses Recht zurück, ein Mitglied käme sonst an die Medien der Admins. Stattdessen registriert `MeineMedienAdmin` Sulus Medien-Ansichten unter Sulus eigenen Ansichtsnamen (die Übersicht hat sie fest einprogrammiert) für Benutzer, die das Recht `wsc.clicklocal.meine_medien` haben, aber kein allgemeines Medien-Recht. Admins sehen weiter Sulus eigenes Menü.
+- **Welche Ordner und Dateien erreichbar sind**, entscheiden weiter die Rechte der Ordner und der `MemberMediaRootListener`. Im DDEV geprüft: fremde Medien und Ordner liefern 403 (lesen, ändern, löschen, verschieben, hochladen), auch mit `collection` im Body oder als `ids`/Suche. Wurzel und `Slides` bleiben geschützt.
+- **Rechte der Rolle:** `wsc.clicklocal.meine_medien` (Ansehen, Hinzufügen, Bearbeiten, Löschen) und `sulu.settings.tags` (nur Ansehen, sonst zeigt das Tag-Feld im Medien-Formular einen Fehler). Neue Mitglieder bekommen beides vom Provisioner (`MeineMedienAdmin::MEMBER_RIGHTS`).
+- **Bestehende Mitglieder:** `clicklocal:rollen:medien-ergaenzen` (Trockenlauf zeigt die Zahl, `--apply` ergänzt). Er ergänzt nur fehlende Rechte dieser beiden Einträge.

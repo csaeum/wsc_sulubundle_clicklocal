@@ -112,6 +112,10 @@ services:
         arguments:
             $collectionManager: '@sulu_media.collection_manager'
 
+    WSC\SuluClickLocal\Command\RollenMedienErgaenzenCommand:
+        arguments:
+            $permissions: '%sulu_security.permissions%'
+
     WSC\SuluClickLocal\Service\OrganisationProfile:
         arguments:
             $categoryRootKey: '%wsc_sulu_clicklocal.category_root_key%'
