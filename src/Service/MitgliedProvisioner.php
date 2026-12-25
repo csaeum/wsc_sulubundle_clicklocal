@@ -32,6 +32,7 @@ use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
 use WSC\SuluClickLocal\Admin\MeineAnfragenAdmin;
+use WSC\SuluClickLocal\Admin\MeineMedienAdmin;
 use WSC\SuluClickLocal\Admin\MeineOrganisationAdmin;
 use WSC\SuluClickLocal\Admin\MeineSeiteAdmin;
 use WSC\SuluClickLocal\Admin\MeineSlidesAdmin;
@@ -170,7 +171,7 @@ class MitgliedProvisioner
             MeineAnfragenAdmin::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::DELETE],
             MeineSlidesAdmin::SECURITY_CONTEXT => [PermissionTypes::VIEW, PermissionTypes::ADD, PermissionTypes::EDIT, PermissionTypes::DELETE],
             'sulu.settings.categories' => [PermissionTypes::VIEW],
-        ] as $context => $types) {
+        ] + MeineMedienAdmin::MEMBER_RIGHTS as $context => $types) {
             $permission = new Permission();
             $permission->setContext($context);
             $permission->setPermissions($this->bits($types));

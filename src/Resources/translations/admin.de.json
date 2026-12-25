@@ -78,6 +78,7 @@
     "wsc_clicklocal.einstellungen.slide_review": "Alle Slides vor dem Anzeigen prüfen",
     "wsc_clicklocal.einstellungen.slide_review_info": "Ist das aktiv, laufen neue und geänderte Slides erst nach Freigabe durch einen Admin. Ohne diese Einstellung gilt nur der Schalter „Prüfung erforderlich“ beim einzelnen Mitglied.",
     "wsc_clicklocal.meine_slides": "Meine Slides",
+    "wsc_clicklocal.meine_medien": "Meine Medien",
     "wsc_clicklocal.slide.title": "Titel",
     "wsc_clicklocal.slide.status": "Stand",
     "wsc_clicklocal.slide.monitors": "Monitore",
