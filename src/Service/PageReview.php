@@ -22,11 +22,11 @@ use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Twig\Environment;
 use WSC\SuluClickLocal\Entity\Mitglied;
 use WSC\SuluClickLocal\Entity\MitgliedStatus;
 use WSC\SuluClickLocal\Entity\Protokoll;
 use WSC\SuluClickLocal\Entity\ProtokollAktion;
+use WSC\SuluClickLocal\Mail\MailFactory;
 
 /**
  * The review of member pages (issue #38): the admin sees the members whose draft differs from the live page,
@@ -55,7 +55,7 @@ class PageReview
         private readonly MemberInvitation $invitation,
         private readonly MemberUsers $users,
         private readonly UrlGeneratorInterface $router,
-        private readonly Environment $twig,
+        private readonly MailFactory $mails,
         private readonly LoggerInterface $logger,
         private readonly string $webspaceKey,
         private readonly string $locale,
@@ -213,17 +213,16 @@ class PageReview
 
         $name = $member->getAccount()->getName();
         $this->mailer->send(
-            (new Email())
+            $this->mails->fill((new Email())
                 ->from($sender)
                 ->to(...\array_values(\array_unique($recipients)))
-                ->subject(ProtokollAktion::Freigegeben === $action ? 'Ihre Seite ist veröffentlicht' : 'Ihre Seite wurde nicht veröffentlicht')
-                ->text($this->twig->render('@WSCSuluClickLocal/mail/page_result.txt.twig', [
+                ->subject(ProtokollAktion::Freigegeben === $action ? 'Ihre Seite ist veröffentlicht' : 'Ihre Seite wurde nicht veröffentlicht'), 'page_result', [
                     'organisation' => $name,
                     'action' => $action->value,
                     'reason' => $reason,
                     'link' => $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL)
                         . '#/meine-seite/' . $this->webspaceKey . '/' . $this->locale . '/' . $member->getPageUuid(),
-                ])),
+                ]),
         );
     }
 }

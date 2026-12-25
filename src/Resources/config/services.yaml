@@ -25,6 +25,11 @@ parameters:
     wsc_sulu_clicklocal.form_confirmation: true
     # Link of the consent checkbox to the privacy policy (full URL, empty = no link)
     wsc_sulu_clicklocal.privacy_url: ''
+    # Look of the mails (header and footer): name, logo (full URL, empty = name only), colour (#rrggbb), link to the website
+    wsc_sulu_clicklocal.mail_brand_name: 'ClickLocal'
+    wsc_sulu_clicklocal.mail_brand_logo_url: ''
+    wsc_sulu_clicklocal.mail_brand_color: '#1a56db'
+    wsc_sulu_clicklocal.mail_website_url: ''
     # Biggest file for a slide picture, in megabytes (0 = no limit)
     wsc_sulu_clicklocal.slide_max_file_size_mb: 5
     # Full address of the page with the terms of use for slide pictures, shown in the slide form of a member (empty = no hint)
@@ -166,6 +171,14 @@ services:
             $formManager: '@sulu_form.manager.form'
             $captcha: '%wsc_sulu_clicklocal.form_captcha%'
             $confirmation: '%wsc_sulu_clicklocal.form_confirmation%'
+            $privacyUrl: '%wsc_sulu_clicklocal.privacy_url%'
+
+    WSC\SuluClickLocal\Mail\MailBrand:
+        arguments:
+            $name: '%wsc_sulu_clicklocal.mail_brand_name%'
+            $logoUrl: '%wsc_sulu_clicklocal.mail_brand_logo_url%'
+            $color: '%wsc_sulu_clicklocal.mail_brand_color%'
+            $websiteUrl: '%wsc_sulu_clicklocal.mail_website_url%'
             $privacyUrl: '%wsc_sulu_clicklocal.privacy_url%'
 
     WSC\SuluClickLocal\Service\MemberTeardown:

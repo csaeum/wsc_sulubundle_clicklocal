@@ -14,6 +14,11 @@
 /STATUS.md              export-ignore
 /CICD-Actions.md        export-ignore
 
+# Build sources of the mails (the compiled Twig templates in src/ are part of the package)
+/mail-src/             export-ignore
+/package.json          export-ignore
+/package-lock.json     export-ignore
+
 # Tool configuration
 /.gitignore             export-ignore
 /.gitattributes         export-ignore

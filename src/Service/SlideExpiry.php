@@ -18,10 +18,10 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Twig\Environment;
 use WSC\SuluClickLocal\Entity\MitgliedStatus;
 use WSC\SuluClickLocal\Entity\Slide;
 use WSC\SuluClickLocal\Entity\SlideStatus;
+use WSC\SuluClickLocal\Mail\MailFactory;
 
 /**
  * Tells a member once when an approved slide has run out (issue #25). The playlist needs no job for this: it
@@ -36,7 +36,7 @@ class SlideExpiry
         private readonly MemberInvitation $invitation,
         private readonly MemberUsers $users,
         private readonly UrlGeneratorInterface $router,
-        private readonly Environment $twig,
+        private readonly MailFactory $mails,
         private readonly LoggerInterface $logger,
     ) {
     }
@@ -94,16 +94,15 @@ class SlideExpiry
             try {
                 if ([] !== $recipients) {
                     $this->mailer->send(
-                        (new Email())
+                        $this->mails->fill((new Email())
                             ->from($sender)
                             ->to(...\array_values(\array_unique($recipients)))
-                            ->subject('Ihre Slide ist abgelaufen: ' . $slide->getTitle())
-                            ->text($this->twig->render('@WSCSuluClickLocal/mail/slide_expired.txt.twig', [
+                            ->subject('Ihre Slide ist abgelaufen: ' . $slide->getTitle()), 'slide_expired', [
                                 'organisation' => $member->getAccount()->getName(),
                                 'title' => $slide->getTitle(),
                                 'validTo' => $slide->getValidTo()?->format('d.m.Y H:i'),
                                 'link' => $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL) . '#/meine-slides/' . $slide->getId(),
-                            ])),
+                            ]),
                     );
                 }
                 $slide->markExpiredNotified($now);

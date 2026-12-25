@@ -1,0 +1,23 @@
+<mjml lang="de">
+  <mj-head>
+    <mj-title>Ihr Zugang</mj-title>
+    <mj-preview>Legen Sie Ihr Passwort fest und melden Sie sich an.</mj-preview>
+    <mj-include path="../layout/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#e5e7eb" width="600px">
+    <mj-raw>{% set brand = wsc_clicklocal_mail_brand() %}</mj-raw>
+    <mj-include path="../layout/header.mjml" />
+    <mj-section background-color="#ffffff" padding="32px 24px 16px 24px">
+      <mj-column>
+        <mj-text>Guten Tag {{ user.contact.firstName|default('') }} {{ user.contact.lastName|default('') }},</mj-text>
+        <mj-text>für „{{ organisation }}“ wurde ein Zugang zur Verwaltung Ihrer Seite angelegt.</mj-text>
+        <mj-text>Mit diesem Button legen Sie Ihr Passwort fest und melden sich an:</mj-text>
+        <mj-button href="{{ link }}">Passwort festlegen</mj-button>
+        <mj-text css-class="small" font-size="13px" line-height="20px" color="#374151">Funktioniert der Button nicht, öffnen Sie diesen Link: <a href="{{ link }}">{{ link }}</a></mj-text>
+        <mj-text>Ihr Benutzername ist diese E-Mail-Adresse. Der Link ist begrenzt gültig. Ist er abgelaufen, können Sie auf der Anmeldeseite über „Passwort vergessen“ einen neuen anfordern.</mj-text>
+        <mj-text>Wenn Sie diese Nachricht nicht erwartet haben, können Sie sie ignorieren.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../layout/footer.mjml" />
+  </mj-body>
+</mjml>

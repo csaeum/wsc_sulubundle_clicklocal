@@ -1,0 +1,22 @@
+<mjml lang="de">
+  <mj-head>
+    <mj-title>Ihre Seite</mj-title>
+    <mj-preview>Die Prüfung Ihrer Seite ist abgeschlossen.</mj-preview>
+    <mj-include path="../layout/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#e5e7eb" width="600px">
+    <mj-raw>{% set brand = wsc_clicklocal_mail_brand() %}</mj-raw>
+    <mj-include path="../layout/header.mjml" />
+    <mj-section background-color="#ffffff" padding="32px 24px 16px 24px">
+      <mj-column>
+        <mj-text>Hallo,</mj-text>
+        <mj-text>{% if action == 'freigegeben' %}Die Änderungen an Ihrer Seite ({{ organisation }}) wurden geprüft und veröffentlicht. Sie sind jetzt auf der Website zu sehen.{% else %}Die Änderungen an Ihrer Seite ({{ organisation }}) wurden geprüft und noch nicht veröffentlicht. Auf der Website bleibt die bisherige Fassung stehen. Ihr Entwurf ist nicht verloren.{% endif %}</mj-text>
+        <mj-text>{% if reason %}<strong>Begründung:</strong><br>{{ reason|nl2br }}{% endif %}</mj-text>
+        <mj-text>{% if action != 'freigegeben' %}Sie können den Entwurf ändern und erneut speichern, die Admins prüfen ihn dann noch einmal:{% else %}Ihre Seite ansehen:{% endif %}</mj-text>
+        <mj-button href="{{ link }}">{% if action != 'freigegeben' %}Entwurf ändern{% else %}Seite ansehen{% endif %}</mj-button>
+        <mj-text css-class="small" font-size="13px" line-height="20px" color="#374151">Funktioniert der Button nicht, öffnen Sie diesen Link: <a href="{{ link }}">{{ link }}</a></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../layout/footer.mjml" />
+  </mj-body>
+</mjml>

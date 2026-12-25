@@ -1,0 +1,9 @@
+<!-- Header of every mail: brand colour, optional logo, name of the community. The name stays as text, because many mail programs block images until the reader allows them. -->
+<mj-section background-color="#1a56db" padding="20px 24px">
+  <mj-column>
+    <mj-raw>{% if brand.logo %}</mj-raw>
+    <mj-image src="https://brand.invalid/logo.png" alt="" align="left" width="160px" padding="0 0 8px 0" />
+    <mj-raw>{% endif %}</mj-raw>
+    <mj-text color="#ffffff" font-size="20px" line-height="26px" font-weight="bold" padding="0">{{ brand.name }}</mj-text>
+  </mj-column>
+</mj-section>

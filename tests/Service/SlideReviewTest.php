@@ -26,6 +26,7 @@ use WSC\SuluClickLocal\Entity\Mitglied;
 use WSC\SuluClickLocal\Entity\ProtokollAktion;
 use WSC\SuluClickLocal\Entity\Slide;
 use WSC\SuluClickLocal\Entity\SlideStatus;
+use WSC\SuluClickLocal\Mail\MailFactory;
 use WSC\SuluClickLocal\Service\MemberInvitation;
 use WSC\SuluClickLocal\Service\MemberUsers;
 use WSC\SuluClickLocal\Service\SlideReview;
@@ -186,6 +187,6 @@ final class SlideReviewTest extends TestCase
         $twig = $this->createStub(Environment::class);
         $twig->method('render')->willReturn('Text');
 
-        return new SlideReview($entityManager, $mailer ?? $this->createStub(MailerInterface::class), $invitation, $users, $router, $twig, $logger ?? $this->createStub(LoggerInterface::class));
+        return new SlideReview($entityManager, $mailer ?? $this->createStub(MailerInterface::class), $invitation, $users, $router, new MailFactory($twig), $logger ?? $this->createStub(LoggerInterface::class));
     }
 }

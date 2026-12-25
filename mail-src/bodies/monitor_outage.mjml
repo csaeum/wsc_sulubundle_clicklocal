@@ -1,0 +1,22 @@
+<mjml lang="de">
+  <mj-head>
+    <mj-title>Monitor offline</mj-title>
+    <mj-preview>Mindestens ein Monitor meldet sich nicht mehr.</mj-preview>
+    <mj-include path="../layout/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#e5e7eb" width="600px">
+    <mj-raw>{% set brand = wsc_clicklocal_mail_brand() %}</mj-raw>
+    <mj-include path="../layout/header.mjml" />
+    <mj-section background-color="#ffffff" padding="32px 24px 16px 24px">
+      <mj-column>
+        <mj-text>Hallo,</mj-text>
+        <mj-text>diese Monitore haben sich seit mehr als 35 Minuten nicht mehr gemeldet und gelten als offline:</mj-text>
+        <mj-text><ul style="margin:0;padding-left:20px;">{% for monitor in monitors %}<li><strong>{{ monitor.name }}</strong>: offline seit {{ monitor.duration }} (zuletzt gesehen am {{ monitor.since }} Uhr)</li>{% endfor %}</ul></mj-text>
+        <mj-text>Mögliche Gründe: Monitor ausgeschaltet, kein Netz, Browser abgestürzt. Die Meldung kommt pro Ausfall nur einmal; sobald sich ein Monitor wieder meldet, wird ein neuer Ausfall wieder gemeldet.</mj-text>
+        <mj-button href="{{ link }}">Monitore im Admin</mj-button>
+        <mj-text css-class="small" font-size="13px" line-height="20px" color="#374151">Funktioniert der Button nicht, öffnen Sie diesen Link: <a href="{{ link }}">{{ link }}</a></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../layout/footer.mjml" />
+  </mj-body>
+</mjml>

@@ -20,6 +20,7 @@ use Sulu\Bundle\SecurityBundle\Util\TokenGeneratorInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
+use WSC\SuluClickLocal\Mail\MailFactory;
 use WSC\SuluClickLocal\Service\MemberInvitation;
 
 final class MemberInvitationTest extends TestCase
@@ -74,7 +75,7 @@ final class MemberInvitationTest extends TestCase
             $tokenGenerator,
             $this->createStub(MailerInterface::class),
             $router,
-            $this->createStub(Environment::class),
+            new MailFactory($this->createStub(Environment::class)),
             'secret',
             $sulu,
             'P14D',

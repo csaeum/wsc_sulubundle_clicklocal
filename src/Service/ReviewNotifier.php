@@ -22,10 +22,10 @@ use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
-use Twig\Environment;
 use WSC\SuluClickLocal\Admin\MitgliedAdmin;
 use WSC\SuluClickLocal\Admin\SlidePruefungAdmin;
 use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Mail\MailFactory;
 
 /**
  * Tells the admins that a member who needs a review has saved a draft of the own page or has handed in a slide.
@@ -53,7 +53,7 @@ class ReviewNotifier
         private readonly MailerInterface $mailer,
         private readonly MemberInvitation $invitation,
         private readonly UrlGeneratorInterface $router,
-        private readonly Environment $twig,
+        private readonly MailFactory $mails,
         private readonly CacheInterface $cache,
         private readonly LoggerInterface $logger,
         private readonly array $permissions,
@@ -76,7 +76,7 @@ class ReviewNotifier
         $name = $mitglied->getAccount()->getName();
         $link = $this->adminLink() . '#/webspaces/' . $this->webspaceKey . '/pages/' . $this->locale . '/' . $mitglied->getPageUuid();
 
-        return $this->announce(self::KIND_PAGES, MitgliedAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Seite von ' . $name, '@WSCSuluClickLocal/mail/review.txt.twig', ['organisation' => $name, 'link' => $link]);
+        return $this->announce(self::KIND_PAGES, MitgliedAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Seite von ' . $name, 'review', ['organisation' => $name, 'link' => $link]);
     }
 
     /**
@@ -88,7 +88,7 @@ class ReviewNotifier
     {
         $name = $mitglied->getAccount()->getName();
 
-        return $this->announce(self::KIND_SLIDES, SlidePruefungAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Slide von ' . $name, '@WSCSuluClickLocal/mail/slide_review.txt.twig', [
+        return $this->announce(self::KIND_SLIDES, SlidePruefungAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Slide von ' . $name, 'slide_review', [
             'organisation' => $name,
             'link' => $this->adminLink() . '#/slides-pruefen',
         ]);
@@ -122,7 +122,7 @@ class ReviewNotifier
         $sent = 0;
         $this->cache->get('wsc_clicklocal_review_' . $kind, function (ItemInterface $item) use ($sender, $recipients, $subject, $template, $vars, &$sent): bool {
             $item->expiresAfter(self::WINDOW_SECONDS);
-            $this->mailer->send((new Email())->from($sender)->to(...$recipients)->subject($subject)->text($this->twig->render($template, $vars)));
+            $this->mailer->send($this->mails->fill((new Email())->from($sender)->to(...$recipients)->subject($subject), $template, $vars));
             $sent = \count($recipients);
 
             return true;
@@ -148,11 +148,10 @@ class ReviewNotifier
         $this->cache->get('wsc_clicklocal_review_' . $kind, function (ItemInterface $item) use ($kind, $names, $sender, $recipients, $what, $anchor, &$sent): bool {
             $item->expiresAfter(self::WINDOW_SECONDS);
             $this->mailer->send(
-                (new Email())
+                $this->mails->fill((new Email())
                     ->from($sender)
                     ->to(...$recipients)
-                    ->subject('Zu prüfen: ' . $what . ' von ' . \count($names) . ' Mitgliedern')
-                    ->text($this->twig->render('@WSCSuluClickLocal/mail/review_summary.txt.twig', ['what' => $what, 'names' => $names, 'link' => $this->adminLink() . $anchor])),
+                    ->subject('Zu prüfen: ' . $what . ' von ' . \count($names) . ' Mitgliedern'), 'review_summary', ['what' => $what, 'names' => $names, 'link' => $this->adminLink() . $anchor]),
             );
             $this->cache->delete('wsc_clicklocal_review_held_' . $kind);
             $sent = \count($names);

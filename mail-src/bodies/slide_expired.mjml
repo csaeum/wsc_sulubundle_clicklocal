@@ -1,0 +1,21 @@
+<mjml lang="de">
+  <mj-head>
+    <mj-title>Ihre Slide ist abgelaufen</mj-title>
+    <mj-preview>Ihre Slide läuft nicht mehr auf den Monitoren.</mj-preview>
+    <mj-include path="../layout/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#e5e7eb" width="600px">
+    <mj-raw>{% set brand = wsc_clicklocal_mail_brand() %}</mj-raw>
+    <mj-include path="../layout/header.mjml" />
+    <mj-section background-color="#ffffff" padding="32px 24px 16px 24px">
+      <mj-column>
+        <mj-text>Hallo,</mj-text>
+        <mj-text>Ihre Slide „{{ title }}“ ({{ organisation }}) ist am {{ validTo }} Uhr abgelaufen und läuft nicht mehr auf den Monitoren.</mj-text>
+        <mj-text>Soll sie weiterlaufen, setzen Sie einfach ein neues Enddatum und speichern die Slide:</mj-text>
+        <mj-button href="{{ link }}">Slide öffnen</mj-button>
+        <mj-text css-class="small" font-size="13px" line-height="20px" color="#374151">Funktioniert der Button nicht, öffnen Sie diesen Link: <a href="{{ link }}">{{ link }}</a></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../layout/footer.mjml" />
+  </mj-body>
+</mjml>
