@@ -22,6 +22,7 @@ use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
 use WSC\SuluClickLocal\Entity\Mitglied;
+use WSC\SuluClickLocal\Mail\MailFactory;
 use WSC\SuluClickLocal\Service\MemberInvitation;
 use WSC\SuluClickLocal\Service\ReviewNotifier;
 
@@ -43,7 +44,7 @@ final class ReviewNotifierTest extends TestCase
             $twig->method('render')->willReturn('Text');
         }
 
-        return new ReviewNotifier($connection, $mailer, $invitation, $router, $twig, $cache ?? new ArrayAdapter(), new \Psr\Log\NullLogger(), ['view' => 64], 'website', 'de', $extra);
+        return new ReviewNotifier($connection, $mailer, $invitation, $router, new MailFactory($twig), $cache ?? new ArrayAdapter(), new \Psr\Log\NullLogger(), ['view' => 64], 'website', 'de', $extra);
     }
 
     private function member(string $name = 'Blumen Rosa'): Mitglied

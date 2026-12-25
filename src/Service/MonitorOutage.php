@@ -18,9 +18,9 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Twig\Environment;
 use WSC\SuluClickLocal\Admin\MonitorAdmin;
 use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Mail\MailFactory;
 
 /**
  * Tells the admins by one mail when monitors have stopped asking for their page. A monitor is announced once per
@@ -35,7 +35,7 @@ class MonitorOutage
         private readonly ReviewNotifier $recipients,
         private readonly MonitorStatus $status,
         private readonly UrlGeneratorInterface $router,
-        private readonly Environment $twig,
+        private readonly MailFactory $mails,
         private readonly LoggerInterface $logger,
     ) {
     }
@@ -88,14 +88,13 @@ class MonitorOutage
 
         try {
             $this->mailer->send(
-                (new Email())
+                $this->mails->fill((new Email())
                     ->from($sender)
                     ->to(...$to)
-                    ->subject(1 === \count($due) ? 'Monitor offline: ' . $due[0]->getName() : 'Monitore offline: ' . \count($due) . ' Monitore')
-                    ->text($this->twig->render('@WSCSuluClickLocal/mail/monitor_outage.txt.twig', [
+                    ->subject(1 === \count($due) ? 'Monitor offline: ' . $due[0]->getName() : 'Monitore offline: ' . \count($due) . ' Monitore'), 'monitor_outage', [
                         'monitors' => $rows,
                         'link' => $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL) . '#/monitore',
-                    ])),
+                    ]),
             );
         } catch (\Throwable $e) {
             $this->logger->error('Monitor outage mail failed: ' . $e->getMessage());

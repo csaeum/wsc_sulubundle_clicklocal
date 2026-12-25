@@ -24,6 +24,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
 use WSC\SuluClickLocal\Entity\Ausrichtung;
 use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Mail\MailFactory;
 use WSC\SuluClickLocal\Service\MemberInvitation;
 use WSC\SuluClickLocal\Service\MonitorOutage;
 use WSC\SuluClickLocal\Service\MonitorStatus;
@@ -143,6 +144,6 @@ final class MonitorOutageTest extends TestCase
         $twig = $this->createStub(Environment::class);
         $twig->method('render')->willReturn('Text');
 
-        return new MonitorOutage($entityManager, $mailer, $invitation, $recipients, new MonitorStatus(), $router, $twig, $logger ?? $this->createStub(LoggerInterface::class));
+        return new MonitorOutage($entityManager, $mailer, $invitation, $recipients, new MonitorStatus(), $router, new MailFactory($twig), $logger ?? $this->createStub(LoggerInterface::class));
     }
 }

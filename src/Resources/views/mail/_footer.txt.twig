@@ -1,0 +1,10 @@
+{# Footer of every plain text mail, the counterpart of mail-src/layout/footer.mjml #}
+{%- set brand = wsc_clicklocal_mail_brand() -%}
+
+--
+{{ brand.name }}
+{% if brand.website %}Website: {{ brand.website }}
+{% endif -%}
+{% if brand.privacy_url %}Datenschutzerklärung: {{ brand.privacy_url }}
+{% endif -%}
+Diese Nachricht wurde automatisch versendet. Bitte antworten Sie nicht auf diese E-Mail.

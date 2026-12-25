@@ -18,13 +18,13 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Twig\Environment;
 use WSC\SuluClickLocal\Entity\Mitglied;
 use WSC\SuluClickLocal\Entity\Protokoll;
 use WSC\SuluClickLocal\Entity\ProtokollAktion;
 use WSC\SuluClickLocal\Entity\Slide;
 use WSC\SuluClickLocal\Entity\SlideMonitor;
 use WSC\SuluClickLocal\Entity\SlideStatus;
+use WSC\SuluClickLocal\Mail\MailFactory;
 
 /**
  * The admin's review of member slides (issues #22, #23, #43): approve, reject with a reason, or block a slide that
@@ -52,7 +52,7 @@ class SlideReview
         private readonly MemberInvitation $invitation,
         private readonly MemberUsers $users,
         private readonly UrlGeneratorInterface $router,
-        private readonly Environment $twig,
+        private readonly MailFactory $mails,
         private readonly LoggerInterface $logger,
     ) {
     }
@@ -201,17 +201,16 @@ class SlideReview
             ProtokollAktion::Gesperrt => 'Ihre Slide wurde gesperrt: ' . $slide->getTitle(),
         };
         $this->mailer->send(
-            (new Email())
+            $this->mails->fill((new Email())
                 ->from($sender)
                 ->to(...\array_values(\array_unique($recipients)))
-                ->subject($subject)
-                ->text($this->twig->render('@WSCSuluClickLocal/mail/slide_result.txt.twig', [
+                ->subject($subject), 'slide_result', [
                     'organisation' => $mitglied->getAccount()->getName(),
                     'title' => $slide->getTitle(),
                     'action' => $action->value,
                     'reason' => $reason,
                     'link' => $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL) . '#/meine-slides/' . $slide->getId(),
-                ])),
+                ]),
         );
     }
 

@@ -19,7 +19,7 @@ use Sulu\Bundle\SecurityBundle\Util\TokenGeneratorInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Twig\Environment;
+use WSC\SuluClickLocal\Mail\MailFactory;
 
 /**
  * Invitation mail with a link to set the own password. It uses Sulu's own reset mechanism (same token hash,
@@ -32,7 +32,7 @@ class MemberInvitation
         private readonly TokenGeneratorInterface $tokenGenerator,
         private readonly MailerInterface $mailer,
         private readonly UrlGeneratorInterface $router,
-        private readonly Environment $twig,
+        private readonly MailFactory $mails,
         private readonly string $secret,
         private readonly string $sender,
         private readonly string $validity,
@@ -71,16 +71,15 @@ class MemberInvitation
     public function send(User $user, string $organisation, string $link, string $to): void
     {
         $this->mailer->send(
-            (new Email())
+            $this->mails->fill((new Email())
                 ->from($this->senderAddress())
                 ->to($to)
-                ->subject('Ihr Zugang zu ' . $organisation)
-                ->text($this->twig->render('@WSCSuluClickLocal/mail/invitation.txt.twig', [
+                ->subject('Ihr Zugang zu ' . $organisation), 'invitation', [
                     'user' => $user,
                     'organisation' => $organisation,
                     'link' => $link,
                     'validity' => $this->validity,
-                ])),
+                ]),
         );
     }
 }

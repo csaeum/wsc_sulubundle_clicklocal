@@ -29,6 +29,7 @@ use Twig\Environment;
 use WSC\SuluClickLocal\Entity\Mitglied;
 use WSC\SuluClickLocal\Entity\Protokoll;
 use WSC\SuluClickLocal\Entity\ProtokollAktion;
+use WSC\SuluClickLocal\Mail\MailFactory;
 use WSC\SuluClickLocal\Service\MemberInvitation;
 use WSC\SuluClickLocal\Service\MemberUsers;
 use WSC\SuluClickLocal\Service\PageReview;
@@ -196,7 +197,7 @@ final class PageReviewTest extends TestCase
             $invitation,
             $users,
             $router,
-            $twig,
+            new MailFactory($twig),
             $logger ?? $this->createStub(LoggerInterface::class),
             'website',
             'de',

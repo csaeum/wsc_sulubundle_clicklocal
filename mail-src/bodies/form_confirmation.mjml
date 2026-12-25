@@ -1,0 +1,21 @@
+<mjml lang="de">
+  <mj-head>
+    <mj-title>Ihre Nachricht ist angekommen</mj-title>
+    <mj-preview>Wir haben Ihre Nachricht weitergeleitet.</mj-preview>
+    <mj-include path="../layout/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#e5e7eb" width="600px">
+    <mj-raw>{% set brand = wsc_clicklocal_mail_brand() %}</mj-raw>
+    <mj-include path="../layout/header.mjml" />
+    <mj-section background-color="#ffffff" padding="32px 24px 16px 24px">
+      <mj-column>
+        <mj-text>Guten Tag,</mj-text>
+        <mj-text>Ihre Nachricht über das Kontaktformular von <strong>{{ formEntity.toName|default(formEntity.title) }}</strong> ist angekommen. Wir haben sie weitergeleitet, die Antwort kommt direkt von dort.</mj-text>
+        <mj-text>Ihre Angaben im Überblick:</mj-text>
+        <mj-text>{% for field in formEntity.fields|default([]) %}{% if field.type not in ['checkbox', 'altcha'] and field.value is not empty and field.value is not iterable %}<strong>{{ field.shortTitle|default(field.title) }}</strong>: {{ field.value|nl2br }}<br>{% endif %}{% endfor %}</mj-text>
+        <mj-text>Falls Sie diese Nachricht nicht gesendet haben, können Sie diese E-Mail ignorieren.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-include path="../layout/footer.mjml" />
+  </mj-body>
+</mjml>

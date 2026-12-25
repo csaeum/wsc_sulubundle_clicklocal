@@ -1,0 +1,13 @@
+{
+  "name": "wsc-sulu-clicklocal-mail-build",
+  "private": true,
+  "description": "Build tool for the HTML mails of the bundle: compiles mail-src/bodies/*.mjml into Twig templates. Not part of the release package.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "build:mails": "node mail-src/build.mjs"
+  },
+  "devDependencies": {
+    "mjml": "5.4.1"
+  }
+}

@@ -439,3 +439,15 @@ Mitglieder sehen im Admin den Punkt **Meine Medien**. Sie sehen dort nur den eig
 - **Welche Ordner und Dateien erreichbar sind**, entscheiden weiter die Rechte der Ordner und der `MemberMediaRootListener`. Im DDEV geprüft: fremde Medien und Ordner liefern 403 (lesen, ändern, löschen, verschieben, hochladen), auch mit `collection` im Body oder als `ids`/Suche. Wurzel und `Slides` bleiben geschützt.
 - **Rechte der Rolle:** `wsc.clicklocal.meine_medien` (Ansehen, Hinzufügen, Bearbeiten, Löschen) und `sulu.settings.tags` (nur Ansehen, sonst zeigt das Tag-Feld im Medien-Formular einen Fehler). Neue Mitglieder bekommen beides vom Provisioner (`MeineMedienAdmin::MEMBER_RIGHTS`).
 - **Bestehende Mitglieder:** `clicklocal:rollen:medien-ergaenzen` (Trockenlauf zeigt die Zahl, `--apply` ergänzt). Er ergänzt nur fehlende Rechte dieser beiden Einträge.
+
+## HTML-Mails (MJML)
+
+Alle Mails des Bundles haben dasselbe Layout: Header (Name, optional Logo, Markenfarbe), je Mail ein eigener Body, Footer (Hinweis „automatisch versendet“, Links zu Website und Datenschutzerklärung). Jede Mail besteht aus HTML und der Textfassung (`*.txt.twig`, mit `_footer.txt.twig`).
+
+- **Marke** (Parameter, in der Projekt-`services.yaml` überschreibbar): `wsc_sulu_clicklocal.mail_brand_name` (Standard „ClickLocal“), `mail_brand_logo_url` (vollständige http(s)-Adresse, leer = nur Name), `mail_brand_color` (`#rrggbb`, Standard `#1a56db`), `mail_website_url` (leer = kein Link). Der Datenschutz-Link kommt aus `wsc_sulu_clicklocal.privacy_url`. Ungültige Werte fallen auf den Standard zurück.
+- **Quelle:** `mail-src/layout/` (Head, Header, Footer) und `mail-src/bodies/` (je Mail eine Datei). Die HTML-Dateien in `src/Resources/views/mail/*.html.twig` sind **erzeugt**, nicht von Hand ändern.
+- **Neu bauen** (nur in der Entwicklung, der Server braucht kein Node), im Bundle-Ordner:
+  `docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/app" -w /app node:22 sh -c 'npm ci --ignore-scripts && npm run build:mails'`
+  Das Ergebnis wird committet. Die CI baut neu und schlägt fehl, wenn es vom Repo abweicht.
+- Versand immer über `WSC\SuluClickLocal\Mail\MailFactory::fill()`. Der Mail-Teil liegt bewusst getrennt (Namespace `Mail\`, `mail-src/layout/`), damit er später in ein eigenes Bundle ausgelagert werden kann.
+- `mjml` ist nur ein Build-Werkzeug (devDependency, nicht im Release-ZIP). `npm audit` meldet dort Befunde in `domutils` und `parse5`; sie betreffen nur den Build mit eigenen Quelldateien.

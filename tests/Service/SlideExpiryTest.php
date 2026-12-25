@@ -26,6 +26,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
 use WSC\SuluClickLocal\Entity\Mitglied;
 use WSC\SuluClickLocal\Entity\Slide;
+use WSC\SuluClickLocal\Mail\MailFactory;
 use WSC\SuluClickLocal\Service\MemberInvitation;
 use WSC\SuluClickLocal\Service\MemberUsers;
 use WSC\SuluClickLocal\Service\SlideExpiry;
@@ -122,6 +123,6 @@ final class SlideExpiryTest extends TestCase
         $twig = $this->createStub(Environment::class);
         $twig->method('render')->willReturn('Text');
 
-        return new SlideExpiry($entityManager, $mailer, $invitation, $users, $router, $twig, $logger ?? $this->createStub(LoggerInterface::class));
+        return new SlideExpiry($entityManager, $mailer, $invitation, $users, $router, new MailFactory($twig), $logger ?? $this->createStub(LoggerInterface::class));
     }
 }

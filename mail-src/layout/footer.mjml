@@ -1,0 +1,7 @@
+<!-- Footer of every mail: automatic message, links to the website and the privacy policy (only when set). -->
+<mj-section background-color="#f3f4f6" padding="16px 24px 24px 24px">
+  <mj-column>
+    <mj-text css-class="small" font-size="13px" line-height="20px" color="#374151" padding="0 0 8px 0">Diese Nachricht wurde automatisch von {{ brand.name }} versendet. Bitte antworten Sie nicht auf diese E-Mail.</mj-text>
+    <mj-text css-class="small" font-size="13px" line-height="20px" color="#374151" padding="0">{% if brand.website %}<a href="{{ brand.website }}">Website</a>{% endif %}{% if brand.website and brand.privacy_url %} · {% endif %}{% if brand.privacy_url %}<a href="{{ brand.privacy_url }}">Datenschutzerklärung</a>{% endif %}</mj-text>
+  </mj-column>
+</mj-section>
