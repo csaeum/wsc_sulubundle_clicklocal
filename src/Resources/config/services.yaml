@@ -197,6 +197,10 @@ services:
             $removers: !tagged_iterator wsc_sulu_clicklocal.member_data_remover
             $trashManager: '@?sulu_trash.trash_manager'
 
+    WSC\SuluClickLocal\Service\OrganisationProfile:
+        arguments:
+            $accountManager: '@sulu_contact.account_manager'
+
     WSC\SuluClickLocal\Service\MemberPageTitleSync:
         arguments:
             $pages: '@sulu_page.page_repository'

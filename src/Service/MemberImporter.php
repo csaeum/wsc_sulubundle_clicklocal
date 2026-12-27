@@ -128,7 +128,8 @@ class MemberImporter
             try {
                 $account->setName($row->name);
                 $this->entityManager->persist($account);
-                $this->profile->apply($account, new OrganisationPayload($row->name, $row->person->email, null, null, null, null, null, null, null, $row->categoryIds), null);
+                $this->profile->apply($account, new OrganisationPayload($row->name, null, $row->categoryIds), null);
+                $this->profile->setFirstEmail($account, $row->person->email);
 
                 $mitglied = new Mitglied($account);
                 $this->entityManager->persist($mitglied);

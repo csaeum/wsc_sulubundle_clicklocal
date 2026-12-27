@@ -20,19 +20,17 @@ namespace WSC\SuluClickLocal\Dto;
 final readonly class OrganisationPayload
 {
     /**
-     * @param list<int> $categoryIds
+     * @param list<int>               $categoryIds
+     * @param list<AddressData>|null  $addresses    null: not part of the data, nothing changes; an empty list removes all
+     * @param list<BankAccountData>|null $bankAccounts same
      */
     public function __construct(
         public string $name,
-        public ?string $email,
-        public ?string $phone,
-        public ?string $website,
-        public ?string $street,
-        public ?string $number,
-        public ?string $zip,
-        public ?string $city,
         public ?int $logoId,
         public array $categoryIds,
+        public ?ContactDetailsData $contactDetails = null,
+        public ?array $addresses = null,
+        public ?array $bankAccounts = null,
     ) {
     }
 
@@ -48,58 +46,62 @@ final readonly class OrganisationPayload
             throw new \InvalidArgumentException('Bitte einen Namen angeben.');
         }
 
-        $email = self::text($data['email'] ?? null, 'E-Mail', 190);
-        if (null !== $email && false === \filter_var($email, \FILTER_VALIDATE_EMAIL)) {
-            throw new \InvalidArgumentException('Bitte eine gültige E-Mail-Adresse angeben.');
-        }
-
-        $phone = self::text($data['phone'] ?? null, 'Telefon', 40);
-        if (null !== $phone && 1 !== \preg_match('/^[0-9 +\-\/().]{3,40}$/', $phone)) {
-            throw new \InvalidArgumentException('Telefon: nur Ziffern, Leerzeichen und + - / ( ) . sind erlaubt.');
-        }
-
-        $website = self::text($data['website'] ?? null, 'Webseite', 255);
-        if (null !== $website && (1 !== \preg_match('#^https?://#i', $website) || false === \filter_var($website, \FILTER_VALIDATE_URL))) {
-            throw new \InvalidArgumentException('Webseite: bitte mit https:// oder http:// angeben.');
+        $details = $data['contactDetails'] ?? null;
+        if (null !== $details && !\is_array($details)) {
+            throw new \InvalidArgumentException('Kontaktdaten: ungültiger Wert.');
         }
 
         return new self(
             $name,
-            $email,
-            $phone,
-            $website,
-            self::text($data['street'] ?? null, 'Straße', 190),
-            self::text($data['number'] ?? null, 'Hausnummer', 20),
-            self::text($data['zip'] ?? null, 'PLZ', 10),
-            self::text($data['city'] ?? null, 'Ort', 100),
             self::logoId($data['logo'] ?? null),
             self::categoryIds($data['categories'] ?? []),
+            null === $details ? null : ContactDetailsData::fromArray($details),
+            self::cards($data, 'addresses', 5, 'Adressen', AddressData::fromArray(...)),
+            self::cards($data, 'bankAccounts', 3, 'Bankkonten', BankAccountData::fromArray(...)),
         );
     }
 
     private static function text(mixed $value, string $label, int $maxLength): ?string
     {
-        if (null === $value) {
+        return FieldCheck::text($value, $label, $maxLength);
+    }
+
+    /**
+     * @template T of object
+     *
+     * @param array<string, mixed>        $data
+     * @param callable(array<mixed>): T   $build
+     *
+     * @return list<T>|null null when the key is missing
+     */
+    private static function cards(array $data, string $key, int $max, string $label, callable $build): ?array
+    {
+        if (!\array_key_exists($key, $data)) {
             return null;
         }
-        if (!\is_string($value)) {
-            throw new \InvalidArgumentException(\sprintf('%s: ungültiger Wert.', $label));
+        $cards = $data[$key];
+        if (!\is_array($cards) || !\array_is_list($cards) || \count($cards) > $max) {
+            throw new \InvalidArgumentException(\sprintf('%s: höchstens %d Einträge.', $label, $max));
         }
 
-        // Check before trimming: trim() would silently strip a trailing NUL byte or newline
-        if (1 === \preg_match('/[\x00-\x1F\x7F]/', $value)) {
-            throw new \InvalidArgumentException(\sprintf('%s: keine Steuerzeichen erlaubt.', $label));
+        $result = [];
+        $ids = [];
+        foreach ($cards as $card) {
+            if (!\is_array($card)) {
+                throw new \InvalidArgumentException(\sprintf('%s: ungültiger Eintrag.', $label));
+            }
+            $item = $build($card);
+            $id = $item->id ?? null;
+            if (null !== $id) {
+                if (\in_array($id, $ids, true)) {
+                    throw new \InvalidArgumentException(\sprintf('%s: ein Eintrag kommt doppelt vor.', $label));
+                }
+                $ids[] = $id;
+            }
+            $result[] = $item;
         }
 
-        $value = \trim($value, ' ');
-        if ('' === $value) {
-            return null;
-        }
-        if (\mb_strlen($value) > $maxLength) {
-            throw new \InvalidArgumentException(\sprintf('%s: höchstens %d Zeichen.', $label, $maxLength));
-        }
-
-        return $value;
+        return $result;
     }
 
     private static function logoId(mixed $value): ?int

@@ -167,6 +167,37 @@ final class MemberPageGuardListenerTest extends TestCase
         self::assertSame('Neu', $request->request->get('description'));
     }
 
+    public function testOrganisationFieldsGetTheCurrentValuesBackAndEmptyOnesAreCleared(): void
+    {
+        $this->loginAs(true);
+        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'clicklocal_mitglied_a', 'phone' => '09264 1', 'logo' => ['id' => 4]]);
+
+        $request = $this->handle('sulu_page.put_page', ['action' => 'publish'], [
+            'phone' => '000',
+            'website' => 'https://gehackt.example',
+            'street' => 'Gehackt 1',
+            'logo' => ['id' => 99],
+            'description' => 'Neu',
+        ]);
+
+        self::assertSame('09264 1', $request->request->get('phone'));
+        self::assertSame(['id' => 4], $request->request->all('logo'));
+        // The page has no website: a value sent by the member must not stay
+        self::assertNull($request->request->get('website'));
+        self::assertNull($request->request->get('street'));
+        self::assertSame('Neu', $request->request->get('description'));
+    }
+
+    public function testOrganisationFieldsAreNotClearedWhenThePageCannotBeRead(): void
+    {
+        $this->loginAs(true);
+        $this->pages->method('getOneBy')->willThrowException(new \RuntimeException('not found'));
+
+        $request = $this->handle('sulu_page.put_page', ['action' => 'publish'], ['phone' => '000']);
+
+        self::assertSame('000', $request->request->get('phone'));
+    }
+
     public function testProtectedFieldsAreDroppedWhenThePageCannotBeRead(): void
     {
         $this->loginAs(true);
