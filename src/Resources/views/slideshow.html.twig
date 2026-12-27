@@ -2,7 +2,9 @@
    - two picture elements, the next picture is loaded while the current one is shown
    - only a fade of the opacity (cheap for the graphics chip), no other effects
    - after one run (at most 30 minutes) the page is loaded again, but only when the server answers: with no network the show goes on
-   - a run that is longer than the pause between two loads goes on where it stopped (id of the next slide in the local storage) #}
+   - a run that is longer than the pause between two loads goes on where it stopped (id of the next slide in the local storage)
+   - the logo of the installation (general settings) at the top right, a thin bar at the bottom runs for the time of the slide
+   - with ?nav in the address there are arrows (and the arrow keys) to go through the slides by hand, e.g. to look at them #}
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -19,6 +21,25 @@
         .hints { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 16px; list-style: none; background: #7c2d12; color: #fff; font: 14px/1.4 sans-serif; }
         .caption { position: absolute; top: 8px; left: 0; right: 0; text-align: center; color: #bbb; font: 13px/1.4 sans-serif; }
         .fallback { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #fff; font: 600 4vw/1.2 sans-serif; text-align: center; }
+        /* Logo of the installation: on a light plate, so it can be read on dark and on light pictures */
+        .logo { --gx: 2vw; --gy: 2vh; position: absolute; box-sizing: border-box; width: auto; height: auto; max-width: 24vw; max-height: 12vh; padding: .8vh 1vw; background: rgba(255, 255, 255, .88); border-radius: 1vh; }
+        .frame img.logo { --gx: 3%; --gy: 3%; width: auto; height: auto; max-width: 24%; max-height: 14%; }
+        /* The place of the logo is a setting of the monitor: the class is one of the values of LogoPosition. The bottom rows stay above the bar. */
+        .logo.oben_links, .logo.oben_mitte, .logo.oben_rechts { top: var(--gy); }
+        .logo.unten_links, .logo.unten_mitte, .logo.unten_rechts { bottom: calc(var(--gy) + 1vh); }
+        .logo.oben_links, .logo.mitte_links, .logo.unten_links { left: var(--gx); }
+        .logo.oben_rechts, .logo.mitte_rechts, .logo.unten_rechts { right: var(--gx); }
+        .logo.oben_mitte, .logo.unten_mitte { left: 50%; transform: translateX(-50%); }
+        .logo.mitte_links, .logo.mitte_rechts { top: 50%; transform: translateY(-50%); }
+        /* Progress of the slide: a transform is cheap for the graphics chip, a width would be laid out again at every step */
+        .bar { position: absolute; left: 0; right: 0; bottom: 0; height: .8vh; background: rgba(255, 255, 255, .15); }
+        .bar-fill { height: 100%; background: rgba(255, 255, 255, .85); transform: scaleX(0); transform-origin: left center; }
+        body.nav-on { cursor: auto; }
+        /* A light rim and a large sign: a dark plate alone is not seen on the black margins of a picture */
+        .nav { position: absolute; top: 50%; z-index: 5; width: 10vh; height: 10vh; min-width: 56px; min-height: 56px; margin-top: -5vh; padding: 0 0 1vh; border: .4vh solid rgba(255, 255, 255, .85); border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; font: 700 9vh/1 sans-serif; text-align: center; cursor: pointer; }
+        .nav:hover, .nav:focus { background: rgba(255, 255, 255, .35); outline: none; }
+        .nav.prev { left: 1.5vw; }
+        .nav.next { right: 1.5vw; }
     </style>
 </head>
 <body data-slides="{{ slides|json_encode|e('html_attr') }}" data-interval="{{ intervalSeconds }}" data-reload="{{ reloadAfterSeconds }}">
@@ -28,7 +49,7 @@
     {# Preview in the slide form: the picture in the proportions of the monitor, no show, no reload #}
     <div class="caption">{{ name }} ({{ frame.width }} × {{ frame.height }}): {{ title }}</div>
     {% if slides is not empty %}
-        <div class="frame" style="aspect-ratio: {{ frame.width }} / {{ frame.height }}; {% if frame.height > frame.width %}height: 80%;{% else %}width: 92%;{% endif %}"><img src="{{ slides[0].url }}" alt="{{ slides[0].title }}"></div>
+        <div class="frame" style="aspect-ratio: {{ frame.width }} / {{ frame.height }}; {% if frame.height > frame.width %}height: 80%;{% else %}width: 92%;{% endif %}"><img src="{{ slides[0].url }}" alt="{{ slides[0].title }}">{% if logoUrl|default('') is not empty %}<img class="logo {{ logoPosition|default('oben_rechts') }}" src="{{ logoUrl }}" alt="">{% endif %}</div>
     {% endif %}
     {% if hints|default([]) is not empty %}
         <ul class="hints" role="alert">{% for hint in hints %}<li>{{ hint }}</li>{% endfor %}</ul>
@@ -38,6 +59,8 @@
 {% else %}
     <img class="slide" id="a" alt="">
     <img class="slide" id="b" alt="">
+    {% if logoUrl|default('') is not empty %}<img class="logo {{ logoPosition|default('oben_rechts') }}" src="{{ logoUrl }}" alt="">{% endif %}
+    {% if slides|length > 1 %}<div class="bar" aria-hidden="true"><div class="bar-fill" id="bar"></div></div>{% endif %}
 {% endif %}
 {% endblock %}{% if preview|default(false) %}<!-- CONTENT-REPLACER -->{% endif %}
 {% if not preview|default(false) %}
@@ -85,6 +108,18 @@
     var current = resumeIndex();   // index in slides
     var front = 0;     // which element is shown
     var failures = 0;
+    var timer = null;  // the timeout of the next step, a step by hand stops it
+    var bar = document.getElementById('bar');
+
+    // The bar runs from empty to full in the time of the slide: set it back without a transition, then let it run
+    function restartBar(ms) {
+        if (!bar || ms <= 0) { return; }
+        bar.style.transition = 'none';
+        bar.style.transform = 'scaleX(0)';
+        void bar.offsetWidth;  // lay out once, so the reset is not merged with the run
+        bar.style.transition = 'transform ' + ms + 'ms linear';
+        bar.style.transform = 'scaleX(1)';
+    }
 
     function load(element, index) {
         element.onerror = function () { element.setAttribute('data-failed', '1'); };
@@ -111,7 +146,10 @@
         // Prepare the next picture in the hidden element
         var upcoming = next();
         load(views[1 - front], upcoming);
-        setTimeout(advance, shown.getAttribute('data-failed') === '1' ? 0 : interval);
+        var wait = shown.getAttribute('data-failed') === '1' ? 0 : interval;
+        clearTimeout(timer);
+        timer = setTimeout(advance, wait);
+        restartBar(wait);
     }
 
     function advance() {
@@ -125,12 +163,41 @@
         show();
     }
 
+    // One slide back by hand (only with ?nav): the earlier picture goes into the hidden element and is shown at once
+    function back() {
+        var target = (current - 1 + slides.length) % slides.length;
+        load(views[1 - front], target);
+        current = target;
+        front = 1 - front;
+        show();
+    }
+
+    function addButton(name, label, symbol, handler) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'nav ' + name;
+        button.setAttribute('aria-label', label);
+        button.appendChild(document.createTextNode(symbol));
+        button.onclick = handler;
+        document.body.appendChild(button);
+    }
+
     load(views[front], current);
     if (slides.length === 1) {
         // One picture only: show it and wait for the next load of the page
         views[front].className = 'slide on';
         setTimeout(reloadWhenOnline, reloadAfter);
         return;
+    }
+    if (/[?&]nav(=|&|$)/.test(location.search)) {
+        // Going through by hand: arrows at the sides and the arrow keys, the timer starts again after every step
+        document.body.className += ' nav-on';
+        addButton('prev', 'Vorheriges Bild', '‹', back);
+        addButton('next', 'Nächstes Bild', '›', advance);
+        document.onkeydown = function (event) {
+            if (event.key === 'ArrowLeft' || event.key === 'Left') { back(); }
+            if (event.key === 'ArrowRight' || event.key === 'Right') { advance(); }
+        };
     }
     show();
 }());

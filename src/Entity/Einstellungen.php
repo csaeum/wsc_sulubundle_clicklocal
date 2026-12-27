@@ -46,6 +46,8 @@ class Einstellungen
 
     private ?string $mailWebsite = null;
 
+    private ?int $siteLogoId = null;
+
     private \DateTimeImmutable $updatedAt;
 
     public function __construct()
@@ -114,6 +116,14 @@ class Einstellungen
         return $this->mailWebsite;
     }
 
+    /**
+     * The logo of the installation shown on the monitors (id of a picture of the media library).
+     */
+    public function getSiteLogoId(): ?int
+    {
+        return $this->siteLogoId;
+    }
+
     public function getUpdatedAt(): \DateTimeImmutable
     {
         return $this->updatedAt;
@@ -141,6 +151,14 @@ class Einstellungen
         $this->mailLogoId = $logoId;
         $this->mailColor = $color;
         $this->mailWebsite = $website;
+        $this->updatedAt = new \DateTimeImmutable();
+
+        return $this;
+    }
+
+    public function applySiteLogo(?int $logoId): static
+    {
+        $this->siteLogoId = $logoId;
         $this->updatedAt = new \DateTimeImmutable();
 
         return $this;

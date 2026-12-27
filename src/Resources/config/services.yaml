@@ -1,4 +1,6 @@
 parameters:
+    # Base address of the manual for the toolbar button "Handbuch" in the member admin, empty = no button (issue #136)
+    wsc_sulu_clicklocal.handbook_base_url: 'https://doku.clicklocal.de/de'
     # Key of the root category whose children are the industries a member may choose from
     wsc_sulu_clicklocal.category_root_key: 'branchen'
     # Provisioning of a new member: where the pages and the media folders go (set per installation)
@@ -86,6 +88,11 @@ services:
             $defaultRetentionDays: '%wsc_sulu_clicklocal.entry_retention_days%'
             $defaultMinSeconds: '%wsc_sulu_clicklocal.form_min_seconds%'
 
+    WSC\SuluClickLocal\Service\SlideshowLogo:
+        arguments:
+            $mediaManager: '@sulu_media.media_manager'
+            $locale: '%wsc_sulu_clicklocal.page_locale%'
+
     WSC\SuluClickLocal\Service\SlideshowPage:
         arguments:
             $mediaManager: '@sulu_media.media_manager'
@@ -148,6 +155,10 @@ services:
             $sender: '%sulu_security.reset_password.mail.sender%'
             $validity: '%wsc_sulu_clicklocal.invitation_validity%'
             $fallbackSender: '%wsc_sulu_clicklocal.mail_sender%'
+
+    WSC\SuluClickLocal\Admin\HandbookLinks:
+        arguments:
+            $baseUrl: '%wsc_sulu_clicklocal.handbook_base_url%'
 
     WSC\SuluClickLocal\Admin\MeineSeiteAdmin:
         arguments:

@@ -38,6 +38,7 @@ final class MeineAnfragenAdmin extends Admin
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
         private readonly SecurityCheckerInterface $securityChecker,
+        private readonly HandbookLinks $handbook,
     ) {
     }
 
@@ -63,6 +64,9 @@ final class MeineAnfragenAdmin extends Admin
         $actions = [];
         if ($this->securityChecker->hasPermission(self::SECURITY_CONTEXT, PermissionTypes::DELETE)) {
             $actions[] = new ToolbarAction('sulu_admin.delete');
+        }
+        if (null !== $handbook = $this->handbook->action(HandbookLinks::REQUESTS)) {
+            $actions[] = $handbook;
         }
 
         $viewCollection->add(

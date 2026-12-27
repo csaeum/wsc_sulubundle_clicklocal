@@ -51,6 +51,26 @@
             </meta>
         </property>
 
+        <property name="logoPosition" type="single_select" colspan="4">
+            <meta>
+                <title>wsc_clicklocal.monitor.logo_position</title>
+                <info_text>wsc_clicklocal.monitor.logo_position_info</info_text>
+            </meta>
+            <params>
+                <param name="default_value" value="oben_rechts"/>
+                <param name="values" type="collection">
+                    <param name="oben_links"><meta><title>wsc_clicklocal.monitor.logo_position_oben_links</title></meta></param>
+                    <param name="oben_mitte"><meta><title>wsc_clicklocal.monitor.logo_position_oben_mitte</title></meta></param>
+                    <param name="oben_rechts"><meta><title>wsc_clicklocal.monitor.logo_position_oben_rechts</title></meta></param>
+                    <param name="mitte_links"><meta><title>wsc_clicklocal.monitor.logo_position_mitte_links</title></meta></param>
+                    <param name="mitte_rechts"><meta><title>wsc_clicklocal.monitor.logo_position_mitte_rechts</title></meta></param>
+                    <param name="unten_links"><meta><title>wsc_clicklocal.monitor.logo_position_unten_links</title></meta></param>
+                    <param name="unten_mitte"><meta><title>wsc_clicklocal.monitor.logo_position_unten_mitte</title></meta></param>
+                    <param name="unten_rechts"><meta><title>wsc_clicklocal.monitor.logo_position_unten_rechts</title></meta></param>
+                </param>
+            </params>
+        </property>
+
         <property name="maxSlidesPerMember" type="number" colspan="4">
             <meta>
                 <title>wsc_clicklocal.monitor.max_slides_per_member</title>

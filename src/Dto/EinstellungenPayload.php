@@ -33,6 +33,7 @@ final readonly class EinstellungenPayload
         public ?string $mailColor = null,
         public ?string $mailWebsite = null,
         public string $testMail = '',
+        public ?int $siteLogoId = null,
     ) {
     }
 
@@ -55,6 +56,7 @@ final readonly class EinstellungenPayload
             self::colour($data['mailColor'] ?? null),
             self::website($data['mailWebsite'] ?? null),
             self::testKey($data['testMail'] ?? null),
+            self::mediaId($data['siteLogo'] ?? null),
         );
     }
 

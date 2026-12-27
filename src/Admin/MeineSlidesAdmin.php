@@ -44,6 +44,7 @@ final class MeineSlidesAdmin extends Admin
     public function __construct(
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
         private readonly SecurityCheckerInterface $securityChecker,
+        private readonly HandbookLinks $handbook,
     ) {
     }
 
@@ -77,6 +78,13 @@ final class MeineSlidesAdmin extends Admin
         if ($this->securityChecker->hasPermission(self::SECURITY_CONTEXT, PermissionTypes::DELETE)) {
             $formActions[] = new ToolbarAction('sulu_admin.delete');
             $listActions[] = new ToolbarAction('sulu_admin.delete');
+        }
+        if (null !== $handbook = $this->handbook->action(HandbookLinks::SLIDES)) {
+            $listActions[] = $handbook;
+        }
+
+        if (null !== $formHandbook = $this->handbook->action(HandbookLinks::SLIDES)) {
+            $formActions[] = $formHandbook;
         }
 
         $viewCollection->add(

@@ -127,6 +127,7 @@ final class MonitorController extends AbstractRestController implements SecuredC
             $payload->maxSlidesPerMember,
             $payload->active,
         );
+        $monitor->applyLogoPosition($payload->logoPosition);
 
         try {
             $this->entityManager->persist($monitor);
@@ -206,6 +207,7 @@ final class MonitorController extends AbstractRestController implements SecuredC
             'height' => $monitor->getHeight(),
             'maxSlidesPerMember' => $monitor->getMaxSlidesPerMember(),
             'active' => $monitor->isActive(),
+            'logoPosition' => $monitor->getLogoPosition()->value,
             'lastSeenAt' => $monitor->getLastSeenAt()?->format(\DATE_ATOM),
             'status' => $this->statusText($monitor, new \DateTimeImmutable()),
             'recommendedSize' => $monitor->recommendedSize(),

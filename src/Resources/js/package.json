@@ -1,0 +1,10 @@
+{
+    "name": "sulu-wsc-clicklocal-bundle",
+    "description": "Sulu admin UI of the WSC Sulu ClickLocal Bundle",
+    "license": "AGPL-3.0-or-later",
+    "main": "index.js",
+    "peerDependencies": {
+        "react": "^17.0.0",
+        "sulu-admin-bundle": "*"
+    }
+}

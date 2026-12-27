@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace WSC\SuluClickLocal\Dto;
 
 use WSC\SuluClickLocal\Entity\Ausrichtung;
+use WSC\SuluClickLocal\Entity\LogoPosition;
 
 /**
  * Validated input of the monitor form. Anything unexpected is rejected, nothing is cast silently.
@@ -32,6 +33,7 @@ final readonly class MonitorPayload
         public int $height,
         public ?int $maxSlidesPerMember,
         public bool $active,
+        public LogoPosition $logoPosition = LogoPosition::DEFAULT,
     ) {
     }
 
@@ -69,6 +71,11 @@ final readonly class MonitorPayload
             throw new \InvalidArgumentException('Hochformat: Die Höhe muss mindestens so groß sein wie die Breite.');
         }
 
+        $logoPosition = LogoPosition::tryFrom(\is_string($data['logoPosition'] ?? null) ? $data['logoPosition'] : LogoPosition::DEFAULT->value);
+        if (null === $logoPosition) {
+            throw new \InvalidArgumentException('Ungültige Position des Logos.');
+        }
+
         $quota = $data['maxSlidesPerMember'] ?? null;
 
         return new self(
@@ -80,6 +87,7 @@ final readonly class MonitorPayload
             $height,
             null === $quota || '' === $quota ? null : self::number($quota, 'Slides pro Mitglied', 0, 100000),
             \is_bool($data['active'] ?? true) ? ($data['active'] ?? true) : throw new \InvalidArgumentException('Ungültiger Wert für „Aktiv“.'),
+            $logoPosition,
         );
     }
 

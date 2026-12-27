@@ -22,6 +22,7 @@ use WSC\SuluClickLocal\Entity\Monitor;
 use WSC\SuluClickLocal\Service\SlideImageCheck;
 use WSC\SuluClickLocal\Service\SlideMediaReader;
 use WSC\SuluClickLocal\Service\SlidePreview;
+use WSC\SuluClickLocal\Service\SlideshowLogo;
 
 final class SlidePreviewTest extends TestCase
 {
@@ -42,6 +43,7 @@ final class SlidePreviewTest extends TestCase
 
         self::assertSame([], $data['hints']);
         self::assertSame('/u/quer.jpg', $data['slides'][0]['url']);
+        self::assertSame('/u/logo.png', $data['logoUrl'], 'the member sees where the logo covers the picture');
     }
 
     public function testPictureOfAnotherMembersFolderIsNotShown(): void
@@ -85,6 +87,9 @@ final class SlidePreviewTest extends TestCase
         $mediaManager = $this->createStub(MediaManagerInterface::class);
         $mediaManager->method('getFormatUrls')->willReturn([5 => ['wsc_monitor_quer.jpg' => '/u/quer.jpg', 'wsc_monitor_hoch.jpg' => '/u/hoch.jpg']]);
 
-        return new SlidePreview($entityManager, $mediaManager, $media, new SlideImageCheck(5), 'de');
+        $logo = $this->createStub(SlideshowLogo::class);
+        $logo->method('url')->willReturn('/u/logo.png');
+
+        return new SlidePreview($entityManager, $mediaManager, $media, new SlideImageCheck(5), $logo, 'de');
     }
 }

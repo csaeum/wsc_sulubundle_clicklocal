@@ -17,12 +17,14 @@ use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\ContactBundle\Entity\Account;
 use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
 use WSC\SuluClickLocal\Entity\Ausrichtung;
+use WSC\SuluClickLocal\Entity\LogoPosition;
 use WSC\SuluClickLocal\Entity\Mitglied;
 use WSC\SuluClickLocal\Entity\Monitor;
 use WSC\SuluClickLocal\Entity\Slide;
 use WSC\SuluClickLocal\Entity\SlideMonitor;
 use WSC\SuluClickLocal\Playlist\Playlist;
 use WSC\SuluClickLocal\Playlist\PlaylistBuilder;
+use WSC\SuluClickLocal\Service\SlideshowLogo;
 use WSC\SuluClickLocal\Service\SlideshowPage;
 
 final class SlideshowPageTest extends TestCase
@@ -79,11 +81,28 @@ final class SlideshowPageTest extends TestCase
         self::assertSame(Playlist::MIN_RELOAD_SECONDS, $data['reloadAfterSeconds']);
     }
 
+    public function testTheLogoOfTheInstallationIsPassedOnAndEmptyWithoutOne(): void
+    {
+        $monitor = (new Monitor())->apply('Rathaus', 'rathaus', 5, Ausrichtung::Quer, 1920, 1080, null, true);
+
+        self::assertSame('/u/logo.png', $this->page($monitor, [], [], '/u/logo.png')->build($monitor)['logoUrl']);
+        self::assertSame('', $this->page($monitor, [], [])->build($monitor)['logoUrl']);
+    }
+
+    public function testTheLogoPositionOfTheMonitorIsPassedOn(): void
+    {
+        $monitor = (new Monitor())->apply('Rathaus', 'rathaus', 5, Ausrichtung::Quer, 1920, 1080, null, true);
+        self::assertSame('oben_rechts', $this->page($monitor, [], [])->build($monitor)['logoPosition']);
+
+        $monitor->applyLogoPosition(LogoPosition::UntenLinks);
+        self::assertSame('unten_links', $this->page($monitor, [], [])->build($monitor)['logoPosition']);
+    }
+
     /**
      * @param list<array{int, string}>                $slides [media id, title]
      * @param array<int, array<string, string>>       $urls
      */
-    private function page(Monitor $monitor, array $slides, array $urls): SlideshowPage
+    private function page(Monitor $monitor, array $slides, array $urls, string $logoUrl = ''): SlideshowPage
     {
         $links = [];
         foreach ($slides as $position => [$mediaId, $title]) {
@@ -100,6 +119,9 @@ final class SlideshowPageTest extends TestCase
         $media = $this->createStub(MediaManagerInterface::class);
         $media->method('getFormatUrls')->willReturn($urls);
 
-        return new SlideshowPage($builder, $media, 'de');
+        $logo = $this->createStub(SlideshowLogo::class);
+        $logo->method('url')->willReturn($logoUrl);
+
+        return new SlideshowPage($builder, $media, $logo, 'de');
     }
 }

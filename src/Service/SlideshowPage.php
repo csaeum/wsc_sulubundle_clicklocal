@@ -28,12 +28,13 @@ class SlideshowPage
     public function __construct(
         private readonly PlaylistBuilder $playlistBuilder,
         private readonly MediaManagerInterface $mediaManager,
+        private readonly SlideshowLogo $logo,
         private readonly string $locale,
     ) {
     }
 
     /**
-     * @return array{name: string, slides: list<array{id: int|null, url: string, title: string}>, intervalSeconds: int, reloadAfterSeconds: int}
+     * @return array{name: string, slides: list<array{id: int|null, url: string, title: string}>, intervalSeconds: int, reloadAfterSeconds: int, logoUrl: string, logoPosition: string}
      */
     public function build(Monitor $monitor, ?\DateTimeImmutable $now = null): array
     {
@@ -60,6 +61,8 @@ class SlideshowPage
             'intervalSeconds' => $interval,
             // The run is as long as the slides that can really be shown
             'reloadAfterSeconds' => \min(Playlist::MAX_RELOAD_SECONDS, \max(Playlist::MIN_RELOAD_SECONDS, \count($slides) * $interval)),
+            'logoUrl' => $this->logo->url(),
+            'logoPosition' => $monitor->getLogoPosition()->value,
         ];
     }
 }

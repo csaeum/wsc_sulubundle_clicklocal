@@ -16,6 +16,7 @@ namespace WSC\SuluClickLocal\Tests\Dto;
 use PHPUnit\Framework\TestCase;
 use WSC\SuluClickLocal\Dto\MonitorPayload;
 use WSC\SuluClickLocal\Entity\Ausrichtung;
+use WSC\SuluClickLocal\Entity\LogoPosition;
 
 final class MonitorPayloadTest extends TestCase
 {
@@ -37,6 +38,12 @@ final class MonitorPayloadTest extends TestCase
         self::assertSame(Ausrichtung::Quer, $payload->orientation);
         self::assertNull($payload->maxSlidesPerMember);
         self::assertTrue($payload->active);
+        self::assertSame(LogoPosition::ObenRechts, $payload->logoPosition, 'top right is the default');
+    }
+
+    public function testTakesAKnownLogoPosition(): void
+    {
+        self::assertSame(LogoPosition::UntenMitte, MonitorPayload::fromArray(['logoPosition' => 'unten_mitte'] + $this->valid())->logoPosition);
     }
 
     public function testQuotaOfZeroIsAValue(): void
@@ -64,6 +71,7 @@ final class MonitorPayloadTest extends TestCase
         yield 'landscape but taller' => [['orientation' => 'quer', 'width' => 1080, 'height' => 1920]];
         yield 'portrait but wider' => [['orientation' => 'hoch', 'width' => 1920, 'height' => 1080]];
         yield 'negative quota' => [['maxSlidesPerMember' => -1]];
+        yield 'unknown logo position' => [['logoPosition' => 'mitte']];
         yield 'active as text' => [['active' => 'ja']];
     }
 

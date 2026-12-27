@@ -44,6 +44,17 @@
         <scale x="400" y="160" mode="inset"/>
     </format>
 
+    <!-- Logo of the installation on the monitors: the screen shows it at about 10 % of its height, the copy is
+         larger so it stays sharp on Full HD. Scaled inset, nothing is cut off, a PNG keeps its transparency. -->
+    <format key="wsc_slideshow_logo">
+        <meta>
+            <title lang="de">Logo in der Slideshow</title>
+            <title lang="en">Logo in the slideshow</title>
+        </meta>
+
+        <scale x="480" y="240" mode="inset"/>
+    </format>
+
     <!-- Small preview for lists and the member's overview -->
     <format key="wsc_monitor_vorschau">
         <meta>

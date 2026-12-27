@@ -51,6 +51,7 @@ final class MeineMedienAdmin extends Admin
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
         private readonly SecurityCheckerInterface $securityChecker,
         private readonly LocalizationManagerInterface $localizationManager,
+        private readonly HandbookLinks $handbook,
     ) {
     }
 
@@ -87,6 +88,9 @@ final class MeineMedienAdmin extends Admin
             $toolbarActions[] = new ToolbarAction('sulu_admin.delete', [
                 'visible_condition' => '(!_permissions || _permissions.delete)',
             ]);
+        }
+        if (null !== $handbook = $this->handbook->action(HandbookLinks::MEDIA)) {
+            $toolbarActions[] = $handbook;
         }
 
         $viewCollection->add(
