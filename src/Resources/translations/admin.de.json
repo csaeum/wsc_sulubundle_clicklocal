@@ -28,6 +28,7 @@
     "wsc_clicklocal.org.logo_info": "Bitte ein Bild aus Ihrem eigenen Ordner wählen oder hochladen.",
     "wsc_clicklocal.org.categories": "Branche",
     "wsc_clicklocal.org.categories_info": "Die Branche wird auch auf Ihre Seite übernommen (Filter in der Mitgliederliste). Ändern Sie sie nur hier.",
+    "wsc_clicklocal.seite.categories_info": "Die Branche ändern Sie unter „Meine Organisation“. Sie wird von dort auf diese Seite übernommen.",
     "wsc_clicklocal.meine_seite": "Meine Seite",
     "wsc_clicklocal.contact_person": "Kontaktperson",
     "wsc_clicklocal.contact_person_info": "Diese Person bekommt den Zugang und per E-Mail eine Einladung, um das Passwort selbst zu setzen. Seite, Ordner und Rolle werden automatisch angelegt.",

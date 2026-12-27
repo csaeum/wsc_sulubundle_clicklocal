@@ -16,7 +16,9 @@ namespace WSC\SuluClickLocal\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Admin;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItem;
 use Sulu\Bundle\AdminBundle\Admin\Navigation\NavigationItemCollection;
+use Sulu\Bundle\AdminBundle\Admin\View\FormViewBuilderInterface;
 use Sulu\Bundle\AdminBundle\Admin\View\PreviewFormViewBuilder;
+use Sulu\Bundle\AdminBundle\Admin\View\PreviewFormViewBuilderInterface;
 use Sulu\Bundle\AdminBundle\Admin\View\ViewBuilderFactoryInterface;
 use Sulu\Bundle\AdminBundle\Admin\View\ViewCollection;
 use Sulu\Bundle\SecurityBundle\Entity\User;
@@ -37,6 +39,8 @@ use WSC\SuluClickLocal\Service\MemberAccountResolver;
  */
 final class MeineSeiteAdmin extends Admin
 {
+    public const EXCERPT_FORM_KEY = 'wsc_clicklocal_meine_seite_excerpt';
+
     public const SECURITY_CONTEXT = 'wsc.clicklocal.meine_seite';
 
     public const VIEW = 'wsc_clicklocal.meine_seite';
@@ -98,6 +102,11 @@ final class MeineSeiteAdmin extends Admin
                     ->disablePreviewWebspaceChooser()
                     ->addRouterAttributesToFormRequest(['webspace'])
                     ->addRouterAttributesToFormMetadata(['webspace']);
+            }
+
+            // The industries are changed in "Meine Organisation" only: the excerpt tab of members has them locked (issue #135)
+            if (self::VIEW . '.excerpt' === $viewBuilder->getName() && ($viewBuilder instanceof FormViewBuilderInterface || $viewBuilder instanceof PreviewFormViewBuilderInterface)) {
+                $viewBuilder->setFormKey(self::EXCERPT_FORM_KEY);
             }
 
             $viewCollection->add($viewBuilder);
