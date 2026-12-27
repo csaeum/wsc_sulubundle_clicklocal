@@ -1,4 +1,5 @@
 {# Generated from mail-src/bodies/invitation.mjml by "npm run build:mails". Do not edit here, change the source. #}
+{%- set brand = wsc_clicklocal_mail_brand() -%}
 <!doctype html>
 <html lang="de" dir="auto" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
   <head>
@@ -75,7 +76,7 @@ a { color: {{ brand.color }}; }
         <div
            aria-label="Ihr Zugang" aria-roledescription="email" role="article" lang="de" dir="auto" style="word-spacing:normal;background-color:#e5e7eb;"
         >
-        {% set brand = wsc_clicklocal_mail_brand() %}
+        
       
       <!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:600px;" width="600" bgcolor="{{ brand.color }}" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
     
@@ -186,7 +187,7 @@ a { color: {{ brand.color }}; }
     
                 </td>
               </tr>
-            
+            {% for paragraph in texts %}
               <tr>
                 <td
                    align="left" style="font-size:0px;padding:0 0 16px 0;word-break:break-word;"
@@ -194,11 +195,11 @@ a { color: {{ brand.color }}; }
                   
       <div
          style="font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:24px;text-align:left;color:#1f2937;"
-      >für „{{ organisation }}“ wurde ein Zugang zur Verwaltung Ihrer Seite angelegt.</div>
+      >{{ paragraph|nl2br }}</div>
     
                 </td>
               </tr>
-            
+            {% endfor %}
               <tr>
                 <td
                    align="left" style="font-size:0px;padding:0 0 16px 0;word-break:break-word;"
@@ -247,30 +248,6 @@ a { color: {{ brand.color }}; }
          style="font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:13px;line-height:20px;text-align:left;color:#374151;"
       {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href - URL from the router or MailBrand (http/https only), not user input #}
       >Funktioniert der Button nicht, öffnen Sie diesen Link: <a href="{{ link }}">{{ link }}</a></div>
-    
-                </td>
-              </tr>
-            
-              <tr>
-                <td
-                   align="left" style="font-size:0px;padding:0 0 16px 0;word-break:break-word;"
-                >
-                  
-      <div
-         style="font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:24px;text-align:left;color:#1f2937;"
-      >Ihr Benutzername ist diese E-Mail-Adresse. Der Link ist begrenzt gültig. Ist er abgelaufen, können Sie auf der Anmeldeseite über „Passwort vergessen“ einen neuen anfordern.</div>
-    
-                </td>
-              </tr>
-            
-              <tr>
-                <td
-                   align="left" style="font-size:0px;padding:0 0 16px 0;word-break:break-word;"
-                >
-                  
-      <div
-         style="font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:24px;text-align:left;color:#1f2937;"
-      >Wenn Sie diese Nachricht nicht erwartet haben, können Sie sie ignorieren.</div>
     
                 </td>
               </tr>

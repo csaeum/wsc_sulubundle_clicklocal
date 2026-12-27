@@ -126,5 +126,21 @@
     "wsc_clicklocal.seiten_pruefen.page_link_info": "Diese Adresse im Browser öffnen: Der Entwurf steht im Seiten-Editor, die Vorschau zeigt ihn.",
     "wsc_clicklocal.seiten_pruefen.decision_info": "Das Mitglied bekommt eine Mail mit dem Ergebnis. Beim Ablehnen ist eine Begründung Pflicht, der Entwurf bleibt erhalten.",
     "wsc_clicklocal.seiten_pruefen.publish": "Veröffentlichen",
-    "wsc_clicklocal.seiten_pruefen.reject": "Ablehnen (Entwurf bleibt, Mitglied ändert ihn)"
+    "wsc_clicklocal.seiten_pruefen.reject": "Ablehnen (Entwurf bleibt, Mitglied ändert ihn)",
+    "wsc_clicklocal.einstellungen.mails": "Mails",
+    "wsc_clicklocal.einstellungen.mail_brand": "Aussehen der Mails",
+    "wsc_clicklocal.einstellungen.mail_brand_info": "Kopf und Fuß aller Mails. Leer lassen: Es gelten die Werte der Installation (Parameter) und sonst der Standard.",
+    "wsc_clicklocal.einstellungen.mail_name": "Name der Gemeinschaft",
+    "wsc_clicklocal.einstellungen.mail_name_info": "Steht im Kopf und im Fuß jeder Mail, zum Beispiel „Werbegemeinschaft Küps“.",
+    "wsc_clicklocal.einstellungen.mail_website": "Website",
+    "wsc_clicklocal.einstellungen.mail_website_info": "Vollständige Adresse mit https://, wird im Fuß der Mails verlinkt.",
+    "wsc_clicklocal.einstellungen.mail_logo": "Logo",
+    "wsc_clicklocal.einstellungen.mail_logo_info": "Ein Bild aus der Medienverwaltung (PNG, JPG, GIF oder WebP). Der Name steht immer als Text im Kopf, auch wenn das Mailprogramm Bilder nicht lädt.",
+    "wsc_clicklocal.einstellungen.mail_color": "Farbe",
+    "wsc_clicklocal.einstellungen.mail_color_info": "Im Format #rrggbb, zum Beispiel #1a56db. Die Schrift im Kopf ist weiß, wählen Sie daher eine dunkle Farbe.",
+    "wsc_clicklocal.einstellungen.mail_test": "Testmail",
+    "wsc_clicklocal.einstellungen.mail_test_select": "Testmail beim Speichern senden",
+    "wsc_clicklocal.einstellungen.mail_test_info": "Wählen Sie eine Mail und speichern Sie: Sie bekommen sie mit Beispielwerten an Ihre Adresse im Admin. Ohne Auswahl wird nichts gesendet.",
+    "wsc_clicklocal.einstellungen.mail_subject": "Betreff",
+    "wsc_clicklocal.einstellungen.mail_text": "Text"
 }

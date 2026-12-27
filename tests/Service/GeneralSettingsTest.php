@@ -93,7 +93,82 @@ final class GeneralSettingsTest extends TestCase
 
         $settings->save(EinstellungenPayload::fromArray(['maxSlides' => '7', 'maxSlidesPerMonitor' => '', 'entryRetentionDays' => null, 'formMinSeconds' => 5]));
 
-        self::assertSame(['id' => 'allgemein', 'maxSlides' => 7, 'maxSlidesPerMonitor' => null, 'entryRetentionDays' => null, 'formMinSeconds' => 5, 'slideReviewRequired' => false], $settings->read());
+        $read = $settings->read();
+        self::assertSame(['id' => 'allgemein', 'maxSlides' => 7, 'maxSlidesPerMonitor' => null, 'entryRetentionDays' => null, 'formMinSeconds' => 5, 'slideReviewRequired' => false], \array_intersect_key($read, \array_flip(['id', 'maxSlides', 'maxSlidesPerMonitor', 'entryRetentionDays', 'formMinSeconds', 'slideReviewRequired'])));
+        // Nothing set for the mails: empty fields, the defaults apply
+        self::assertSame('', $read['mail_review_subject']);
+        self::assertNull($read['mailLogo']);
+        self::assertSame('', $read['testMail']);
+    }
+
+    public function testMailFieldsAreStoredAndReadBackAsFormFields(): void
+    {
+        $row = new Einstellungen();
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('find')->willReturn($row);
+        $settings = new GeneralSettings($entityManager, 0, 3);
+
+        $settings->save(EinstellungenPayload::fromArray([
+            'mail_review_text' => 'Neu von {organisation}',
+            'mailName' => ' Werbegemeinschaft Küps ',
+            'mailLogo' => ['id' => 12],
+            'mailColor' => '#0a7d3b',
+            'mailWebsite' => 'https://example.org',
+        ]));
+
+        self::assertSame(['review' => ['text' => 'Neu von {organisation}']], $settings->mailTexts());
+        self::assertSame('Werbegemeinschaft Küps', $settings->mailName());
+        self::assertSame(12, $settings->mailLogoId());
+        $read = $settings->read();
+        self::assertSame('Neu von {organisation}', $read['mail_review_text']);
+        self::assertSame(['id' => 12], $read['mailLogo']);
+        self::assertSame('#0a7d3b', $read['mailColor']);
+    }
+
+    public function testWithoutTheMailRightTheMailFieldsStayAsTheyWere(): void
+    {
+        $row = (new Einstellungen())->applyMail(['review' => ['text' => 'Alt']], 'Alt', 3, '#111111', null);
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('find')->willReturn($row);
+        $settings = new GeneralSettings($entityManager, 0, 3);
+
+        $settings->save(EinstellungenPayload::fromArray(['maxSlides' => 9, 'mail_review_text' => 'Neu', 'mailName' => 'Neu', 'mailLogo' => null]), false);
+
+        self::assertSame(9, $row->getMaxSlides());
+        self::assertSame(['review' => ['text' => 'Alt']], $row->getMailTexts());
+        self::assertSame('Alt', $row->getMailName());
+        self::assertSame(3, $row->getMailLogoId());
+    }
+
+    public function testMissingNewColumnsDoNotBreakTheRequest(): void
+    {
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('find')->willThrowException($this->createStub(\Doctrine\DBAL\Exception\InvalidFieldNameException::class));
+        $settings = new GeneralSettings($entityManager, 0, 3);
+
+        self::assertSame(3, $settings->formMinSeconds());
+        self::assertSame([], $settings->mailTexts());
+    }
+
+    /**
+     * @return iterable<string, array{array<string, mixed>}>
+     */
+    public static function badMailInput(): iterable
+    {
+        yield 'colour' => [['mailColor' => 'rot']];
+        yield 'website' => [['mailWebsite' => 'javascript:alert(1)']];
+        yield 'test mail' => [['testMail' => 'gibt-es-nicht']];
+        yield 'placeholder' => [['mail_review_text' => 'Am {ablauf}']];
+    }
+
+    /**
+     * @param array<string, mixed> $input
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('badMailInput')]
+    public function testMailPayloadRejectsNonsense(array $input): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        EinstellungenPayload::fromArray($input);
     }
 
     public function testReviewIsRequiredByTheGeneralSettingOrByTheMember(): void

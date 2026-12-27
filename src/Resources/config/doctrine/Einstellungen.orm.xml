@@ -17,6 +17,11 @@
                 <option name="default">0</option>
             </options>
         </field>
+        <field name="mailTexts" column="mail_texts" type="json" nullable="true"/>
+        <field name="mailName" column="mail_name" type="string" length="190" nullable="true"/>
+        <field name="mailLogoId" column="mail_logo_id" type="integer" nullable="true"/>
+        <field name="mailColor" column="mail_color" type="string" length="7" nullable="true"/>
+        <field name="mailWebsite" column="mail_website" type="string" length="255" nullable="true"/>
         <field name="updatedAt" column="updated_at" type="datetime_immutable"/>
     </entity>
 

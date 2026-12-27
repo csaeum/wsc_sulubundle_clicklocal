@@ -1,0 +1,351 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd">
+    <key>wsc_clicklocal_einstellungen_mails</key>
+
+    <properties>
+        <section name="marke" colspan="12">
+            <meta>
+                <title>wsc_clicklocal.einstellungen.mail_brand</title>
+                <info_text>wsc_clicklocal.einstellungen.mail_brand_info</info_text>
+            </meta>
+            <properties>
+                <property name="mailName" type="text_line" colspan="6">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_name</title>
+                        <info_text>wsc_clicklocal.einstellungen.mail_name_info</info_text>
+                    </meta>
+                </property>
+                <property name="mailWebsite" type="text_line" colspan="6">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_website</title>
+                        <info_text>wsc_clicklocal.einstellungen.mail_website_info</info_text>
+                    </meta>
+                </property>
+                <property name="mailLogo" type="single_media_selection" colspan="6">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_logo</title>
+                        <info_text>wsc_clicklocal.einstellungen.mail_logo_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="types" value="image"/>
+                    </params>
+                </property>
+                <property name="mailColor" type="text_line" colspan="6">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_color</title>
+                        <info_text>wsc_clicklocal.einstellungen.mail_color_info</info_text>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="testmail" colspan="12">
+            <meta>
+                <title>wsc_clicklocal.einstellungen.mail_test</title>
+            </meta>
+            <properties>
+                <property name="testMail" type="single_select" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_test_select</title>
+                        <info_text>wsc_clicklocal.einstellungen.mail_test_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="values" type="collection">
+                            <param name="invitation">
+                                <meta>
+                                    <title>Einladung eines neuen Mitglieds</title>
+                                </meta>
+                            </param>
+                            <param name="slide_result.freigegeben">
+                                <meta>
+                                    <title>Slide freigegeben</title>
+                                </meta>
+                            </param>
+                            <param name="slide_result.abgelehnt">
+                                <meta>
+                                    <title>Slide abgelehnt</title>
+                                </meta>
+                            </param>
+                            <param name="slide_result.gesperrt">
+                                <meta>
+                                    <title>Slide gesperrt</title>
+                                </meta>
+                            </param>
+                            <param name="page_result.freigegeben">
+                                <meta>
+                                    <title>Seite veröffentlicht</title>
+                                </meta>
+                            </param>
+                            <param name="page_result.abgelehnt">
+                                <meta>
+                                    <title>Seite nicht veröffentlicht</title>
+                                </meta>
+                            </param>
+                            <param name="slide_expired">
+                                <meta>
+                                    <title>Slide abgelaufen</title>
+                                </meta>
+                            </param>
+                            <param name="review">
+                                <meta>
+                                    <title>Prüfung nötig: Seite (an die Admins)</title>
+                                </meta>
+                            </param>
+                            <param name="slide_review">
+                                <meta>
+                                    <title>Prüfung nötig: Slide (an die Admins)</title>
+                                </meta>
+                            </param>
+                            <param name="review_summary">
+                                <meta>
+                                    <title>Prüfung nötig: Sammel-Mail (an die Admins)</title>
+                                </meta>
+                            </param>
+                            <param name="monitor_outage.einzeln">
+                                <meta>
+                                    <title>Monitor offline: ein Monitor (an die Admins)</title>
+                                </meta>
+                            </param>
+                            <param name="monitor_outage.mehrere">
+                                <meta>
+                                    <title>Monitor offline: mehrere Monitore (an die Admins)</title>
+                                </meta>
+                            </param>
+                        </param>
+                    </params>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_invitation" colspan="12">
+            <meta>
+                <title>Einladung eines neuen Mitglieds</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {organisation}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_invitation_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_invitation_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_slide_result_freigegeben" colspan="12">
+            <meta>
+                <title>Slide freigegeben</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {organisation}, {titel}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_slide_result_freigegeben_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_slide_result_freigegeben_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_slide_result_abgelehnt" colspan="12">
+            <meta>
+                <title>Slide abgelehnt</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {organisation}, {titel}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_slide_result_abgelehnt_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_slide_result_abgelehnt_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_slide_result_gesperrt" colspan="12">
+            <meta>
+                <title>Slide gesperrt</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {organisation}, {titel}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_slide_result_gesperrt_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_slide_result_gesperrt_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_page_result_freigegeben" colspan="12">
+            <meta>
+                <title>Seite veröffentlicht</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {organisation}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_page_result_freigegeben_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_page_result_freigegeben_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_page_result_abgelehnt" colspan="12">
+            <meta>
+                <title>Seite nicht veröffentlicht</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {organisation}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_page_result_abgelehnt_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_page_result_abgelehnt_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_slide_expired" colspan="12">
+            <meta>
+                <title>Slide abgelaufen</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {organisation}, {titel}, {ablauf}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_slide_expired_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_slide_expired_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_review" colspan="12">
+            <meta>
+                <title>Prüfung nötig: Seite (an die Admins)</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {organisation}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_review_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_review_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_slide_review" colspan="12">
+            <meta>
+                <title>Prüfung nötig: Slide (an die Admins)</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {organisation}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_slide_review_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_slide_review_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_review_summary" colspan="12">
+            <meta>
+                <title>Prüfung nötig: Sammel-Mail (an die Admins)</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {was}, {anzahl}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_review_summary_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_review_summary_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_monitor_outage_einzeln" colspan="12">
+            <meta>
+                <title>Monitor offline: ein Monitor (an die Admins)</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {name}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_monitor_outage_einzeln_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_monitor_outage_einzeln_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_monitor_outage_mehrere" colspan="12">
+            <meta>
+                <title>Monitor offline: mehrere Monitore (an die Admins)</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Platzhalter: {anzahl}</info_text>
+            </meta>
+            <properties>
+                <property name="mail_monitor_outage_mehrere_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_monitor_outage_mehrere_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+    </properties>
+</form>

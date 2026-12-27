@@ -195,22 +195,16 @@ class SlideReview
             return;
         }
 
-        $subject = match ($action) {
-            ProtokollAktion::Freigegeben => 'Ihre Slide läuft: ' . $slide->getTitle(),
-            ProtokollAktion::Abgelehnt => 'Ihre Slide wurde abgelehnt: ' . $slide->getTitle(),
-            ProtokollAktion::Gesperrt => 'Ihre Slide wurde gesperrt: ' . $slide->getTitle(),
-        };
         $this->mailer->send(
             $this->mails->fill((new Email())
                 ->from($sender)
-                ->to(...\array_values(\array_unique($recipients)))
-                ->subject($subject), 'slide_result', [
+                ->to(...\array_values(\array_unique($recipients))), 'slide_result.' . $action->value, [
                     'organisation' => $mitglied->getAccount()->getName(),
                     'title' => $slide->getTitle(),
                     'action' => $action->value,
                     'reason' => $reason,
                     'link' => $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL) . '#/meine-slides/' . $slide->getId(),
-                ]),
+                ], ['organisation' => $mitglied->getAccount()->getName(), 'titel' => $slide->getTitle()]),
         );
     }
 

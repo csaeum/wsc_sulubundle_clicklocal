@@ -126,5 +126,21 @@
     "wsc_clicklocal.seiten_pruefen.page_link_info": "Open this address in the browser: the draft is in the page editor, the preview shows it.",
     "wsc_clicklocal.seiten_pruefen.decision_info": "The member gets a mail with the result. A reason is required when rejecting, the draft is kept.",
     "wsc_clicklocal.seiten_pruefen.publish": "Publish",
-    "wsc_clicklocal.seiten_pruefen.reject": "Reject (draft is kept, member changes it)"
+    "wsc_clicklocal.seiten_pruefen.reject": "Reject (draft is kept, member changes it)",
+    "wsc_clicklocal.einstellungen.mails": "Mails",
+    "wsc_clicklocal.einstellungen.mail_brand": "Look of the mails",
+    "wsc_clicklocal.einstellungen.mail_brand_info": "Header and footer of all mails. Leave empty to use the values of the installation (parameters), else the default.",
+    "wsc_clicklocal.einstellungen.mail_name": "Name of the community",
+    "wsc_clicklocal.einstellungen.mail_name_info": "Shown in the header and footer of every mail.",
+    "wsc_clicklocal.einstellungen.mail_website": "Website",
+    "wsc_clicklocal.einstellungen.mail_website_info": "Full address with https://, linked in the footer of the mails.",
+    "wsc_clicklocal.einstellungen.mail_logo": "Logo",
+    "wsc_clicklocal.einstellungen.mail_logo_info": "A picture from the media library (PNG, JPG, GIF or WebP). The name is always shown as text in the header.",
+    "wsc_clicklocal.einstellungen.mail_color": "Colour",
+    "wsc_clicklocal.einstellungen.mail_color_info": "Format #rrggbb, for example #1a56db. The text in the header is white, so choose a dark colour.",
+    "wsc_clicklocal.einstellungen.mail_test": "Test mail",
+    "wsc_clicklocal.einstellungen.mail_test_select": "Send a test mail when saving",
+    "wsc_clicklocal.einstellungen.mail_test_info": "Choose a mail and save: you get it with sample values at the address of your admin user.",
+    "wsc_clicklocal.einstellungen.mail_subject": "Subject",
+    "wsc_clicklocal.einstellungen.mail_text": "Text"
 }

@@ -96,13 +96,12 @@ class SlideExpiry
                     $this->mailer->send(
                         $this->mails->fill((new Email())
                             ->from($sender)
-                            ->to(...\array_values(\array_unique($recipients)))
-                            ->subject('Ihre Slide ist abgelaufen: ' . $slide->getTitle()), 'slide_expired', [
+                            ->to(...\array_values(\array_unique($recipients))), 'slide_expired', [
                                 'organisation' => $member->getAccount()->getName(),
                                 'title' => $slide->getTitle(),
                                 'validTo' => $slide->getValidTo()?->format('d.m.Y H:i'),
                                 'link' => $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL) . '#/meine-slides/' . $slide->getId(),
-                            ]),
+                            ], ['organisation' => $member->getAccount()->getName(), 'titel' => $slide->getTitle(), 'ablauf' => $slide->getValidTo()?->format('d.m.Y H:i')]),
                     );
                 }
                 $slide->markExpiredNotified($now);

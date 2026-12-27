@@ -13,12 +13,14 @@ declare(strict_types=1);
 
 namespace WSC\SuluClickLocal\Service;
 
+use Doctrine\DBAL\Exception\InvalidFieldNameException;
 use Doctrine\DBAL\Exception\TableNotFoundException;
 use Doctrine\ORM\EntityManagerInterface;
 use WSC\SuluClickLocal\Dto\EinstellungenPayload;
 use WSC\SuluClickLocal\Entity\Einstellungen;
 use WSC\SuluClickLocal\Entity\Mitglied;
 use WSC\SuluClickLocal\Entity\Monitor;
+use WSC\SuluClickLocal\Mail\MailTexts;
 
 /**
  * The effective values of the installation. Order: the member's own value, then the general setting in the admin,
@@ -89,16 +91,55 @@ class GeneralSettings
     }
 
     /**
+     * @return array<string, array{subject?: string, text?: string}> the mail texts the admin changed
+     */
+    public function mailTexts(): array
+    {
+        return $this->row()?->getMailTexts() ?? [];
+    }
+
+    public function mailName(): ?string
+    {
+        return $this->row()?->getMailName();
+    }
+
+    public function mailLogoId(): ?int
+    {
+        return $this->row()?->getMailLogoId();
+    }
+
+    public function mailColor(): ?string
+    {
+        return $this->row()?->getMailColor();
+    }
+
+    public function mailWebsite(): ?string
+    {
+        return $this->row()?->getMailWebsite();
+    }
+
+    /**
      * What the admin form shows: only what is set in the settings, an empty field means "default".
      *
-     * @return array<string, int|string|bool|null>
+     * @return array<string, mixed>
      */
     public function read(): array
     {
         $row = $this->row();
+        $mail = [];
+        foreach (\array_keys(MailTexts::CATALOG) as $key) {
+            $own = $row?->getMailTexts()[$key] ?? [];
+            $mail[MailTexts::field($key, 'subject')] = $own['subject'] ?? '';
+            $mail[MailTexts::field($key, 'text')] = $own['text'] ?? '';
+        }
 
-        return [
+        return $mail + [
             'id' => 'allgemein',
+            'mailName' => $row?->getMailName(),
+            'mailLogo' => null === $row?->getMailLogoId() ? null : ['id' => $row->getMailLogoId()],
+            'mailColor' => $row?->getMailColor(),
+            'mailWebsite' => $row?->getMailWebsite(),
+            'testMail' => '',
             'maxSlides' => $row?->getMaxSlides(),
             'maxSlidesPerMonitor' => $row?->getMaxSlidesPerMonitor(),
             'entryRetentionDays' => $row?->getEntryRetentionDays(),
@@ -108,17 +149,23 @@ class GeneralSettings
     }
 
     /**
+     * @param bool $mailAllowed whether the user may change the mail texts and the brand; without the right those
+     *                          fields of the payload are ignored and the saved values stay
+     *
      * @throws \RuntimeException when the migration was not run yet
      */
-    public function save(EinstellungenPayload $payload): void
+    public function save(EinstellungenPayload $payload, bool $mailAllowed = true): void
     {
         $row = $this->row() ?? new Einstellungen();
         $row->apply($payload->maxSlides, $payload->maxSlidesPerMonitor, $payload->entryRetentionDays, $payload->formMinSeconds, $payload->slideReviewRequired);
+        if ($mailAllowed) {
+            $row->applyMail($payload->mailTexts, $payload->mailName, $payload->mailLogoId, $payload->mailColor, $payload->mailWebsite);
+        }
         try {
             $this->entityManager->persist($row);
             $this->entityManager->flush();
-        } catch (TableNotFoundException) {
-            throw new \RuntimeException('Die Tabelle für die Einstellungen fehlt in der Datenbank. Bitte zuerst die Migration des ClickLocal-Bundles ausführen (doctrine:migrations:migrate).');
+        } catch (TableNotFoundException|InvalidFieldNameException) {
+            throw new \RuntimeException('Die Tabelle für die Einstellungen ist nicht auf dem neuesten Stand. Bitte zuerst die Migration des ClickLocal-Bundles ausführen (doctrine:migrations:migrate).');
         }
         $this->row = $row;
         $this->loaded = true;
@@ -129,7 +176,8 @@ class GeneralSettings
         if (!$this->loaded) {
             try {
                 $this->row = $this->entityManager->find(Einstellungen::class, Einstellungen::ID);
-            } catch (TableNotFoundException) {
+            } catch (TableNotFoundException|InvalidFieldNameException) {
+                // Table or a new column is missing: the migration was not run yet
                 $this->row = null;
 
                 // Not cached as loaded for good: after the migration the next request sees the table

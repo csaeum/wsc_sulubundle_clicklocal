@@ -1,7 +1,9 @@
 Hallo,
 
-in den letzten Minuten ist Neues zur Prüfung eingegangen ({{ what }} von diesen Mitgliedern):
+{% for paragraph in texts %}
+{{ paragraph }}
 
+{% endfor %}
 {% for name in names %}
 - {{ name }}
 {% endfor %}
