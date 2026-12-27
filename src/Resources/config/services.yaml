@@ -121,7 +121,7 @@ services:
         arguments:
             $permissions: '%sulu_security.permissions%'
 
-    WSC\SuluClickLocal\Service\OrganisationProfile:
+    WSC\SuluClickLocal\Service\BranchenTree:
         arguments:
             $categoryRootKey: '%wsc_sulu_clicklocal.category_root_key%'
 
@@ -201,7 +201,6 @@ services:
         arguments:
             $pages: '@sulu_page.page_repository'
             $contentManager: '@sulu_content.content_manager'
-            $categoryRootKey: '%wsc_sulu_clicklocal.category_root_key%'
             $locale: '%wsc_sulu_clicklocal.page_locale%'
 
     WSC\SuluClickLocal\Service\MemberPageUrl:

@@ -89,6 +89,8 @@
                         <param name="request_parameters" type="collection">
                             <param name="rootKey" value="branchen"/>
                         </param>
+                        <!-- Only the lowest level may be chosen, the groups above stay grey (checked on the server too, issue #135) -->
+                        <param name="item_disabled_condition" value="hasChildren"/>
                     </params>
                 </property>
             </properties>

@@ -13,8 +13,6 @@ declare(strict_types=1);
 
 namespace WSC\SuluClickLocal\Service;
 
-use Doctrine\DBAL\ArrayParameterType;
-use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Sulu\Bundle\ContactBundle\Entity\Account;
 use Sulu\Bundle\ContactBundle\Entity\AccountAddress;
@@ -39,9 +37,8 @@ class OrganisationProfile
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
-        private readonly Connection $connection,
+        private readonly BranchenTree $branchen,
         private readonly MemberCollectionResolver $collections,
-        private readonly string $categoryRootKey,
     ) {
     }
 
@@ -124,13 +121,7 @@ class OrganisationProfile
         }
 
         // Only the lowest level may be chosen (a category without children). The groups above only sort the tree in the admin (issue #96)
-        $allowed = $this->connection->fetchFirstColumn(
-            'SELECT c.id FROM ca_categories c JOIN ca_categories r ON r.category_key = ?'
-            . ' WHERE c.lft > r.lft AND c.rgt < r.rgt AND c.rgt = c.lft + 1 AND c.id IN (?)',
-            [$this->categoryRootKey, $ids],
-            [\Doctrine\DBAL\ParameterType::STRING, ArrayParameterType::INTEGER],
-        );
-        $allowed = \array_map('intval', $allowed);
+        $allowed = $this->branchen->leafIdsAmong($ids);
 
         foreach ($ids as $id) {
             if (!\in_array($id, $allowed, true)) {
