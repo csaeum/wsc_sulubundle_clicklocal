@@ -20,6 +20,11 @@
         <field name="height" column="height" type="integer"/>
         <field name="maxSlidesPerMember" column="max_slides_per_member" type="integer" nullable="true"/>
         <field name="active" column="active" type="boolean"/>
+        <field name="logoPosition" column="logo_position" type="string" length="16" enum-type="WSC\SuluClickLocal\Entity\LogoPosition">
+            <options>
+                <option name="default">oben_rechts</option>
+            </options>
+        </field>
         <field name="lastSeenAt" column="last_seen_at" type="datetime_immutable" nullable="true"/>
         <field name="outageNotifiedAt" column="outage_notified_at" type="datetime_immutable" nullable="true"/>
         <field name="createdAt" column="created_at" type="datetime_immutable"/>

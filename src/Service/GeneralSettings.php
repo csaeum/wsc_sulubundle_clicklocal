@@ -119,6 +119,14 @@ class GeneralSettings
     }
 
     /**
+     * Picture of the media library shown as logo on the monitors, null = no logo.
+     */
+    public function siteLogoId(): ?int
+    {
+        return $this->row()?->getSiteLogoId();
+    }
+
+    /**
      * What the admin form shows: only what is set in the settings, an empty field means "default".
      *
      * @return array<string, mixed>
@@ -140,6 +148,7 @@ class GeneralSettings
             'mailColor' => $row?->getMailColor(),
             'mailWebsite' => $row?->getMailWebsite(),
             'testMail' => '',
+            'siteLogo' => null === $row?->getSiteLogoId() ? null : ['id' => $row->getSiteLogoId()],
             'maxSlides' => $row?->getMaxSlides(),
             'maxSlidesPerMonitor' => $row?->getMaxSlidesPerMonitor(),
             'entryRetentionDays' => $row?->getEntryRetentionDays(),
@@ -158,6 +167,7 @@ class GeneralSettings
     {
         $row = $this->row() ?? new Einstellungen();
         $row->apply($payload->maxSlides, $payload->maxSlidesPerMonitor, $payload->entryRetentionDays, $payload->formMinSeconds, $payload->slideReviewRequired);
+        $row->applySiteLogo($payload->siteLogoId);
         if ($mailAllowed) {
             $row->applyMail($payload->mailTexts, $payload->mailName, $payload->mailLogoId, $payload->mailColor, $payload->mailWebsite);
         }

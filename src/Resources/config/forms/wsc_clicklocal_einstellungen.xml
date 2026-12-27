@@ -36,6 +36,24 @@
             </properties>
         </section>
 
+        <section name="slideshow" colspan="12">
+            <meta>
+                <title>wsc_clicklocal.einstellungen.slideshow</title>
+                <info_text>wsc_clicklocal.einstellungen.slideshow_info</info_text>
+            </meta>
+            <properties>
+                <property name="siteLogo" type="single_media_selection" colspan="6">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.site_logo</title>
+                        <info_text>wsc_clicklocal.einstellungen.site_logo_info</info_text>
+                    </meta>
+                    <params>
+                        <param name="types" value="image"/>
+                    </params>
+                </property>
+            </properties>
+        </section>
+
         <section name="formulare" colspan="12">
             <meta>
                 <title>wsc_clicklocal.einstellungen.formulare</title>

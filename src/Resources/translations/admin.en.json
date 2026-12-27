@@ -138,5 +138,20 @@
     "wsc_clicklocal.einstellungen.mail_text": "Text",
     "wsc_clicklocal.org.contact_info": "The first e-mail address receives the requests from the contact form, the first phone number and the first website are shown on your page.",
     "wsc_clicklocal.org.addresses": "Addresses",
-    "wsc_clicklocal.org.addresses_info": "The address marked as main address is shown on your page, only you and the association see the others."
+    "wsc_clicklocal.org.addresses_info": "The address marked as main address is shown on your page, only you and the association see the others.",
+    "wsc_clicklocal.einstellungen.slideshow": "Slideshow of the monitors",
+    "wsc_clicklocal.einstellungen.slideshow_info": "Applies to all monitors of the installation.",
+    "wsc_clicklocal.einstellungen.site_logo": "Logo of the site",
+    "wsc_clicklocal.einstellungen.site_logo_info": "A picture from the media library (PNG, JPG, GIF or WebP) shown at the top right of every slide. A PNG with a transparent background fits best. Leave empty: no logo.",
+    "wsc_clicklocal.monitor.logo_position": "Position of the logo",
+    "wsc_clicklocal.monitor.logo_position_info": "Where the logo of the site (settings) stands on this monitor. With ?nav in the address the arrows lie over a logo in the middle of the left or right side.",
+    "wsc_clicklocal.monitor.logo_position_oben_links": "Top left",
+    "wsc_clicklocal.monitor.logo_position_oben_mitte": "Top center",
+    "wsc_clicklocal.monitor.logo_position_oben_rechts": "Top right",
+    "wsc_clicklocal.monitor.logo_position_mitte_links": "Middle left",
+    "wsc_clicklocal.monitor.logo_position_mitte_rechts": "Middle right",
+    "wsc_clicklocal.monitor.logo_position_unten_links": "Bottom left",
+    "wsc_clicklocal.monitor.logo_position_unten_mitte": "Bottom center",
+    "wsc_clicklocal.monitor.logo_position_unten_rechts": "Bottom right",
+    "wsc_clicklocal.handbook": "Manual"
 }

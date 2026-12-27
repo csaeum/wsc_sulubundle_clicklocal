@@ -20,6 +20,7 @@ use Sulu\Bundle\AdminBundle\Admin\View\ViewCollection;
 use Sulu\Bundle\MediaBundle\Admin\MediaAdmin;
 use Sulu\Component\Localization\Manager\LocalizationManagerInterface;
 use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
+use WSC\SuluClickLocal\Admin\HandbookLinks;
 use WSC\SuluClickLocal\Admin\MeineMedienAdmin;
 
 /**
@@ -42,6 +43,18 @@ final class MeineMedienAdminTest extends TestCase
         foreach ([MediaAdmin::MEDIA_OVERVIEW_VIEW, MediaAdmin::EDIT_FORM_VIEW, MediaAdmin::EDIT_FORM_DETAILS_VIEW, MediaAdmin::EDIT_FORM_FORMATS_VIEW] as $name) {
             $this->assertTrue($views->has($name), $name);
         }
+    }
+
+    public function testTheDetailFormOfAMediumHasTheManualButton(): void
+    {
+        $views = new ViewCollection();
+        $this->admin(['meine' => true, 'general' => false])->configureViews($views);
+
+        $actions = $views->get(MediaAdmin::EDIT_FORM_DETAILS_VIEW)->getView()->getOption('toolbarActions');
+        $handbook = \array_values(\array_filter($actions, static fn ($action): bool => HandbookLinks::ACTION === $action->getType()));
+
+        $this->assertCount(1, $handbook);
+        $this->assertSame('https://doku.example.org/de/mitglieder/meine-seite#bilder', $handbook[0]->getOptions()['url']);
     }
 
     public function testAdminWithGeneralMediaRightGetsNothingFromThisClass(): void
@@ -95,6 +108,6 @@ final class MeineMedienAdminTest extends TestCase
         $localizations = $this->createStub(LocalizationManagerInterface::class);
         $localizations->method('getLocales')->willReturn(['de']);
 
-        return new MeineMedienAdmin(new ViewBuilderFactory(), $checker, $localizations);
+        return new MeineMedienAdmin(new ViewBuilderFactory(), $checker, $localizations, new HandbookLinks('https://doku.example.org/de'));
     }
 }

@@ -39,6 +39,7 @@ final class MeineOrganisationAdmin extends Admin
         private readonly ViewBuilderFactoryInterface $viewBuilderFactory,
         private readonly SecurityCheckerInterface $securityChecker,
         private readonly TokenStorageInterface $tokenStorage,
+        private readonly HandbookLinks $handbook,
     ) {
     }
 
@@ -64,6 +65,9 @@ final class MeineOrganisationAdmin extends Admin
         $actions = [];
         if ($this->securityChecker->hasPermission(self::SECURITY_CONTEXT, PermissionTypes::EDIT)) {
             $actions[] = new ToolbarAction('sulu_admin.save');
+        }
+        if (null !== $handbook = $this->handbook->action(HandbookLinks::ORGANISATION)) {
+            $actions[] = $handbook;
         }
 
         $viewCollection->add(

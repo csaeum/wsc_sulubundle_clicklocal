@@ -125,6 +125,27 @@ final class GeneralSettingsTest extends TestCase
         self::assertSame('#0a7d3b', $read['mailColor']);
     }
 
+    public function testSiteLogoIsStoredReadBackAndNotTiedToTheMailRight(): void
+    {
+        $row = new Einstellungen();
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('find')->willReturn($row);
+        $settings = new GeneralSettings($entityManager, 0, 3);
+
+        self::assertNull($settings->siteLogoId());
+        self::assertNull($settings->read()['siteLogo']);
+
+        // Without the mail right the logo of the slideshow can still be changed: it belongs to the general settings
+        $settings->save(EinstellungenPayload::fromArray(['siteLogo' => ['id' => 21]]), false);
+
+        self::assertSame(21, $settings->siteLogoId());
+        self::assertSame(['id' => 21], $settings->read()['siteLogo']);
+
+        $settings->save(EinstellungenPayload::fromArray(['siteLogo' => null]), false);
+
+        self::assertNull($settings->siteLogoId());
+    }
+
     public function testWithoutTheMailRightTheMailFieldsStayAsTheyWere(): void
     {
         $row = (new Einstellungen())->applyMail(['review' => ['text' => 'Alt']], 'Alt', 3, '#111111', null);

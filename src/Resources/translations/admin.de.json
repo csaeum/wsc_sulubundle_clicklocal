@@ -138,5 +138,20 @@
     "wsc_clicklocal.einstellungen.mail_text": "Text",
     "wsc_clicklocal.org.contact_info": "Die erste E-Mail-Adresse empfängt Anfragen aus dem Kontaktformular, die erste Telefonnummer und die erste Webseite stehen auf Ihrer Seite.",
     "wsc_clicklocal.org.addresses": "Adressen",
-    "wsc_clicklocal.org.addresses_info": "Die als Hauptadresse markierte Adresse steht auf Ihrer Seite, alle anderen sehen nur Sie und der Verein."
+    "wsc_clicklocal.org.addresses_info": "Die als Hauptadresse markierte Adresse steht auf Ihrer Seite, alle anderen sehen nur Sie und der Verein.",
+    "wsc_clicklocal.einstellungen.slideshow": "Slideshow der Monitore",
+    "wsc_clicklocal.einstellungen.slideshow_info": "Gilt für alle Monitore der Installation.",
+    "wsc_clicklocal.einstellungen.site_logo": "Logo der Seite",
+    "wsc_clicklocal.einstellungen.site_logo_info": "Ein Bild aus der Medienverwaltung (PNG, JPG, GIF oder WebP), das auf jedem Slide oben rechts erscheint. Ein PNG mit transparentem Hintergrund passt am besten. Leer lassen: kein Logo.",
+    "wsc_clicklocal.monitor.logo_position": "Position des Logos",
+    "wsc_clicklocal.monitor.logo_position_info": "Wo das Logo der Seite (Einstellungen) auf diesem Monitor steht. Mit ?nav in der Adresse liegen die Pfeile links und rechts über einem Logo in der Mitte der Seiten.",
+    "wsc_clicklocal.monitor.logo_position_oben_links": "Oben links",
+    "wsc_clicklocal.monitor.logo_position_oben_mitte": "Oben Mitte",
+    "wsc_clicklocal.monitor.logo_position_oben_rechts": "Oben rechts",
+    "wsc_clicklocal.monitor.logo_position_mitte_links": "Links Mitte",
+    "wsc_clicklocal.monitor.logo_position_mitte_rechts": "Rechts Mitte",
+    "wsc_clicklocal.monitor.logo_position_unten_links": "Unten links",
+    "wsc_clicklocal.monitor.logo_position_unten_mitte": "Unten Mitte",
+    "wsc_clicklocal.monitor.logo_position_unten_rechts": "Unten rechts",
+    "wsc_clicklocal.handbook": "Handbuch"
 }

@@ -46,6 +46,8 @@ class Monitor
 
     private bool $active = true;
 
+    private LogoPosition $logoPosition = LogoPosition::DEFAULT;
+
     private ?\DateTimeImmutable $lastSeenAt = null;
 
     private ?\DateTimeImmutable $outageNotifiedAt = null;
@@ -107,6 +109,14 @@ class Monitor
         return $this->active;
     }
 
+    /**
+     * Where the logo of the installation stands on the screen of this monitor.
+     */
+    public function getLogoPosition(): LogoPosition
+    {
+        return $this->logoPosition;
+    }
+
     public function getLastSeenAt(): ?\DateTimeImmutable
     {
         return $this->lastSeenAt;
@@ -140,6 +150,14 @@ class Monitor
         $this->height = $height;
         $this->maxSlidesPerMember = $maxSlidesPerMember;
         $this->active = $active;
+        $this->updatedAt = new \DateTimeImmutable();
+
+        return $this;
+    }
+
+    public function applyLogoPosition(LogoPosition $position): static
+    {
+        $this->logoPosition = $position;
         $this->updatedAt = new \DateTimeImmutable();
 
         return $this;

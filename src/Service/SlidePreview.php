@@ -16,6 +16,7 @@ namespace WSC\SuluClickLocal\Service;
 use Doctrine\ORM\EntityManagerInterface;
 use Sulu\Bundle\MediaBundle\Media\Manager\MediaManagerInterface;
 use WSC\SuluClickLocal\Entity\Ausrichtung;
+use WSC\SuluClickLocal\Entity\LogoPosition;
 use WSC\SuluClickLocal\Entity\Monitor;
 
 /**
@@ -30,6 +31,7 @@ class SlidePreview
         private readonly MediaManagerInterface $mediaManager,
         private readonly SlideMediaReader $media,
         private readonly SlideImageCheck $imageCheck,
+        private readonly SlideshowLogo $logo,
         private readonly string $locale,
     ) {
     }
@@ -37,7 +39,7 @@ class SlidePreview
     /**
      * @param list<int> $monitorIds
      *
-     * @return array{preview: true, name: string, title: string, slides: list<array{url: string, title: string}>, frame: array{width: int, height: int}, hints: list<string>, intervalSeconds: int, reloadAfterSeconds: int}
+     * @return array{preview: true, name: string, title: string, slides: list<array{url: string, title: string}>, frame: array{width: int, height: int}, hints: list<string>, intervalSeconds: int, reloadAfterSeconds: int, logoUrl: string, logoPosition: string}
      */
     public function build(string $title, int $mediaId, array $monitorIds, int $mitgliedId): array
     {
@@ -78,6 +80,9 @@ class SlidePreview
             'hints' => $hints,
             'intervalSeconds' => 5,
             'reloadAfterSeconds' => 0,
+            // The member sees where the logo of the installation will cover the picture
+            'logoUrl' => $this->logo->url(),
+            'logoPosition' => ($first?->getLogoPosition() ?? LogoPosition::DEFAULT)->value,
         ];
     }
 }

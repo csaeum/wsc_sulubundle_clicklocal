@@ -51,6 +51,7 @@ final class MeineSeiteAdmin extends Admin
         private readonly SecurityCheckerInterface $securityChecker,
         private readonly Security $security,
         private readonly MemberAccountResolver $members,
+        private readonly HandbookLinks $handbook,
         private readonly string $webspaceKey,
         private readonly string $locale,
     ) {
@@ -90,6 +91,9 @@ final class MeineSeiteAdmin extends Admin
             $this->contentViewBuilderFactory->getDefaultToolbarActions(PageInterface::class),
             ['save' => true],
         );
+        if (null !== $handbook = $this->handbook->action(HandbookLinks::PAGE)) {
+            $toolbarActions['wsc_clicklocal_handbook'] = $handbook;
+        }
 
         $allowedTabs = [self::VIEW . '.content', self::VIEW . '.seo', self::VIEW . '.excerpt'];
         foreach ($this->contentViewBuilderFactory->createViews(PageInterface::class, self::VIEW, null, self::SECURITY_CONTEXT, $toolbarActions) as $viewBuilder) {

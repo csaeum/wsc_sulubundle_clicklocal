@@ -21,6 +21,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\User\InMemoryUser;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Yaml\Yaml;
+use WSC\SuluClickLocal\Admin\HandbookLinks;
 use WSC\SuluClickLocal\Admin\MeineOrganisationAdmin;
 
 /**
@@ -66,6 +67,7 @@ final class MeineOrganisationAdminTest extends TestCase
             $this->createStub(ViewBuilderFactoryInterface::class),
             $this->createStub(SecurityCheckerInterface::class),
             $storage,
+            new HandbookLinks('https://doku.example.org/de'),
         );
     }
 
