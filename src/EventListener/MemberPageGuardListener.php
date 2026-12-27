@@ -38,6 +38,7 @@ use WSC\SuluClickLocal\Service\MemberAccountResolver;
  * - template: given by the admin
  * - title: the name of the organisation, kept in "Meine Organisation"
  * - industries in the excerpt: always those of the organisation (issue #135), other categories stay as the member sets them
+ * - logo, address, phone, website: always as they are, they come from the organisation (issue #134)
  *
  * Which page a member may open is not decided here: that is the object entry of their role.
  */
@@ -61,6 +62,12 @@ final class MemberPageGuardListener implements EventSubscriberInterface
     public const MEMBER_FLAG = '_member';
 
     private const PROTECTED_FIELDS = ['url', 'template', 'title'];
+
+    /**
+     * Fields of the page that come from the organisation (issue #134): the member edits them in "Meine Organisation"
+     * only, a saved page always keeps the value it has (the page form shows them read-only, this is the server side).
+     */
+    private const ORGANISATION_FIELDS = ['logo', 'street', 'postal_code', 'city', 'phone', 'website'];
 
     public function __construct(
         private readonly Security $security,
@@ -117,6 +124,10 @@ final class MemberPageGuardListener implements EventSubscriberInterface
                 unset($data[$field]);
             }
         }
+        // Only when the page could be read: a failed read must not clear logo and address
+        foreach ([] === $current ? [] : self::ORGANISATION_FIELDS as $field) {
+            $data[$field] = $current[$field] ?? null;
+        }
         // The industries of the page are those of the organisation: the member sets them in one place only
         if (\array_key_exists('excerptCategories', $data)) {
             $wanted = \array_values($mitglied->getAccount()->getCategories()->map(static fn ($category): int => $category->getId())->toArray());
@@ -164,6 +175,6 @@ final class MemberPageGuardListener implements EventSubscriberInterface
             return [];
         }
 
-        return \array_intersect_key($normalized, \array_flip(self::PROTECTED_FIELDS));
+        return \array_intersect_key($normalized, \array_flip([...self::PROTECTED_FIELDS, ...self::ORGANISATION_FIELDS]));
     }
 }
