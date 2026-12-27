@@ -38,6 +38,12 @@ final class MailTexts
             'text' => "für „{organisation}“ wurde ein Zugang zur Verwaltung Ihrer Seite angelegt.\n\nIhr Benutzername ist diese E-Mail-Adresse. Der Link ist begrenzt gültig. Ist er abgelaufen, können Sie auf der Anmeldeseite über „Passwort vergessen“ einen neuen anfordern.\n\nWenn Sie diese Nachricht nicht erwartet haben, können Sie sie ignorieren.",
             'placeholders' => ['organisation'],
         ],
+        'password_reset' => [
+            'label' => 'Passwort vergessen (Link zum Zurücksetzen)',
+            'subject' => 'Passwort zurücksetzen',
+            'text' => "Sie haben das Zurücksetzen Ihres Passworts angefordert.\n\nDer Link ist 24 Stunden gültig. Wenn Sie das nicht waren, können Sie diese Nachricht ignorieren, Ihr Passwort bleibt dann unverändert.",
+            'placeholders' => [],
+        ],
         'slide_result.freigegeben' => [
             'label' => 'Slide freigegeben',
             'subject' => 'Ihre Slide läuft: {titel}',

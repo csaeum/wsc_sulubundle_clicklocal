@@ -47,7 +47,7 @@ services:
 
     WSC\SuluClickLocal\:
         resource: '../../*'
-        exclude: '../../{DependencyInjection,Dto,Entity,Migrations,Playlist/Playlist.php,Playlist/PlaylistItem.php,Resources,WSCSuluClickLocalBundle.php}'
+        exclude: '../../{DependencyInjection,Dto,Entity,Migrations,Playlist/Playlist.php,Playlist/PlaylistItem.php,Resources,Security,WSCSuluClickLocalBundle.php}'
 
     WSC\SuluClickLocal\Controller\:
         resource: '../../Controller'
