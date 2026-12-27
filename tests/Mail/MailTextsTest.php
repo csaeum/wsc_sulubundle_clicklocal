@@ -34,6 +34,8 @@ final class MailTextsTest extends TestCase
     public function testEveryDefaultUsesOnlyItsOwnPlaceholders(string $key): void
     {
         $entry = MailTexts::CATALOG[$key];
+        // A mail without placeholders (password_reset) has nothing to assert in the loop below
+        $this->addToAssertionCount(1);
 
         foreach ([$entry['subject'], $entry['text']] as $text) {
             \preg_match_all('/\{([^{}]*)\}/', $text, $found);

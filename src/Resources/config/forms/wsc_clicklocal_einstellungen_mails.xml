@@ -58,6 +58,11 @@
                                     <title>Einladung eines neuen Mitglieds</title>
                                 </meta>
                             </param>
+                            <param name="password_reset">
+                                <meta>
+                                    <title>Passwort vergessen (Link zum Zurücksetzen)</title>
+                                </meta>
+                            </param>
                             <param name="slide_result.freigegeben">
                                 <meta>
                                     <title>Slide freigegeben</title>
@@ -131,6 +136,25 @@
                     </meta>
                 </property>
                 <property name="mail_invitation_text" type="text_area" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_text</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="mail_password_reset" colspan="12">
+            <meta>
+                <title>Passwort vergessen (Link zum Zurücksetzen)</title>
+                <info_text>Leer lassen: Es gilt der Standardtext. Keine Platzhalter.</info_text>
+            </meta>
+            <properties>
+                <property name="mail_password_reset_subject" type="text_line" colspan="12">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.mail_subject</title>
+                    </meta>
+                </property>
+                <property name="mail_password_reset_text" type="text_area" colspan="12">
                     <meta>
                         <title>wsc_clicklocal.einstellungen.mail_text</title>
                     </meta>

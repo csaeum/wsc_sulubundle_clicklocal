@@ -29,7 +29,7 @@ use WSC\SuluClickLocal\Mail\MailTexts;
  */
 final class MailTemplatesTest extends TestCase
 {
-    private const ALL = ['invitation', 'slide_result.freigegeben', 'slide_result.abgelehnt', 'slide_result.gesperrt', 'slide_expired', 'page_result.freigegeben', 'page_result.abgelehnt', 'review', 'slide_review', 'review_summary', 'monitor_outage.einzeln', 'monitor_outage.mehrere', 'form_confirmation'];
+    private const ALL = ['invitation', 'password_reset', 'slide_result.freigegeben', 'slide_result.abgelehnt', 'slide_result.gesperrt', 'slide_expired', 'page_result.freigegeben', 'page_result.abgelehnt', 'review', 'slide_review', 'review_summary', 'monitor_outage.einzeln', 'monitor_outage.mehrere', 'form_confirmation'];
 
     /**
      * @return iterable<string, array{string}>

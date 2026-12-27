@@ -463,4 +463,14 @@ Unter **Einstellungen → ClickLocal → Mails** pflegen Admins mit dem Recht `w
 - **Testmail:** Mail wählen und speichern, dann geht sie mit Beispielwerten an die E-Mail-Adresse des angemeldeten Admin-Benutzers (Betreff mit „[Test]“). Die Auswahl wird nicht gespeichert.
 - **Recht für bestehende Rollen:** neue Rechte bekommen bestehende Rollen nicht von selbst. `clicklocal:rollen:mail-texte-ergaenzen` (erst ohne, dann mit `--apply`) gibt jeder Rolle mit dem Recht für die Einstellungen auch das Recht für die Mail-Texte.
 - **Migration:** `Version20261227120000` fügt der Tabelle `wsc_clicklocal_einstellungen` fünf Spalten hinzu. Bis sie läuft, gelten die Standards und die Mails gehen weiter raus.
-- **Nicht enthalten:** die Bestätigung des Kontaktformulars (Texte kommen vom Form-Bundle) und „Passwort vergessen“ (Mail von Sulu).
+- **Nicht enthalten:** die Bestätigung des Kontaktformulars (Texte kommen vom Form-Bundle).
+
+#### „Passwort vergessen“ (Mail von Sulu)
+
+Sulu sendet diese Mail selbst (`Sulu\Bundle\SecurityBundle\Controller\ResettingController`, Service `sulu_security.resetting_controller`). Das Bundle tauscht per Compiler-Pass (`ResettingControllerPass`) nur die Klasse gegen `WSC\SuluClickLocal\Security\ResettingController`. Sie ersetzt die zwei protected Methoden `getSubject()` und `getMessage()`: Betreff und Haupttext kommen aus `MailTexts` (Schlüssel `password_reset`, im Tab „Mails“ editierbar, keine Platzhalter), der HTML-Körper aus dem Mail-Layout. Token, Link, Gültigkeit (24 Stunden), Versandgrenze (`sulu_security.reset_password.mail.token_send_limit`) und Absender (`sulu_security.reset_password.mail.sender`) bleiben Sulus.
+
+- **Nur HTML:** Sulu setzt nur `->html()`, einen Textteil gibt es nicht (wie vorher). `password_reset.txt.twig` ist nur für den Template-Test und die Testmail da.
+- **Betreff nur deutsch:** Sulu übersetzt ihn sonst je Sprache des Admin-Benutzers.
+- **Rückfall:** Schlägt das Rendern fehl, geht Sulus eigene Mail raus, das Zurücksetzen bricht nie.
+- **Sulu-Updates:** Ändern sich die Signaturen von `getSubject()` oder `getMessage()` im Sulu-`ResettingController`, bricht der Test `tests/Security/ResettingControllerTest.php`.
+- **Keine Projekt-Konfiguration nötig** (`sulu_security.reset_password.mail.template` wird nicht mehr benutzt).
