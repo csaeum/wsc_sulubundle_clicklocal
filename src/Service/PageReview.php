@@ -215,14 +215,13 @@ class PageReview
         $this->mailer->send(
             $this->mails->fill((new Email())
                 ->from($sender)
-                ->to(...\array_values(\array_unique($recipients)))
-                ->subject(ProtokollAktion::Freigegeben === $action ? 'Ihre Seite ist veröffentlicht' : 'Ihre Seite wurde nicht veröffentlicht'), 'page_result', [
+                ->to(...\array_values(\array_unique($recipients))), 'page_result.' . (ProtokollAktion::Freigegeben === $action ? 'freigegeben' : 'abgelehnt'), [
                     'organisation' => $name,
                     'action' => $action->value,
                     'reason' => $reason,
                     'link' => $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL)
                         . '#/meine-seite/' . $this->webspaceKey . '/' . $this->locale . '/' . $member->getPageUuid(),
-                ]),
+                ], ['organisation' => $name]),
         );
     }
 }

@@ -1,7 +1,9 @@
 Hallo,
 
-diese Monitore haben sich seit mehr als 35 Minuten nicht mehr gemeldet und gelten als offline:
+{% for paragraph in texts %}
+{{ paragraph }}
 
+{% endfor %}
 {% for monitor in monitors %}
 - {{ monitor.name }}: offline seit {{ monitor.duration }} (zuletzt gesehen am {{ monitor.since }} Uhr)
 {% endfor %}

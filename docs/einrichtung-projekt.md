@@ -444,10 +444,23 @@ Mitglieder sehen im Admin den Punkt **Meine Medien**. Sie sehen dort nur den eig
 
 Alle Mails des Bundles haben dasselbe Layout: Header (Name, optional Logo, Markenfarbe), je Mail ein eigener Body, Footer (Hinweis „automatisch versendet“, Links zu Website und Datenschutzerklärung). Jede Mail besteht aus HTML und der Textfassung (`*.txt.twig`, mit `_footer.txt.twig`).
 
-- **Marke** (Parameter, in der Projekt-`services.yaml` überschreibbar): `wsc_sulu_clicklocal.mail_brand_name` (Standard „ClickLocal“), `mail_brand_logo_url` (vollständige http(s)-Adresse, leer = nur Name), `mail_brand_color` (`#rrggbb`, Standard `#1a56db`), `mail_website_url` (leer = kein Link). Der Datenschutz-Link kommt aus `wsc_sulu_clicklocal.privacy_url`. Ungültige Werte fallen auf den Standard zurück.
+- **Marke** (Parameter, in der Projekt-`services.yaml` überschreibbar; was ein Admin unter Einstellungen → ClickLocal → „Mails“ einträgt, geht vor): `wsc_sulu_clicklocal.mail_brand_name` (Standard „ClickLocal“), `mail_brand_logo_url` (vollständige http(s)-Adresse, leer = nur Name), `mail_brand_color` (`#rrggbb`, Standard `#1a56db`), `mail_website_url` (leer = kein Link). Der Datenschutz-Link kommt aus `wsc_sulu_clicklocal.privacy_url`. Ungültige Werte fallen auf den Standard zurück.
 - **Quelle:** `mail-src/layout/` (Head, Header, Footer) und `mail-src/bodies/` (je Mail eine Datei). Die HTML-Dateien in `src/Resources/views/mail/*.html.twig` sind **erzeugt**, nicht von Hand ändern.
 - **Neu bauen** (nur in der Entwicklung, der Server braucht kein Node), im Bundle-Ordner:
   `docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/app" -w /app node:22 sh -c 'npm ci --ignore-scripts && npm run build:mails'`
   Das Ergebnis wird committet. Die CI baut neu und schlägt fehl, wenn es vom Repo abweicht.
-- Versand immer über `WSC\SuluClickLocal\Mail\MailFactory::fill()`. Der Mail-Teil liegt bewusst getrennt (Namespace `Mail\`, `mail-src/layout/`), damit er später in ein eigenes Bundle ausgelagert werden kann.
+- Versand immer über `WSC\SuluClickLocal\Mail\MailFactory::fill($email, $schlüssel, $variablen, $platzhalter)`. Der Schlüssel steht in `MailTexts::CATALOG` (bei mehreren Fällen mit Punkt, zum Beispiel `slide_result.abgelehnt`), Betreff und Haupttext setzt die Factory. Der Mail-Teil liegt bewusst getrennt (Namespace `Mail\`, `mail-src/layout/`), damit er später in ein eigenes Bundle ausgelagert werden kann.
 - `mjml` ist nur ein Build-Werkzeug (devDependency, nicht im Release-ZIP). `npm audit` meldet dort Befunde in `domutils` und `parse5`; sie betreffen nur den Build mit eigenen Quelldateien.
+
+### Texte und Marke im Admin (Issue #84)
+
+Unter **Einstellungen → ClickLocal → Mails** pflegen Admins mit dem Recht `wsc.clicklocal.mail_texte`:
+
+- **Aussehen:** Name der Gemeinschaft, Logo (Bild aus der Medienverwaltung, wird als kleine Kopie `wsc_mail_logo` mit vollständiger Adresse in die Mails gesetzt), Farbe (`#rrggbb`), Website. Leer = Parameter der Installation, sonst Standard. Der Name steht immer auch als Text im Kopf, falls das Mailprogramm Bilder nicht lädt.
+- **Betreff und Haupttext je Mail** (Einladung, Slide freigegeben/abgelehnt/gesperrt, Seite veröffentlicht/nicht veröffentlicht, Slide abgelaufen, Prüfung nötig einzeln und als Sammel-Mail, Monitor offline einzeln und mehrere). Leer = Standardtext aus `MailTexts::CATALOG`. Absätze trennt eine Leerzeile.
+- **Platzhalter** in geschweiften Klammern, je Mail festgelegt (zum Beispiel `{organisation}`, `{titel}`, `{ablauf}`). Beim Speichern werden unbekannte Platzhalter abgelehnt. Die Werte setzt PHP als Text ein, der Haupttext wird nie als Twig ausgeführt und beim Ausgeben maskiert (HTML und Text).
+- **Fest im Template bleiben:** Anrede, Begründung, Listen (Monitore, Mitglieder), Button und Link, Fußzeile. Der Link kann also nicht versehentlich fehlen.
+- **Testmail:** Mail wählen und speichern, dann geht sie mit Beispielwerten an die E-Mail-Adresse des angemeldeten Admin-Benutzers (Betreff mit „[Test]“). Die Auswahl wird nicht gespeichert.
+- **Recht für bestehende Rollen:** neue Rechte bekommen bestehende Rollen nicht von selbst. `clicklocal:rollen:mail-texte-ergaenzen` (erst ohne, dann mit `--apply`) gibt jeder Rolle mit dem Recht für die Einstellungen auch das Recht für die Mail-Texte.
+- **Migration:** `Version20261227120000` fügt der Tabelle `wsc_clicklocal_einstellungen` fünf Spalten hinzu. Bis sie läuft, gelten die Standards und die Mails gehen weiter raus.
+- **Nicht enthalten:** die Bestätigung des Kontaktformulars (Texte kommen vom Form-Bundle) und „Passwort vergessen“ (Mail von Sulu).

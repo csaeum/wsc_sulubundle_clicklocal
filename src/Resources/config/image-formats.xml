@@ -34,6 +34,16 @@
         </options>
     </format>
 
+    <!-- Logo in the header of the mails: twice the shown size, so it is sharp on high-resolution screens -->
+    <format key="wsc_mail_logo">
+        <meta>
+            <title lang="de">Logo in den Mails</title>
+            <title lang="en">Logo in the mails</title>
+        </meta>
+
+        <scale x="400" y="160" mode="inset"/>
+    </format>
+
     <!-- Small preview for lists and the member's overview -->
     <format key="wsc_monitor_vorschau">
         <meta>

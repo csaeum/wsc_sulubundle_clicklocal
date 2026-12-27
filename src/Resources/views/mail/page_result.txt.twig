@@ -1,9 +1,9 @@
 Hallo,
 
-{% if action == 'freigegeben' %}Die Änderungen an Ihrer Seite ({{ organisation }}) wurden geprüft und veröffentlicht. Sie sind jetzt auf der Website zu sehen.
-{% else %}Die Änderungen an Ihrer Seite ({{ organisation }}) wurden geprüft und noch nicht veröffentlicht. Auf der Website bleibt die bisherige Fassung stehen. Ihr Entwurf ist nicht verloren.
-{% endif %}
+{% for paragraph in texts %}
+{{ paragraph }}
 
+{% endfor %}
 {% if reason %}
 Begründung:
 {{ reason }}

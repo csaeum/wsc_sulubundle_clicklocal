@@ -1,7 +1,9 @@
 Hallo,
 
-Ihre Slide „{{ title }}“ ({{ organisation }}) ist am {{ validTo }} Uhr abgelaufen und läuft nicht mehr auf den Monitoren.
+{% for paragraph in texts %}
+{{ paragraph }}
 
+{% endfor %}
 Soll sie weiterlaufen, setzen Sie einfach ein neues Enddatum und speichern die Slide:
 {{ link }}
 

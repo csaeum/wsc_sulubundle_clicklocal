@@ -76,7 +76,7 @@ class ReviewNotifier
         $name = $mitglied->getAccount()->getName();
         $link = $this->adminLink() . '#/webspaces/' . $this->webspaceKey . '/pages/' . $this->locale . '/' . $mitglied->getPageUuid();
 
-        return $this->announce(self::KIND_PAGES, MitgliedAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Seite von ' . $name, 'review', ['organisation' => $name, 'link' => $link]);
+        return $this->announce(self::KIND_PAGES, MitgliedAdmin::SECURITY_CONTEXT, $name, 'review', ['organisation' => $name, 'link' => $link]);
     }
 
     /**
@@ -88,7 +88,7 @@ class ReviewNotifier
     {
         $name = $mitglied->getAccount()->getName();
 
-        return $this->announce(self::KIND_SLIDES, SlidePruefungAdmin::SECURITY_CONTEXT, $name, 'Zu prüfen: Slide von ' . $name, 'slide_review', [
+        return $this->announce(self::KIND_SLIDES, SlidePruefungAdmin::SECURITY_CONTEXT, $name, 'slide_review', [
             'organisation' => $name,
             'link' => $this->adminLink() . '#/slides-pruefen',
         ]);
@@ -111,7 +111,7 @@ class ReviewNotifier
     /**
      * @param array<string, mixed> $vars
      */
-    private function announce(string $kind, string $context, string $name, string $subject, string $template, array $vars): int
+    private function announce(string $kind, string $context, string $name, string $template, array $vars): int
     {
         $sender = $this->invitation->senderAddress();
         $recipients = $this->recipients($context);
@@ -120,9 +120,9 @@ class ReviewNotifier
         }
 
         $sent = 0;
-        $this->cache->get('wsc_clicklocal_review_' . $kind, function (ItemInterface $item) use ($sender, $recipients, $subject, $template, $vars, &$sent): bool {
+        $this->cache->get('wsc_clicklocal_review_' . $kind, function (ItemInterface $item) use ($sender, $recipients, $template, $vars, $name, &$sent): bool {
             $item->expiresAfter(self::WINDOW_SECONDS);
-            $this->mailer->send($this->mails->fill((new Email())->from($sender)->to(...$recipients)->subject($subject), $template, $vars));
+            $this->mailer->send($this->mails->fill((new Email())->from($sender)->to(...$recipients), $template, $vars, ['organisation' => $name]));
             $sent = \count($recipients);
 
             return true;
@@ -150,8 +150,7 @@ class ReviewNotifier
             $this->mailer->send(
                 $this->mails->fill((new Email())
                     ->from($sender)
-                    ->to(...$recipients)
-                    ->subject('Zu prüfen: ' . $what . ' von ' . \count($names) . ' Mitgliedern'), 'review_summary', ['what' => $what, 'names' => $names, 'link' => $this->adminLink() . $anchor]),
+                    ->to(...$recipients), 'review_summary', ['names' => $names, 'link' => $this->adminLink() . $anchor], ['was' => $what, 'anzahl' => \count($names)]),
             );
             $this->cache->delete('wsc_clicklocal_review_held_' . $kind);
             $sent = \count($names);

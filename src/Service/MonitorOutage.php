@@ -90,11 +90,10 @@ class MonitorOutage
             $this->mailer->send(
                 $this->mails->fill((new Email())
                     ->from($sender)
-                    ->to(...$to)
-                    ->subject(1 === \count($due) ? 'Monitor offline: ' . $due[0]->getName() : 'Monitore offline: ' . \count($due) . ' Monitore'), 'monitor_outage', [
+                    ->to(...$to), 1 === \count($due) ? 'monitor_outage.einzeln' : 'monitor_outage.mehrere', [
                         'monitors' => $rows,
                         'link' => $this->router->generate('sulu_admin', [], UrlGeneratorInterface::ABSOLUTE_URL) . '#/monitore',
-                    ]),
+                    ], ['name' => $due[0]->getName(), 'anzahl' => \count($due)]),
             );
         } catch (\Throwable $e) {
             $this->logger->error('Monitor outage mail failed: ' . $e->getMessage());

@@ -29,6 +29,7 @@ final class MailBrand
         private readonly string $color,
         private readonly string $websiteUrl,
         private readonly string $privacyUrl,
+        private readonly ?MailSettings $settings = null,
     ) {
     }
 
@@ -37,13 +38,33 @@ final class MailBrand
      */
     public function toArray(): array
     {
+        // What the admin set goes first; a value that cannot be used falls back to the parameter, then to the default
+        $name = $this->first([$this->settings?->brandName() ?? '', $this->name], static fn (string $v): bool => '' !== $v);
+        $color = $this->first([$this->settings?->color() ?? '', $this->color], static fn (string $v): bool => 1 === \preg_match('/^#[0-9a-fA-F]{6}$/', $v));
+
         return [
-            'name' => '' !== \trim($this->name) ? \trim($this->name) : self::DEFAULT_NAME,
-            'logo' => $this->httpUrl($this->logoUrl),
-            'color' => 1 === \preg_match('/^#[0-9a-fA-F]{6}$/', $this->color) ? $this->color : self::DEFAULT_COLOR,
-            'website' => $this->httpUrl($this->websiteUrl),
+            'name' => '' !== $name ? $name : self::DEFAULT_NAME,
+            'logo' => $this->first([$this->settings?->logoUrl() ?? '', $this->logoUrl], fn (string $v): bool => '' !== $this->httpUrl($v)),
+            'color' => '' !== $color ? $color : self::DEFAULT_COLOR,
+            'website' => $this->httpUrl($this->first([$this->settings?->websiteUrl() ?? '', $this->websiteUrl], fn (string $v): bool => '' !== $this->httpUrl($v))),
             'privacy_url' => $this->httpUrl($this->privacyUrl),
         ];
+    }
+
+    /**
+     * @param list<string>              $candidates in order of priority
+     * @param callable(string): bool    $usable
+     */
+    private function first(array $candidates, callable $usable): string
+    {
+        foreach ($candidates as $candidate) {
+            $candidate = \trim($candidate);
+            if ($usable($candidate)) {
+                return $candidate;
+            }
+        }
+
+        return '';
     }
 
     /**

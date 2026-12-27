@@ -1,4 +1,5 @@
 {# Generated from mail-src/bodies/page_result.mjml by "npm run build:mails". Do not edit here, change the source. #}
+{%- set brand = wsc_clicklocal_mail_brand() -%}
 <!doctype html>
 <html lang="de" dir="auto" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
   <head>
@@ -75,7 +76,7 @@ a { color: {{ brand.color }}; }
         <div
            aria-label="Ihre Seite" aria-roledescription="email" role="article" lang="de" dir="auto" style="word-spacing:normal;background-color:#e5e7eb;"
         >
-        {% set brand = wsc_clicklocal_mail_brand() %}
+        
       
       <!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:600px;" width="600" bgcolor="{{ brand.color }}" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
     
@@ -186,7 +187,7 @@ a { color: {{ brand.color }}; }
     
                 </td>
               </tr>
-            
+            {% for paragraph in texts %}
               <tr>
                 <td
                    align="left" style="font-size:0px;padding:0 0 16px 0;word-break:break-word;"
@@ -194,11 +195,11 @@ a { color: {{ brand.color }}; }
                   
       <div
          style="font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:24px;text-align:left;color:#1f2937;"
-      >{% if action == 'freigegeben' %}Die Änderungen an Ihrer Seite ({{ organisation }}) wurden geprüft und veröffentlicht. Sie sind jetzt auf der Website zu sehen.{% else %}Die Änderungen an Ihrer Seite ({{ organisation }}) wurden geprüft und noch nicht veröffentlicht. Auf der Website bleibt die bisherige Fassung stehen. Ihr Entwurf ist nicht verloren.{% endif %}</div>
+      >{{ paragraph|nl2br }}</div>
     
                 </td>
               </tr>
-            
+            {% endfor %}
               <tr>
                 <td
                    align="left" style="font-size:0px;padding:0 0 16px 0;word-break:break-word;"

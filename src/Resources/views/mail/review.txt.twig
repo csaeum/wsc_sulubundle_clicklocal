@@ -1,7 +1,9 @@
 Hallo,
 
-{{ organisation }} hat die eigene Seite geändert und als Entwurf gespeichert. Das Mitglied braucht eine Freigabe, die Änderung ist noch nicht öffentlich.
+{% for paragraph in texts %}
+{{ paragraph }}
 
+{% endfor %}
 Seite prüfen und veröffentlichen:
 {{ link }}
 

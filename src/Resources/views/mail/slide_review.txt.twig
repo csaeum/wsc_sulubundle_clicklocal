@@ -1,7 +1,9 @@
 Hallo,
 
-{{ organisation }} hat eine Slide eingereicht oder geändert. Das Mitglied braucht eine Freigabe, die Slide läuft noch nicht auf den Monitoren.
+{% for paragraph in texts %}
+{{ paragraph }}
 
+{% endfor %}
 Slides prüfen:
 {{ link }}
 

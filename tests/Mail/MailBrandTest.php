@@ -15,6 +15,7 @@ namespace WSC\SuluClickLocal\Tests\Mail;
 
 use PHPUnit\Framework\TestCase;
 use WSC\SuluClickLocal\Mail\MailBrand;
+use WSC\SuluClickLocal\Mail\MailSettings;
 
 final class MailBrandTest extends TestCase
 {
@@ -77,5 +78,68 @@ final class MailBrandTest extends TestCase
         $this->assertSame('', $brand['logo']);
         $this->assertSame('', $brand['website']);
         $this->assertSame('', $brand['privacy_url']);
+    }
+
+    public function testAdminSettingsGoBeforeTheParameters(): void
+    {
+        $brand = (new MailBrand('Parameter', 'https://example.org/p.png', '#111111', 'https://example.org', '', $this->settings('Admin', 'https://example.org/a.png', '#222222', 'https://admin.example.org')))->toArray();
+
+        $this->assertSame('Admin', $brand['name']);
+        $this->assertSame('https://example.org/a.png', $brand['logo']);
+        $this->assertSame('#222222', $brand['color']);
+        $this->assertSame('https://admin.example.org', $brand['website']);
+    }
+
+    public function testUnusableAdminValuesFallBackToTheParameters(): void
+    {
+        $brand = (new MailBrand('Parameter', 'https://example.org/p.png', '#111111', 'https://example.org', '', $this->settings('', 'javascript:alert(1)', 'rot', 'kein-link')))->toArray();
+
+        $this->assertSame('Parameter', $brand['name']);
+        $this->assertSame('https://example.org/p.png', $brand['logo']);
+        $this->assertSame('#111111', $brand['color']);
+        $this->assertSame('https://example.org', $brand['website']);
+    }
+
+    public function testNothingSetAnywhereGivesTheDefaults(): void
+    {
+        $brand = (new MailBrand('', '', '', '', '', $this->settings('', '', '', '')))->toArray();
+
+        $this->assertSame(MailBrand::DEFAULT_NAME, $brand['name']);
+        $this->assertSame(MailBrand::DEFAULT_COLOR, $brand['color']);
+        $this->assertSame('', $brand['logo']);
+    }
+
+    private function settings(string $name, string $logo, string $color, string $website): MailSettings
+    {
+        return new class ($name, $logo, $color, $website) implements MailSettings {
+            public function __construct(private readonly string $name, private readonly string $logo, private readonly string $color, private readonly string $website)
+            {
+            }
+
+            public function texts(): array
+            {
+                return [];
+            }
+
+            public function brandName(): string
+            {
+                return $this->name;
+            }
+
+            public function logoUrl(): string
+            {
+                return $this->logo;
+            }
+
+            public function color(): string
+            {
+                return $this->color;
+            }
+
+            public function websiteUrl(): string
+            {
+                return $this->website;
+            }
+        };
     }
 }

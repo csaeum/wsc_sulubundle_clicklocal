@@ -33,6 +33,19 @@ class Einstellungen
 
     private bool $slideReviewRequired = false;
 
+    /**
+     * @var array<string, array{subject?: string, text?: string}>|null
+     */
+    private ?array $mailTexts = null;
+
+    private ?string $mailName = null;
+
+    private ?int $mailLogoId = null;
+
+    private ?string $mailColor = null;
+
+    private ?string $mailWebsite = null;
+
     private \DateTimeImmutable $updatedAt;
 
     public function __construct()
@@ -73,6 +86,34 @@ class Einstellungen
         return $this->slideReviewRequired;
     }
 
+    /**
+     * @return array<string, array{subject?: string, text?: string}> the texts the admin changed, by key of MailTexts::CATALOG
+     */
+    public function getMailTexts(): array
+    {
+        return $this->mailTexts ?? [];
+    }
+
+    public function getMailName(): ?string
+    {
+        return $this->mailName;
+    }
+
+    public function getMailLogoId(): ?int
+    {
+        return $this->mailLogoId;
+    }
+
+    public function getMailColor(): ?string
+    {
+        return $this->mailColor;
+    }
+
+    public function getMailWebsite(): ?string
+    {
+        return $this->mailWebsite;
+    }
+
     public function getUpdatedAt(): \DateTimeImmutable
     {
         return $this->updatedAt;
@@ -85,6 +126,21 @@ class Einstellungen
         $this->entryRetentionDays = $entryRetentionDays;
         $this->formMinSeconds = $formMinSeconds;
         $this->slideReviewRequired = $slideReviewRequired;
+        $this->updatedAt = new \DateTimeImmutable();
+
+        return $this;
+    }
+
+    /**
+     * @param array<string, array{subject?: string, text?: string}> $texts
+     */
+    public function applyMail(array $texts, ?string $name, ?int $logoId, ?string $color, ?string $website): static
+    {
+        $this->mailTexts = [] === $texts ? null : $texts;
+        $this->mailName = $name;
+        $this->mailLogoId = $logoId;
+        $this->mailColor = $color;
+        $this->mailWebsite = $website;
         $this->updatedAt = new \DateTimeImmutable();
 
         return $this;

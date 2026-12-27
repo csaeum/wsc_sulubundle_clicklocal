@@ -69,7 +69,8 @@ for (const file of readdirSync(bodies).filter((name) => name.endsWith('.mjml')).
     .join('\n');
 
   const name = file.replace(/\.mjml$/, '');
-  const header = `{# Generated from mail-src/bodies/${file} by "npm run build:mails". Do not edit here, change the source. #}\n`;
+  // The brand is set first: its colour is used in the head, before the body starts (strict_variables is on in dev)
+  const header = `{# Generated from mail-src/bodies/${file} by "npm run build:mails". Do not edit here, change the source. #}\n{%- set brand = wsc_clicklocal_mail_brand() -%}\n`;
   writeFileSync(join(target, `${name}.html.twig`), header + output.trimEnd() + '\n');
   console.log(`built ${name}.html.twig`);
 }

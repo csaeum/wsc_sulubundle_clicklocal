@@ -73,13 +73,12 @@ class MemberInvitation
         $this->mailer->send(
             $this->mails->fill((new Email())
                 ->from($this->senderAddress())
-                ->to($to)
-                ->subject('Ihr Zugang zu ' . $organisation), 'invitation', [
+                ->to($to), 'invitation', [
                     'user' => $user,
                     'organisation' => $organisation,
                     'link' => $link,
                     'validity' => $this->validity,
-                ]),
+                ], ['organisation' => $organisation]),
         );
     }
 }

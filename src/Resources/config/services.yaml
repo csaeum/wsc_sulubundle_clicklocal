@@ -173,6 +173,14 @@ services:
             $confirmation: '%wsc_sulu_clicklocal.form_confirmation%'
             $privacyUrl: '%wsc_sulu_clicklocal.privacy_url%'
 
+    WSC\SuluClickLocal\Mail\MailSettings: '@WSC\SuluClickLocal\Service\AdminMailSettings'
+
+    WSC\SuluClickLocal\Service\AdminMailSettings:
+        arguments:
+            $mediaManager: '@sulu_media.media_manager'
+            $router: '@WSC\SuluClickLocal\Service\AdminAwareUrlGenerator'
+            $locale: '%wsc_sulu_clicklocal.page_locale%'
+
     WSC\SuluClickLocal\Mail\MailBrand:
         arguments:
             $name: '%wsc_sulu_clicklocal.mail_brand_name%'
