@@ -153,5 +153,13 @@
     "wsc_clicklocal.monitor.logo_position_unten_links": "Bottom left",
     "wsc_clicklocal.monitor.logo_position_unten_mitte": "Bottom center",
     "wsc_clicklocal.monitor.logo_position_unten_rechts": "Bottom right",
-    "wsc_clicklocal.handbook": "Manual"
+    "wsc_clicklocal.handbook": "Manual",
+    "wsc_clicklocal.einstellungen.links": "Links of the member pages",
+    "wsc_clicklocal.einstellungen.links_info": "ClickLocal always adds utm parameters to the link to the own website of a member, so the member sees in the own statistics who comes from the ClickLocal page. Change the values here, an empty field takes the default. Allowed: letters without umlauts, digits and . _ ~ -",
+    "wsc_clicklocal.einstellungen.utm_source": "Source (utm_source)",
+    "wsc_clicklocal.einstellungen.utm_source_info": "Default: the domain of this installation, for example einkaufen-kueps.de",
+    "wsc_clicklocal.einstellungen.utm_medium": "Medium (utm_medium)",
+    "wsc_clicklocal.einstellungen.utm_medium_info": "Default: referral",
+    "wsc_clicklocal.einstellungen.utm_campaign": "Campaign (utm_campaign)",
+    "wsc_clicklocal.einstellungen.utm_campaign_info": "Default: the name of the community in lower case with hyphens, for example werbegemeinschaft-kueps"
 }

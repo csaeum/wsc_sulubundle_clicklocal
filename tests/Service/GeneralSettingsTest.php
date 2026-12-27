@@ -146,6 +146,23 @@ final class GeneralSettingsTest extends TestCase
         self::assertNull($settings->siteLogoId());
     }
 
+    public function testUtmValuesAreStoredReadBackAndEmptyMeansDefault(): void
+    {
+        $row = new Einstellungen();
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('find')->willReturn($row);
+        $settings = new GeneralSettings($entityManager, 0, 3);
+
+        self::assertSame(['source' => null, 'medium' => null, 'campaign' => null], $settings->utmSettings());
+
+        // The utm values belong to the general settings, not to the mail right
+        $settings->save(EinstellungenPayload::fromArray(['utmSource' => ' kueps.de ', 'utmMedium' => 'link', 'utmCampaign' => '']), false);
+
+        self::assertSame(['source' => 'kueps.de', 'medium' => 'link', 'campaign' => null], $settings->utmSettings());
+        self::assertSame('kueps.de', $settings->read()['utmSource']);
+        self::assertNull($settings->read()['utmCampaign']);
+    }
+
     public function testWithoutTheMailRightTheMailFieldsStayAsTheyWere(): void
     {
         $row = (new Einstellungen())->applyMail(['review' => ['text' => 'Alt']], 'Alt', 3, '#111111', null);

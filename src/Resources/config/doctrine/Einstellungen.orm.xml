@@ -23,6 +23,9 @@
         <field name="mailColor" column="mail_color" type="string" length="7" nullable="true"/>
         <field name="mailWebsite" column="mail_website" type="string" length="255" nullable="true"/>
         <field name="siteLogoId" column="site_logo_id" type="integer" nullable="true"/>
+        <field name="utmSource" column="utm_source" type="string" length="100" nullable="true"/>
+        <field name="utmMedium" column="utm_medium" type="string" length="100" nullable="true"/>
+        <field name="utmCampaign" column="utm_campaign" type="string" length="100" nullable="true"/>
         <field name="updatedAt" column="updated_at" type="datetime_immutable"/>
     </entity>
 

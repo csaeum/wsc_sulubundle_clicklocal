@@ -153,5 +153,13 @@
     "wsc_clicklocal.monitor.logo_position_unten_links": "Unten links",
     "wsc_clicklocal.monitor.logo_position_unten_mitte": "Unten Mitte",
     "wsc_clicklocal.monitor.logo_position_unten_rechts": "Unten rechts",
-    "wsc_clicklocal.handbook": "Handbuch"
+    "wsc_clicklocal.handbook": "Handbuch",
+    "wsc_clicklocal.einstellungen.links": "Links der Mitglieder-Seiten",
+    "wsc_clicklocal.einstellungen.links_info": "An den Link zur eigenen Website eines Mitglieds hängt ClickLocal immer utm-Parameter, damit das Mitglied in seiner Statistik sieht, wer von seiner ClickLocal-Seite kommt. Hier kannst du die Werte ändern, ein leeres Feld nimmt den Standard. Erlaubt sind Buchstaben ohne Umlaute, Ziffern und . _ ~ -",
+    "wsc_clicklocal.einstellungen.utm_source": "Quelle (utm_source)",
+    "wsc_clicklocal.einstellungen.utm_source_info": "Standard: die Domain dieser Installation, zum Beispiel einkaufen-kueps.de",
+    "wsc_clicklocal.einstellungen.utm_medium": "Medium (utm_medium)",
+    "wsc_clicklocal.einstellungen.utm_medium_info": "Standard: referral",
+    "wsc_clicklocal.einstellungen.utm_campaign": "Kampagne (utm_campaign)",
+    "wsc_clicklocal.einstellungen.utm_campaign_info": "Standard: der Name der Gemeinschaft in Kleinbuchstaben mit Bindestrich, zum Beispiel werbegemeinschaft-kueps"
 }

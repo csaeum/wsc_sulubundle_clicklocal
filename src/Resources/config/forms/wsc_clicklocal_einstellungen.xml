@@ -54,6 +54,33 @@
             </properties>
         </section>
 
+        <section name="links" colspan="12">
+            <meta>
+                <title>wsc_clicklocal.einstellungen.links</title>
+                <info_text>wsc_clicklocal.einstellungen.links_info</info_text>
+            </meta>
+            <properties>
+                <property name="utmSource" type="text_line" colspan="4">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.utm_source</title>
+                        <info_text>wsc_clicklocal.einstellungen.utm_source_info</info_text>
+                    </meta>
+                </property>
+                <property name="utmMedium" type="text_line" colspan="4">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.utm_medium</title>
+                        <info_text>wsc_clicklocal.einstellungen.utm_medium_info</info_text>
+                    </meta>
+                </property>
+                <property name="utmCampaign" type="text_line" colspan="4">
+                    <meta>
+                        <title>wsc_clicklocal.einstellungen.utm_campaign</title>
+                        <info_text>wsc_clicklocal.einstellungen.utm_campaign_info</info_text>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
         <section name="formulare" colspan="12">
             <meta>
                 <title>wsc_clicklocal.einstellungen.formulare</title>

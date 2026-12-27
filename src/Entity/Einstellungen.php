@@ -48,6 +48,12 @@ class Einstellungen
 
     private ?int $siteLogoId = null;
 
+    private ?string $utmSource = null;
+
+    private ?string $utmMedium = null;
+
+    private ?string $utmCampaign = null;
+
     private \DateTimeImmutable $updatedAt;
 
     public function __construct()
@@ -124,6 +130,21 @@ class Einstellungen
         return $this->siteLogoId;
     }
 
+    public function getUtmSource(): ?string
+    {
+        return $this->utmSource;
+    }
+
+    public function getUtmMedium(): ?string
+    {
+        return $this->utmMedium;
+    }
+
+    public function getUtmCampaign(): ?string
+    {
+        return $this->utmCampaign;
+    }
+
     public function getUpdatedAt(): \DateTimeImmutable
     {
         return $this->updatedAt;
@@ -159,6 +180,19 @@ class Einstellungen
     public function applySiteLogo(?int $logoId): static
     {
         $this->siteLogoId = $logoId;
+        $this->updatedAt = new \DateTimeImmutable();
+
+        return $this;
+    }
+
+    /**
+     * Values of the utm parameters on the outgoing links of the member pages (issue #138). An empty value means the default.
+     */
+    public function applyUtm(?string $source, ?string $medium, ?string $campaign): static
+    {
+        $this->utmSource = $source;
+        $this->utmMedium = $medium;
+        $this->utmCampaign = $campaign;
         $this->updatedAt = new \DateTimeImmutable();
 
         return $this;

@@ -434,6 +434,23 @@ Alle Verwaltungspunkte des Bundles stehen im Admin unter dem Hauptpunkt **ClickL
 - **Nie öffentlich:** `NoPublicBillingDataTest` prüft, dass kein Twig-Template des Bundles `bankAccounts`, `iban` oder Adressen eines Kontos liest. Wer im Projekt eine Kontoauswahl (`account_selection`) auf eine Seite legt, gibt damit alle Daten des Kontos an das Template: nicht tun.
 - **Grenzen:** Sulus Karten zeigen alle Felder (Titel, Art, Bundesland, Postfach, Koordinaten, Notiz) und kennen keinen Kontoinhaber. Die Seite zeigt nur die erste Telefonnummer und die erste Webseite. Keine Migration.
 
+## Ausgehende Links der Mitglieder-Seiten mit UTM-Parametern (Issue #138)
+
+Der Link zur eigenen Website eines Mitglieds bekommt `utm_source`, `utm_medium` und `utm_campaign`. Das Mitglied sieht so in seiner Statistik (Matomo, Analytics), wer von der ClickLocal-Seite kommt. Es sind reine URL-Parameter: Auf dieser Seite wird nichts erfasst, es gibt keinen Cookie und keinen Consent. Die Datenschutzerklärung sollte den Satz enthalten, dass Links zu Websites der Mitglieder zur Herkunftsangabe Parameter tragen.
+
+- **Immer an**, nicht abschaltbar. Gekennzeichnet wird nur die Website des Mitglieds. Der Routenlink (OpenStreetMap), `tel:`-Links, Anker, die JSON-LD-Angabe `sameAs` und Links aus Texteditor und Theme-Blöcken bleiben unverändert.
+- **Twig-Funktion** `wsc_clicklocal_outbound(url)` (`OutboundLinkExtension`, Logik in `OutboundLinks`). Das Projekt setzt in `partials/_mitglied_head.html.twig` und `clicklocal_mitglied.html.twig` `website_link` und gibt ihn in den Kopf-Partials aus. Der angezeigte Text bleibt die reine Adresse.
+- **Regeln:** Nur `http(s)`-Links zu einem anderen Host als die eigene Domain (ohne `www.`). Eine andere Subdomain der eigenen Domain gilt als fremd. Vorhandene Parameter bleiben, ein schon gesetztes `utm_*` wird weder überschrieben noch doppelt angehängt, ein `#…` bleibt am Ende. Bei einem Fehler kommt die URL unverändert zurück.
+- **Werte** unter ClickLocal → Einstellungen, Abschnitt „Links der Mitglieder-Seiten“. Erlaubt sind Buchstaben ohne Umlaute, Ziffern und `. _ ~ -` (höchstens 100 Zeichen). Leer heißt Standard:
+
+| Parameter | Standard |
+|---|---|
+| `utm_source` | Host der Anfrage ohne `www.` (zum Beispiel `clicklocal.einkaufen-kueps.de`). Wer eine feste Quelle will, trägt sie ein. |
+| `utm_medium` | `referral` |
+| `utm_campaign` | Name der Gemeinschaft (Marke aus den Mail-Einstellungen) in Kleinbuchstaben mit Bindestrich, Umlaute umgeschrieben, zum Beispiel `werbegemeinschaft-kueps` |
+
+- **Migration:** `Version20261229100000` fügt der Tabelle `wsc_clicklocal_einstellungen` die Spalten `utm_source`, `utm_medium`, `utm_campaign` hinzu (alle leer = Standard). Vor der Migration speichert das Formular nicht, die Seiten laufen mit den Standards weiter.
+
 ## Cron per URL (Issue #86)
 
 Bei Hostings, deren Cronjobs nur eine URL aufrufen können (All-Inkl KAS), gibt es statt der vier Cron-Befehle eine Adresse: `https://<domain>/cron/clicklocal/<CRON_TOKEN>`. Sie braucht dieselbe Variable `CRON_TOKEN` wie die Task-URL des Projekts (`/cron/task-run/<CRON_TOKEN>`), ohne die Variable und bei falschem Token antwortet sie mit 404.
