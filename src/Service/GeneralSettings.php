@@ -127,6 +127,22 @@ class GeneralSettings
     }
 
     /**
+     * Values of the utm parameters on the outgoing links of the member pages (issue #138). Null = the default applies.
+     *
+     * @return array{source: string|null, medium: string|null, campaign: string|null}
+     */
+    public function utmSettings(): array
+    {
+        $row = $this->row();
+
+        return [
+            'source' => $row?->getUtmSource(),
+            'medium' => $row?->getUtmMedium(),
+            'campaign' => $row?->getUtmCampaign(),
+        ];
+    }
+
+    /**
      * What the admin form shows: only what is set in the settings, an empty field means "default".
      *
      * @return array<string, mixed>
@@ -154,6 +170,9 @@ class GeneralSettings
             'entryRetentionDays' => $row?->getEntryRetentionDays(),
             'formMinSeconds' => $row?->getFormMinSeconds(),
             'slideReviewRequired' => $row?->isSlideReviewRequired() ?? false,
+            'utmSource' => $row?->getUtmSource(),
+            'utmMedium' => $row?->getUtmMedium(),
+            'utmCampaign' => $row?->getUtmCampaign(),
         ];
     }
 
@@ -168,6 +187,7 @@ class GeneralSettings
         $row = $this->row() ?? new Einstellungen();
         $row->apply($payload->maxSlides, $payload->maxSlidesPerMonitor, $payload->entryRetentionDays, $payload->formMinSeconds, $payload->slideReviewRequired);
         $row->applySiteLogo($payload->siteLogoId);
+        $row->applyUtm($payload->utmSource, $payload->utmMedium, $payload->utmCampaign);
         if ($mailAllowed) {
             $row->applyMail($payload->mailTexts, $payload->mailName, $payload->mailLogoId, $payload->mailColor, $payload->mailWebsite);
         }

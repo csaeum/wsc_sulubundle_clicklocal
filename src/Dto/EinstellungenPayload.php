@@ -34,6 +34,9 @@ final readonly class EinstellungenPayload
         public ?string $mailWebsite = null,
         public string $testMail = '',
         public ?int $siteLogoId = null,
+        public ?string $utmSource = null,
+        public ?string $utmMedium = null,
+        public ?string $utmCampaign = null,
     ) {
     }
 
@@ -57,6 +60,9 @@ final readonly class EinstellungenPayload
             self::website($data['mailWebsite'] ?? null),
             self::testKey($data['testMail'] ?? null),
             self::mediaId($data['siteLogo'] ?? null),
+            self::utmValue($data['utmSource'] ?? null, 'Quelle (utm_source)'),
+            self::utmValue($data['utmMedium'] ?? null, 'Medium (utm_medium)'),
+            self::utmValue($data['utmCampaign'] ?? null, 'Kampagne (utm_campaign)'),
         );
     }
 
@@ -70,6 +76,22 @@ final readonly class EinstellungenPayload
         }
         if (!\is_int($value) || $value < 0 || $value > $max) {
             throw new \InvalidArgumentException(\sprintf('%s: bitte eine ganze Zahl von 0 bis %d angeben oder das Feld leer lassen.', $label, $max));
+        }
+
+        return $value;
+    }
+
+    /**
+     * A value of the utm parameters: letters, digits and . _ ~ - only, so it can stand in a URL as it is. Empty = default.
+     */
+    private static function utmValue(mixed $value, string $label): ?string
+    {
+        $value = \is_string($value) ? \trim($value) : '';
+        if ('' === $value) {
+            return null;
+        }
+        if (1 !== \preg_match('/^[A-Za-z0-9._~-]{1,100}$/', $value)) {
+            throw new \InvalidArgumentException(\sprintf('%s: nur Buchstaben ohne Umlaute, Ziffern und die Zeichen . _ ~ - erlaubt (höchstens 100 Zeichen), oder das Feld leer lassen.', $label));
         }
 
         return $value;
