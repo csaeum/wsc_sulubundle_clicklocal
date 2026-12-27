@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace WSC\SuluClickLocal\Service;
 
-use Doctrine\DBAL\Connection;
 use Sulu\Content\Application\ContentManager\ContentManagerInterface;
 use Sulu\Content\Domain\Model\DimensionContentInterface;
 use Sulu\Messenger\Infrastructure\Symfony\Messenger\FlushMiddleware\EnableFlushStamp;
@@ -37,10 +36,29 @@ class MemberPageTitleSync
         private readonly PageRepositoryInterface $pages,
         private readonly ContentManagerInterface $contentManager,
         private readonly MemberPageUrl $pageUrl,
-        private readonly Connection $connection,
-        private readonly string $categoryRootKey,
+        private readonly BranchenTree $branchen,
         private readonly string $locale,
     ) {
+    }
+
+    /**
+     * The industries now on the draft of the member page (for the comparison with the organisation).
+     *
+     * @return list<int>|null null when the member has no page
+     */
+    public function pageIndustryIds(Mitglied $mitglied): ?array
+    {
+        $uuid = $mitglied->getPageUuid();
+        if (null === $uuid) {
+            return null;
+        }
+
+        $attributes = ['locale' => $this->locale, 'stage' => DimensionContentInterface::STAGE_DRAFT];
+        $page = $this->pages->getOneBy(['uuid' => $uuid, 'loadGhost' => true] + $attributes, [PageRepositoryInterface::GROUP_SELECT_PAGE_ADMIN => true]);
+        $normalized = $this->contentManager->normalize($this->contentManager->resolve($page, $attributes));
+        $industryIds = $this->branchen->industryIds();
+
+        return \array_values(\array_filter(BranchenMerge::idsFrom($normalized['excerptCategories'] ?? []), static fn (int $id): bool => \in_array($id, $industryIds, true)));
     }
 
     public function sync(Mitglied $mitglied): void
@@ -58,12 +76,9 @@ class MemberPageTitleSync
         $name = $mitglied->getAccount()->getName();
         $url = $this->pageUrl->free($name, $this->locale, \is_string($normalized['url'] ?? null) ? $normalized['url'] : null);
 
-        $industryIds = \array_map('intval', $this->connection->fetchFirstColumn(
-            'SELECT c.id FROM ca_categories c JOIN ca_categories r ON r.category_key = ? WHERE c.lft > r.lft AND c.rgt < r.rgt',
-            [$this->categoryRootKey],
-        ));
+        $industryIds = $this->branchen->industryIds();
         $wanted = \array_values($mitglied->getAccount()->getCategories()->map(static fn ($category): int => $category->getId())->toArray());
-        $categories = BranchenMerge::merge($this->pageCategoryIds($normalized['excerptCategories'] ?? []), $industryIds, $wanted);
+        $categories = BranchenMerge::merge(BranchenMerge::idsFrom($normalized['excerptCategories'] ?? []), $industryIds, $wanted);
 
         $data = ['locale' => $this->locale, 'template' => $template, 'title' => $name, 'url' => $url, 'excerptCategories' => $categories];
         // The pin on the member map shows the name (issue #95)
@@ -83,21 +98,5 @@ class MemberPageTitleSync
                 [new EnableFlushStamp()],
             ));
         }
-    }
-
-    /**
-     * @return list<int>
-     */
-    private function pageCategoryIds(mixed $value): array
-    {
-        $ids = [];
-        foreach (\is_array($value) ? $value : [] as $item) {
-            $id = \is_array($item) ? ($item['id'] ?? null) : $item;
-            if (\is_int($id) || (\is_string($id) && \ctype_digit($id))) {
-                $ids[] = (int) $id;
-            }
-        }
-
-        return $ids;
     }
 }

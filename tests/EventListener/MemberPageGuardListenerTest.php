@@ -13,9 +13,12 @@ declare(strict_types=1);
 
 namespace WSC\SuluClickLocal\Tests\EventListener;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
+use Sulu\Bundle\CategoryBundle\Entity\Category;
+use Sulu\Bundle\ContactBundle\Entity\Account;
 use Sulu\Bundle\SecurityBundle\Entity\User;
 use Sulu\Content\Application\ContentManager\ContentManagerInterface;
 use Sulu\Content\Domain\Model\DimensionContentInterface;
@@ -30,6 +33,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use WSC\SuluClickLocal\Entity\Mitglied;
 use WSC\SuluClickLocal\EventListener\MemberPageGuardListener;
+use WSC\SuluClickLocal\Service\BranchenTree;
 use WSC\SuluClickLocal\Service\MemberAccountResolver;
 
 final class MemberPageGuardListenerTest extends TestCase
@@ -42,12 +46,15 @@ final class MemberPageGuardListenerTest extends TestCase
 
     private ContentManagerInterface&Stub $contentManager;
 
+    private BranchenTree&Stub $branchen;
+
     protected function setUp(): void
     {
         $this->security = $this->createStub(Security::class);
         $this->members = $this->createStub(MemberAccountResolver::class);
         $this->pages = $this->createStub(PageRepositoryInterface::class);
         $this->contentManager = $this->createStub(ContentManagerInterface::class);
+        $this->branchen = $this->createStub(BranchenTree::class);
     }
 
     public function testAdminIsLeftUntouched(): void
@@ -171,6 +178,44 @@ final class MemberPageGuardListenerTest extends TestCase
         self::assertSame('Neu', $request->request->get('description'));
     }
 
+    public function testMemberIndustriesOfThePageAreThoseOfTheOrganisation(): void
+    {
+        $account = $this->createStub(Account::class);
+        $category = $this->createStub(Category::class);
+        $category->method('getId')->willReturn(12);
+        $account->method('getCategories')->willReturn(new ArrayCollection([$category]));
+        $mitglied = $this->createStub(Mitglied::class);
+        $mitglied->method('getAccount')->willReturn($account);
+        $this->security->method('getUser')->willReturn($this->createStub(User::class));
+        $this->members->method('findMitglied')->willReturn($mitglied);
+        $this->branchen->method('industryIds')->willReturn([10, 11, 12]);
+        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'clicklocal_mitglied_a']);
+
+        // 11 is an industry the member added on the page, 99 is a category outside the industries
+        $request = $this->handle('sulu_page.put_page', ['action' => 'draft'], ['excerptCategories' => [['id' => 11], 99]]);
+
+        self::assertSame([99, 12], $request->request->all('excerptCategories'));
+    }
+
+    public function testExcerptCategoriesAreLeftOutWhenTheFormDoesNotSendThem(): void
+    {
+        $this->loginAs(true);
+        $this->currentValues(['title' => 'Blumen', 'url' => '/mitglieder/blumen', 'template' => 'clicklocal_mitglied_a']);
+
+        $request = $this->handle('sulu_page.put_page', ['action' => 'draft'], ['description' => 'Neu']);
+
+        self::assertFalse($request->request->has('excerptCategories'));
+    }
+
+    public function testAdminMayChangeTheIndustriesOfThePage(): void
+    {
+        $this->loginAs(false);
+
+        $request = $this->handle('sulu_page.put_page', ['action' => 'draft'], ['excerptCategories' => [11]]);
+
+        self::assertSame([11], $request->request->all('excerptCategories'));
+    }
+
     public function testOtherRoutesAreIgnored(): void
     {
         $this->loginAs(true);
@@ -224,7 +269,7 @@ final class MemberPageGuardListenerTest extends TestCase
 
     private function listener(): MemberPageGuardListener
     {
-        return new MemberPageGuardListener($this->security, $this->members, $this->pages, $this->contentManager);
+        return new MemberPageGuardListener($this->security, $this->members, $this->pages, $this->contentManager, $this->branchen);
     }
 
     /**

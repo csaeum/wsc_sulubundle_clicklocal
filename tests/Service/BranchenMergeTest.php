@@ -43,4 +43,10 @@ final class BranchenMergeTest extends TestCase
     {
         $this->assertSame([7], BranchenMerge::merge([7], [7], [7, 7]));
     }
+
+    public function testIdsFromAcceptsIdsObjectsAndNumericStrings(): void
+    {
+        $this->assertSame([1, 2, 3], BranchenMerge::idsFrom([1, ['id' => 2], '3', 'x', ['name' => 'y'], null]));
+        $this->assertSame([], BranchenMerge::idsFrom('nope'));
+    }
 }

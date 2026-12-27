@@ -24,6 +24,8 @@ use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
+use WSC\SuluClickLocal\Service\BranchenMerge;
+use WSC\SuluClickLocal\Service\BranchenTree;
 use WSC\SuluClickLocal\Service\LocationTitle;
 use WSC\SuluClickLocal\Service\MemberAccountResolver;
 
@@ -35,6 +37,7 @@ use WSC\SuluClickLocal\Service\MemberAccountResolver;
  * - address: fixed, made from the name when the member was created (decision: the member cannot change it)
  * - template: given by the admin
  * - title: the name of the organisation, kept in "Meine Organisation"
+ * - industries in the excerpt: always those of the organisation (issue #135), other categories stay as the member sets them
  *
  * Which page a member may open is not decided here: that is the object entry of their role.
  */
@@ -64,6 +67,7 @@ final class MemberPageGuardListener implements EventSubscriberInterface
         private readonly MemberAccountResolver $members,
         private readonly PageRepositoryInterface $pages,
         private readonly ContentManagerInterface $contentManager,
+        private readonly BranchenTree $branchen,
     ) {
     }
 
@@ -112,6 +116,11 @@ final class MemberPageGuardListener implements EventSubscriberInterface
             } else {
                 unset($data[$field]);
             }
+        }
+        // The industries of the page are those of the organisation: the member sets them in one place only
+        if (\array_key_exists('excerptCategories', $data)) {
+            $wanted = \array_values($mitglied->getAccount()->getCategories()->map(static fn ($category): int => $category->getId())->toArray());
+            $data['excerptCategories'] = BranchenMerge::merge(BranchenMerge::idsFrom($data['excerptCategories']), $this->branchen->industryIds(), $wanted);
         }
         // The pin on the member map shows the name, not the text of the address search (issue #95)
         if (isset($data['location']) && \is_string($current['title'] ?? null)) {

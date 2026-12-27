@@ -34,4 +34,22 @@ final class BranchenMerge
 
         return \array_values(\array_unique([...$kept, ...$wanted]));
     }
+
+    /**
+     * Reads category ids from the form data of a page: a list of ids or of objects with an "id".
+     *
+     * @return list<int>
+     */
+    public static function idsFrom(mixed $value): array
+    {
+        $ids = [];
+        foreach (\is_array($value) ? $value : [] as $item) {
+            $id = \is_array($item) ? ($item['id'] ?? null) : $item;
+            if (\is_int($id) || (\is_string($id) && \ctype_digit($id))) {
+                $ids[] = (int) $id;
+            }
+        }
+
+        return $ids;
+    }
 }
